@@ -228,10 +228,19 @@ a.res{text-decoration:none;color:inherit}a.res:hover{border-color:var(--or)}a.re
 .pv{background:linear-gradient(90deg,#ff7a1a,#ff9a4d);color:#fff;font-size:14.5px}.pv .w{display:flex;align-items:center;gap:12px;min-height:46px;flex-wrap:wrap;padding-block:6px}.pv b{font-weight:600}.pv a{margin-left:auto;background:#0f1b3d;color:#fff;text-decoration:none;font-weight:600;padding:8px 16px;border-radius:10px}
 .lockv{position:relative;aspect-ratio:16/9;background:#000}.lockv img{width:100%;height:100%;object-fit:cover;filter:brightness(.45) blur(2px)}.lockv .lc{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;color:#fff;padding:20px}.lockv .lc b{font:600 clamp(20px,2.6vw,28px) Outfit}.lockv .lc span{color:rgba(255,255,255,.8);max-width:420px}.lockv .lc a{text-decoration:none}
 @media(max-width:640px){.pv span{display:none}.pv .w{flex-wrap:nowrap}}
+#vid{display:none;width:100%;aspect-ratio:16/9;background:#000}body.unl #vid{display:block}body.unl .lockv,body.unl .pv{display:none}
+.pl{position:relative}.vl{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:#fff;background:rgba(0,0,0,.55);font-weight:600}.vl i{width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:var(--or);animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.pv button{background:none;border:1.5px solid #fff;color:#fff;font-weight:600;padding:7px 14px;border-radius:10px;margin-left:auto}.pv button+a{margin-left:0}
+.lc .alt{background:none;border:0;color:#fff;text-decoration:underline;font-size:15px;min-height:44px}
+.codem{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:16px;background:rgba(6,10,26,.78);backdrop-filter:blur(6px)}.codem[hidden]{display:none}
+.cmc{position:relative;width:min(440px,100%);background:var(--card);color:var(--ink);border-radius:24px;padding:30px 24px 24px;display:grid;gap:14px;text-align:center;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+.cmc h3{font-size:26px}.cmc p{margin:0;color:var(--mute)}.cmc input{font:600 20px/1 Inter;text-align:center;letter-spacing:.08em;text-transform:uppercase;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px}
+.cmc input:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 4px rgba(255,122,26,.15)}.cmc .go{justify-content:center}.cme{color:#d93c32!important;font-weight:600;min-height:20px}.cmc a{color:var(--or);font-weight:600}.cmc .mx{background:var(--bg);color:var(--ink)}
+.cmi{width:64px;height:64px;margin:0 auto;border-radius:18px;background:var(--or-soft);display:grid;place-items:center}
 </style>
 </head>
 <body>
-<div class="pv"><div class="w"><b>Aperçu de l'espace élève</b><span>Les vidéos et les bonus sont dans la formation complète.</span><a href="https://skillpub.mymaketou.shop" target="_blank" rel="noopener">Rejoindre la formation</a></div></div>
+<div class="pv"><div class="w"><b>Aperçu de l'espace élève</b><span>Les vidéos et les bonus sont dans la formation complète.</span><button id="pvCode">J'ai mon code</button><a href="https://skillpub.mymaketou.shop" target="_blank" rel="noopener">Rejoindre la formation</a></div></div>
 <header class="bar"><div class="w">
   <button class="brand" id="home"><span class="lg"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#fff"/></svg></span>Atelier Skills</button>
   <nav class="tabs"><button class="on" id="tHome">Ma formation</button><button id="tLesson">Leçon en cours</button></nav>
@@ -304,6 +313,7 @@ a.res{text-decoration:none;color:inherit}a.res:hover{border-color:var(--or)}a.re
   </section>
 </div>
 
+<div class="codem" id="cm" hidden role="dialog" aria-modal="true" aria-labelledby="cmT"><form class="cmc" id="cmF"><button type="button" class="mx" id="cmX" aria-label="Fermer">×</button><div class="cmi"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3 id="cmT">Ouvre ta formation</h3><p>Entre le code d'accès reçu après ton paiement sur Maketou.</p><input id="cmI" placeholder="ATELIER-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code d'accès"><button class="go" type="submit" id="cmGo">Ouvrir ma formation</button><p class="cme" id="cmE" aria-live="polite"></p><a href="https://skillpub.mymaketou.shop" target="_blank" rel="noopener">Pas encore de code ? Rejoindre la formation</a></form></div>
 <div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-labelledby="obT"><div class="obc">
   <div class="obl"><div class="obi"><img src="3d-skill-pub.webp" alt=""></div><span class="kick">Atelier Skills</span><h2 id="obT">Bienvenue dans l'atelier</h2><p>Ici, tu apprends comme un apprenti : une leçon après l'autre, avec un exercice à chaque fois, jusqu'à ton premier skill prêt à vendre.</p><ul><li>10 leçons vidéo</li><li>7 bonus offerts</li><li>Ton certificat à la fin</li></ul></div>
   <form class="obr" id="obF"><span class="stp" id="obS">Ouvre ton carnet d'apprenti</span>
@@ -321,7 +331,7 @@ a.res{text-decoration:none;color:inherit}a.res:hover{border-color:var(--or)}a.re
 <div class="lv" id="lv"><div class="w lw">
   <section>
     <div class="crumb"><button id="back">← Ma formation</button><span id="crumb"></span></div>
-    <div class="pl"><div class="lockv"><img id="lockImg" alt=""><div class="lc"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Cette leçon est dans la formation</b><span>Rejoins l'Atelier Skills pour regarder les 10 leçons et télécharger les 7 bonus.</span><a class="go" href="https://skillpub.mymaketou.shop" target="_blank" rel="noopener">Rejoindre la formation</a></div></div><video id="vid" hidden></video></div>
+    <div class="pl"><div class="lockv"><img id="lockImg" alt=""><div class="lc"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Cette leçon est dans la formation</b><span>Rejoins l'Atelier Skills pour regarder les 10 leçons et télécharger les 7 bonus.</span><a class="go" href="https://skillpub.mymaketou.shop" target="_blank" rel="noopener">Rejoindre la formation</a><button class="alt" id="lockCode">J'ai déjà acheté : entrer mon code</button></div></div><video id="vid" controls playsinline preload="metadata"></video><div class="vl" id="vl" hidden><i></i><span>Ouverture de la leçon…</span></div></div>
     <div class="lt"><h1 id="lt"></h1><span class="m" id="lm"></span><button class="fin" id="fin" hidden>Marquer comme terminée</button></div>
     <div class="tb" role="tablist"><button class="on" data-p="p1">Résumé</button><button data-p="p2">Exercice</button><button data-p="p3">Ressources</button></div>
     <div class="pane on" id="p1"><ul id="keys"></ul></div>
@@ -363,7 +373,7 @@ function side(){
 function lesson(i,play){
   cur=i;const x=L[i],m=M.find(m=>m.l.includes(i));
   $("dash").classList.add("hide");$("lv").classList.add("show");$("tHome").classList.remove("on");$("tLesson").classList.add("on");
-  $("lockImg").src=x.p;
+  $("lockImg").src=x.p;if(KEY)loadVid(i,play);else{const v=$("vid");v.pause();v.removeAttribute("src")}
   $("crumb").textContent=`${m.n} · ${m.t}`;$("lt").textContent=`${i+1}. ${x.t}`;$("lm").textContent=`Leçon ${i+1} sur ${L.length} · ${x.d}`;
   $("keys").innerHTML=x.k.map(s=>`<li>${s}</li>`).join("");$("exo").textContent=x.e;
   finBtn();side();res(i);
@@ -374,7 +384,7 @@ function lesson(i,play){
 const BN={pdf:["bonus-du-pdf-au-skill.pdf","Du PDF au skill (PDF)"],idees:["bonus-50-idees-de-skills.pdf","50 idées de skills (PDF)"],kit:["bonus-kit-de-demarrage.pdf","Le kit de démarrage (PDF)"],ex:["#","Le skill exemple (zip)"],vente:["bonus-kit-de-vente.pdf","Le kit de vente (PDF)"],pubg:["bonus-skill-pub-offert.pdf","Ton Skill Pub offert : le guide (PDF)"],pub:["#","Ton Skill Pub offert (zip)"]};
 const RS=[["pdf","idees"],["idees","pdf"],["kit"],["kit","ex"],["kit","ex"],["kit","ex"],["kit","ex"],["kit","ex"],["vente","pubg","pub"],["vente"]];
 const DOC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/></svg>';
-function res(i){$("resList").innerHTML=RS[i].map(k=>`<a class="res" href="https://skillpub.mymaketou.shop" target="_blank" rel="noopener">${DOC}${BN[k][1]}<span>Inclus dans la formation</span></a>`).join("")}
+function res(i){$("resList").innerHTML=RS[i].map(k=>KEY?`<a class="res" href="#" data-bid="${k}">${DOC}${BN[k][1]}<span>Télécharger</span></a>`:`<a class="res" href="https://skillpub.mymaketou.shop" target="_blank" rel="noopener">${DOC}${BN[k][1]}<span>Inclus dans la formation</span></a>`).join("")}
 
 let DL=null;(async()=>{try{DL=await claude.use("downloads")}catch(e){}})();
 const toast=m=>{let d=document.getElementById("toast");if(!d){d=document.createElement("div");d.id="toast";d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f1b3d;color:#fff;padding:12px 18px;border-radius:12px;z-index:99;font-size:15px;max-width:90vw;text-align:center";document.body.appendChild(d)}d.textContent=m;d.style.display="block";clearTimeout(d._t);d._t=setTimeout(()=>d.style.display="none",4500)};
@@ -395,7 +405,7 @@ const BX=[
 {i:"3d-bonus-skill-pub-offert.webp",t:"Le guide du Skill Pub",k:"Guide · 3 pages",m:"PDF · 3 pages",f:"bonus-skill-pub-offert.pdf",n:"bonus-skill-pub-offert.pdf",p:["Ce que fait le Skill Pub et ce qu'il te faut.","Comment l'installer en 3 étapes.","Comment l'étudier comme modèle, leçon par leçon."],x:""}];
 $("rail").innerHTML=BX.slice(1).map((b,j)=>`<button class="obj rv" data-b="${j+1}" style="--d:-${j*0.9}s;transition-delay:${j*80}ms"><div class="im"><img src="${b.i}" alt="${b.t}" loading="lazy"></div><b>${b.t}</b><small>${b.m}</small></button>`).join("");
 let lastF=null;
-function openB(j){const b=BX[j];lastF=document.activeElement;$("mdI").src=b.i;$("mdI").alt=b.t;$("mdK").textContent=b.k;$("mdT").textContent=b.t;$("mdL").innerHTML=b.p.map(s=>`<li>${s}</li>`).join("");const a=$("mdA");a.href="https://skillpub.mymaketou.shop";a.removeAttribute("data-dl");a.target="_blank";a.rel="noopener";a.textContent="Inclus dans la formation · Rejoindre";$("mdN").textContent=b.x;$("md").classList.add("show");$("mx").focus()}
+function openB(j){const b=BX[j];lastF=document.activeElement;$("mdI").src=b.i;$("mdI").alt=b.t;$("mdK").textContent=b.k;$("mdT").textContent=b.t;$("mdL").innerHTML=b.p.map(s=>`<li>${s}</li>`).join("");const a=$("mdA");a.removeAttribute("data-dl");if(KEY){a.href="#";a.dataset.bid=BXK[j];a.removeAttribute("target");a.textContent="Télécharger"}else{delete a.dataset.bid;a.href="https://skillpub.mymaketou.shop";a.target="_blank";a.rel="noopener";a.textContent="Inclus dans la formation · Rejoindre"}$("mdN").textContent=b.x;$("md").classList.add("show");$("mx").focus()}
 function closeB(){$("md").classList.remove("show");if(lastF)lastF.focus()}
 document.getElementById("bonus").addEventListener("click",e=>{const c=e.target.closest("[data-b]");if(c)openB(+c.dataset.b)});
 $("mx").onclick=closeB;$("md").addEventListener("click",e=>{if(e.target.id==="md")closeB()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("md").classList.contains("show"))closeB()});
@@ -455,6 +465,34 @@ function onFinish(i){if(!PF)return;const n=nDone(),g=grade(n),old=LS.g("as-grade
   if(old!==g.n){LS.s("as-grade",g.n);if(GR.indexOf(g)>GR.findIndex(x=>x.n===old))setTimeout(()=>push(g.e,`Nouveau grade : ${g.n}`,`${n} leçons terminées. Ton carnet a été mis à jour.`),700)}
   if(n>=L.length)setTimeout(()=>push("🏅","Ton certificat est prêt","Télécharge-le depuis ton carnet d'apprenti."),1400);renderP()}
 function checkNew(){if(!PF)return;const seen=LS.g("as-seen")||[];L.forEach((x,i)=>{if(ok(i)&&!seen.includes(i)){seen.push(i);push("🎬",`Nouvelle leçon disponible`,`Leçon ${i+1} : « ${x.t} ».`)}});LS.s("as-seen",seen)}
+
+/* ===== Accès par code (contenu chiffré AES-GCM) ===== */
+let KEY=null,MAN=null;const BLOB={};const BXK=["pub","pdf","idees","kit","ex","vente","pubg"];
+const DLN={pdf:"bonus-1-du-pdf-au-skill.pdf",idees:"bonus-2-50-idees-de-skills.pdf",kit:"bonus-3-kit-de-demarrage.pdf",ex:"bonus-4-skill-exemple-ration-poulets.zip",vente:"bonus-5-kit-de-vente.pdf",pubg:"bonus-6-guide-skill-pub.pdf",pub:"skillpub-pub-produits-digitaux.zip"};
+const dec=async(k,buf)=>crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(buf,0,12)},k,new Uint8Array(buf,12));
+async function tryCode(code){const m=await(await fetch("acces.json",{cache:"no-store"})).json();const salt=Uint8Array.from(atob(m.s),c=>c.charCodeAt(0));
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:m.i,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await dec(k,await(await fetch("x/"+m.m,{cache:"no-store"})).arrayBuffer());return{k,man:JSON.parse(new TextDecoder().decode(pt))}}
+async function getBlob(id){if(BLOB[id])return BLOB[id];const e=MAN[id];const r=await fetch("x/"+e.f);if(!r.ok)throw 0;const pt=await dec(KEY,await r.arrayBuffer());
+  const ty=e.n.endsWith(".mp4")?"video/mp4":e.n.endsWith(".pdf")?"application/pdf":"application/zip";return BLOB[id]=URL.createObjectURL(new Blob([pt],{type:ty}))}
+async function unlock(code,quiet){code=(code||"").trim().toUpperCase().replace(/\s+/g,"");if(!code)return false;
+  try{const r=await tryCode(code);KEY=r.k;MAN=r.man}catch(e){return false}
+  LS.s("as-code",code);document.body.classList.add("unl");$("fin").hidden=false;
+  if(PF&&!quiet)push("🔓","Formation débloquée","Toutes les leçons et les 7 bonus sont ouverts. Bonne formation !");
+  if($("lv").classList.contains("show")){lesson(cur,false);res(cur)}return true}
+let vTok=0;
+async function loadVid(i,play){const id="v"+(i+1),v=$("vid"),t=++vTok;if(!MAN[id]){v.removeAttribute("src");return}
+  v.poster=L[i].p;$("vl").hidden=false;
+  try{const u=await getBlob(id);if(t!==vTok)return;if(v.src!==u)v.src=u;if(play)v.play().catch(()=>{})}catch(e){ntoast("⚠️","La leçon n'a pas pu s'ouvrir","Vérifie ta connexion, puis réessaie.")}
+  if(t===vTok)$("vl").hidden=true}
+async function dlB(k){try{ntoast("⏳","Préparation du fichier…","Un instant.");const u=await getBlob(k);const a=document.createElement("a");a.href=u;a.download=DLN[k]||MAN[k].n;document.body.appendChild(a);a.click();a.remove()}catch(e){ntoast("⚠️","Le téléchargement n'a pas marché","Vérifie ta connexion, puis réessaie.")}}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-bid]");if(!a||!KEY)return;e.preventDefault();e.stopPropagation();dlB(a.dataset.bid)},true);
+function openCode(){$("cm").hidden=false;$("cmE").textContent="";setTimeout(()=>$("cmI").focus(),50)}
+$("pvCode").onclick=$("lockCode").onclick=openCode;$("cmX").onclick=()=>$("cm").hidden=true;
+$("cm").addEventListener("click",e=>{if(e.target.id==="cm")$("cm").hidden=true});
+$("cmF").onsubmit=async e=>{e.preventDefault();const b=$("cmGo");b.disabled=true;b.textContent="Vérification…";const ok=await unlock($("cmI").value);b.disabled=false;b.textContent="Ouvrir ma formation";
+  if(ok){$("cm").hidden=true;if(!PF)openOb(false)}else $("cmE").textContent="Ce code ne marche pas. Vérifie-le et réessaie."};
 function finBtn(){const b=$("fin");b.textContent=done[cur]?"Terminée ✓ (annuler)":"Marquer comme terminée";b.classList.toggle("undo",!!done[cur])}
 function home(){$("dash").classList.remove("hide");$("lv").classList.remove("show");$("tHome").classList.add("on");$("tLesson").classList.remove("on");$("vid").pause();dash();if(location.hash)history.replaceState(null,"",location.pathname+location.search)}
 function go(i,play){lesson(i,play);window.scrollTo({top:0,behavior:"smooth"})}
@@ -469,7 +507,9 @@ document.querySelector(".tb").addEventListener("click",e=>{const b=e.target.clos
 const route=()=>{const m=location.hash.match(/^#lecon-(\d+)$/);const i=m?+m[1]-1:-1;if(ok(i))lesson(i);else home()};
 window.addEventListener("hashchange",route);
 dash();route();
-renderN();if(PF){renderP();checkNew()}else openOb(false);
+renderN();if(PF){renderP();checkNew()}
+(async()=>{const q=new URLSearchParams(location.search).get("code");if(q)history.replaceState(null,"",location.pathname+location.hash);
+  const c=q||LS.g("as-code");let ok=false;if(c)ok=await unlock(c,!q);if(q&&!ok)openCode();if(!PF)openOb(false)})();
 if(document.fonts)document.fonts.ready.then(()=>{if(PF)drawCert()});
 }
 </script>
