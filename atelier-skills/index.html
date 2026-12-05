@@ -238,6 +238,11 @@ a.res{text-decoration:none;color:inherit}a.res:hover{border-color:var(--or)}a.re
 .cmc input:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 4px rgba(255,122,26,.15)}.cmc .go{justify-content:center}.cme{color:#d93c32!important;font-weight:600;min-height:20px}.cmc a{color:var(--or);font-weight:600}.cmc .mx{background:var(--bg);color:var(--ink)}
 .cmi{width:64px;height:64px;margin:0 auto;border-radius:18px;background:var(--or-soft);display:grid;place-items:center}
 .avg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:22px}.avc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sh);display:grid;gap:6px}.avc .avi{font-size:28px}.avc b{font-family:Outfit;font-size:18px}.avc span:last-child{color:var(--mute);font-size:14.5px}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:normal;src:url(fonts/cg600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:700;font-style:normal;src:url(fonts/cg700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:italic;src:url(fonts/cg600i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Great Vibes";font-weight:400;src:url(fonts/gv.woff2) format("woff2");font-display:swap}
+.cvm{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:rgba(6,10,26,.85)}.cvm[hidden]{display:none}.cvm img{max-width:100%;max-height:78vh;border-radius:8px;box-shadow:0 30px 60px rgba(0,0,0,.5)}.cvm p{color:#fff;text-align:center;margin:12px 0 0;font-size:15px}.cvm .mx{position:absolute;top:14px;right:14px}
 </style>
 </head>
 <body>
@@ -292,7 +297,7 @@ a.res{text-decoration:none;color:inherit}a.res:hover{border-color:var(--or)}a.re
         <div class="steps" id="steps"></div>
         <div class="lvb"><i id="lvBar"></i></div>
         <p class="lvt" id="lvTxt"></p>
-        <div class="cert" id="cert"><canvas id="cv" width="1600" height="1130"></canvas><div class="lock" id="lock"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Ton certificat</b><span id="lockTxt"></span></div></div>
+        <div class="cert" id="cert"><canvas id="cv" width="2400" height="1697"></canvas><div class="lock" id="lock"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Ton certificat</b><span id="lockTxt"></span></div></div>
         <button class="go" id="certBtn" hidden>Télécharger mon certificat</button>
       </div>
     </div>
@@ -335,6 +340,7 @@ a.res{text-decoration:none;color:inherit}a.res:hover{border-color:var(--or)}a.re
     <small class="obn">Ton carnet et ta progression sont enregistrés sur cet appareil.</small>
     <button type="button" class="obx" id="obReset" hidden>Effacer mon carnet sur cet appareil</button>
   </form></div></div>
+<div class="cvm" id="cvm" hidden role="dialog" aria-modal="true" aria-label="Ton certificat"><button class="mx" id="cvX" aria-label="Fermer">×</button><div><img id="cvBig" alt="Ton certificat"><p>Appuie longuement sur l'image pour l'enregistrer ou la partager.</p></div></div>
 <div class="nts" id="nts" aria-live="polite"></div>
 
 <div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="mc"><button class="mx" id="mx" aria-label="Fermer">×</button><div class="mi"><img id="mdI" alt=""></div><div><span class="tagx" id="mdK"></span><h3 id="mdT"></h3><ul id="mdL"></ul><a class="go" id="mdA" href="#" data-dl="">Télécharger</a><p class="note" id="mdN"></p></div></div></div>
@@ -447,21 +453,62 @@ function renderP(){if(!PF)return;$("meName").textContent=PF.n;$("av").textConten
   const nx=GR.find(x=>x.m>n);$("lvBar").style.width=n/L.length*100+"%";
   $("lvTxt").textContent=n>=L.length?"Les 10 leçons sont terminées. Ton certificat est prêt.":nx?`${n} leçon${n>1?"s":""} sur ${L.length}. Encore ${nx.m-n} pour devenir ${nx.n}.`:`${n} leçons sur ${L.length}. Encore ${L.length-n} pour ton certificat.`;
   const all=n>=L.length;$("lock").hidden=all;$("certBtn").hidden=!all;$("lockTxt").textContent=`Débloqué après les ${L.length} leçons · ${n}/${L.length}`;drawCert()}
-function drawCert(){const c=$("cv"),x=c.getContext("2d"),W=c.width,H=c.height;
-  x.fillStyle="#fbf8f2";x.fillRect(0,0,W,H);x.strokeStyle="#0f1b3d";x.lineWidth=16;x.strokeRect(40,40,W-80,H-80);x.strokeStyle="#ff7a1a";x.lineWidth=4;x.strokeRect(72,72,W-144,H-144);
-  const g=x.createRadialGradient(W-120,120,10,W-120,120,420);g.addColorStop(0,"rgba(255,122,26,.25)");g.addColorStop(1,"rgba(255,122,26,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.textAlign="center";x.fillStyle="#ff7a1a";x.font="600 34px Outfit, Inter, sans-serif";x.fillText("ATELIER SKILLS",W/2,190);
-  x.fillStyle="#0f1b3d";x.font="700 84px Outfit, Inter, sans-serif";x.fillText("Certificat de fin de formation",W/2,300);
-  x.fillStyle="#686660";x.font="400 34px Inter, sans-serif";x.fillText("Ce certificat est remis à",W/2,400);
-  x.fillStyle="#ff7a1a";x.font="400 120px 'Patrick Hand', cursive";x.fillText(PF?PF.n:"Ton prénom",W/2,530);
-  x.fillStyle="#18181b";x.font="500 34px Inter, sans-serif";x.fillText((PF?PF.m:"")+" · carnet "+(PF?PF.id:""),W/2,600);
-  x.fillStyle="#3a3a40";x.font="400 34px Inter, sans-serif";x.fillText("pour avoir suivi les 10 leçons de la formation",W/2,690);
-  x.fillStyle="#0f1b3d";x.font="600 40px Outfit, Inter, sans-serif";x.fillText("« Crée ton premier skill Claude, et vends-le »",W/2,750);
-  x.strokeStyle="#cfc8bb";x.lineWidth=2;x.beginPath();x.moveTo(260,930);x.lineTo(700,930);x.moveTo(900,930);x.lineTo(1340,930);x.stroke();
-  x.fillStyle="#18181b";x.font="600 30px Inter, sans-serif";x.fillText(fmtD(Date.now()),480,910);x.font="400 'Patrick Hand'";x.font="400 52px 'Patrick Hand', cursive";x.fillText("C. M. Houndjado",1120,910);
-  x.fillStyle="#686660";x.font="400 24px Inter, sans-serif";x.fillText("Date",480,970);x.fillText("Celestin Mickael Houndjado, formateur",1120,970);
-  x.beginPath();x.arc(W/2,930,62,0,7);x.fillStyle="#ff7a1a";x.fill();x.fillStyle="#fff";x.beginPath();x.moveTo(W/2-18,900);x.lineTo(W/2+30,930);x.lineTo(W/2-18,960);x.fill()}
-$("certBtn").onclick=async()=>{if(!DL){ntoast("⚠️","Téléchargement indisponible","Ouvre la page dans un navigateur.");return}const b=await new Promise(r=>$("cv").toBlob(r,"image/png"));try{await DL.save({filename:`certificat-atelier-skills-${(PF.n||"apprenti").toLowerCase().replace(/[^a-z0-9]+/gi,"-")}.png`,data:b});ntoast("🏅","Certificat enregistré","Bravo, tu peux le partager.")}catch(e){ntoast("⚠️","Téléchargement annulé","Réessaie quand tu veux.")}};
+function drawCert(){const c=$("cv"),x=c.getContext("2d"),W=c.width,H=c.height,NAVY="#0f1b3d",OR="#ff7a1a",GOLD="#c9932e",INK="#1c1c22";
+  const nm=PF?PF.n:"Ton prénom",met=PF?PF.m:"",id=PF?PF.id:"AS-0000-0000",dt=fmtD(PF&&PF.cd?PF.cd:Date.now());
+  x.save();x.clearRect(0,0,W,H);
+  const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#fffdf7");bg.addColorStop(1,"#f8f1e3");x.fillStyle=bg;x.fillRect(0,0,W,H);
+  // guilloche
+  x.save();x.globalAlpha=.10;x.strokeStyle=GOLD;x.lineWidth=1.4;
+  for(let k=0;k<26;k++){x.beginPath();for(let px=0;px<=W;px+=8){const y=H*.5+Math.sin(px/140+k*.45)*(220+k*9)*Math.sin(px/(W/3.2)+k*.12);px?x.lineTo(px,y):x.moveTo(px,y)}x.stroke()}
+  x.restore();
+  // watermark ring
+  x.save();x.globalAlpha=.05;x.fillStyle=OR;x.beginPath();x.arc(W/2,H/2,560,0,7);x.fill();x.restore();
+  // borders
+  x.fillStyle=NAVY;x.fillRect(0,0,W,46);x.fillRect(0,H-46,W,46);x.fillRect(0,0,46,H);x.fillRect(W-46,0,46,H);
+  x.strokeStyle=GOLD;x.lineWidth=5;x.strokeRect(78,78,W-156,H-156);x.lineWidth=1.5;x.strokeRect(96,96,W-192,H-192);
+  const corner=(cx,cy,sx,sy)=>{x.save();x.translate(cx,cy);x.scale(sx,sy);x.strokeStyle=GOLD;x.lineWidth=4;x.beginPath();x.moveTo(0,120);x.quadraticCurveTo(0,0,120,0);x.stroke();x.lineWidth=2;x.beginPath();x.moveTo(24,140);x.quadraticCurveTo(24,24,140,24);x.stroke();x.fillStyle=OR;x.beginPath();x.moveTo(0,0);x.lineTo(14,-14);x.lineTo(28,0);x.lineTo(14,14);x.closePath();x.translate(-14,0);x.fill();x.restore()};
+  corner(118,118,1,1);corner(W-118,118,-1,1);corner(118,H-118,1,-1);corner(W-118,H-118,-1,-1);
+  x.textAlign="center";
+  // logo
+  const ly=210;x.fillStyle=OR;x.beginPath();x.roundRect(W/2-250,ly-34,68,68,16);x.fill();x.fillStyle="#fff";x.beginPath();x.moveTo(W/2-226,ly-16);x.lineTo(W/2-226,ly+16);x.lineTo(W/2-198,ly);x.fill();
+  x.fillStyle=NAVY;x.textAlign="left";x.font="700 54px Outfit, Inter, sans-serif";x.fillText("Atelier Skills",W/2-160,ly+19);x.textAlign="center";
+  x.fillStyle=GOLD;x.font="600 30px Inter, sans-serif";x.save();x.letterSpacing="14px";x.fillText("CERTIFICAT",W/2,ly+120);x.restore();
+  x.fillStyle=NAVY;x.font="700 112px 'Cormorant Garamond', Georgia, serif";x.fillText("de fin de formation",W/2,ly+240);
+  x.strokeStyle=GOLD;x.lineWidth=2;x.beginPath();x.moveTo(W/2-330,ly+290);x.lineTo(W/2-40,ly+290);x.moveTo(W/2+40,ly+290);x.lineTo(W/2+330,ly+290);x.stroke();
+  x.fillStyle=OR;x.beginPath();x.moveTo(W/2,ly+276);x.lineTo(W/2+14,ly+290);x.lineTo(W/2,ly+304);x.lineTo(W/2-14,ly+290);x.fill();
+  x.fillStyle="#5b5b63";x.font="italic 600 46px 'Cormorant Garamond', Georgia, serif";x.fillText("Ce certificat est fièrement remis à",W/2,ly+390);
+  let fs=200;x.font=`400 ${fs}px 'Great Vibes', cursive`;while(x.measureText(nm).width>W-700&&fs>90){fs-=8;x.font=`400 ${fs}px 'Great Vibes', cursive`}
+  x.fillStyle=OR;x.fillText(nm,W/2,ly+590);
+  x.strokeStyle=NAVY;x.lineWidth=2;x.beginPath();x.moveTo(W/2-520,ly+630);x.lineTo(W/2+520,ly+630);x.stroke();
+  if(met){x.fillStyle=NAVY;x.font="600 36px Inter, sans-serif";x.fillText(met,W/2,ly+690)}
+  x.fillStyle=INK;x.font="600 46px 'Cormorant Garamond', Georgia, serif";x.fillText("pour avoir suivi l'intégralité des 10 leçons de la formation",W/2,ly+780);
+  x.fillStyle=NAVY;x.font="700 62px 'Cormorant Garamond', Georgia, serif";x.fillText("« Crée et vends tes skills Claude »",W/2,ly+860);
+  x.fillStyle=GOLD;x.font="600 28px Inter, sans-serif";x.fillText("CONCEVOIR  ·  CONSTRUIRE  ·  TESTER  ·  VENDRE UN SKILL",W/2,ly+930);
+  // bottom: date / seal / signature
+  const by=H-260;
+  x.fillStyle=INK;x.font="600 40px 'Cormorant Garamond', Georgia, serif";x.fillText(dt,560,by);
+  x.strokeStyle="#9c8f78";x.lineWidth=2;x.beginPath();x.moveTo(330,by+22);x.lineTo(790,by+22);x.moveTo(W-790,by+22);x.lineTo(W-330,by+22);x.stroke();
+  x.fillStyle="#6b6b73";x.font="500 26px Inter, sans-serif";x.fillText("Date de délivrance",560,by+64);x.fillText("Celestin Mickael Houndjado, formateur",W-560,by+64);
+  x.fillStyle=NAVY;x.font="400 84px 'Great Vibes', cursive";x.fillText("C. M. Houndjado",W-560,by-4);
+  // seal
+  const sx=W/2,sy=by-10;
+  x.fillStyle=OR;[[-1,1],[1,1]].forEach(([d])=>{x.beginPath();x.moveTo(sx+d*30,sy+60);x.lineTo(sx+d*85,sy+195);x.lineTo(sx+d*55,sy+175);x.lineTo(sx+d*35,sy+205);x.lineTo(sx+d*-10,sy+80);x.fill()});
+  x.beginPath();for(let k=0;k<48;k++){const a=k/48*Math.PI*2,r=k%2?138:150;x.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r)}x.closePath();
+  const sg=x.createRadialGradient(sx-40,sy-50,10,sx,sy,150);sg.addColorStop(0,"#ffe08a");sg.addColorStop(.55,"#e3a93a");sg.addColorStop(1,"#a8711c");x.fillStyle=sg;x.fill();
+  x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=3;x.beginPath();x.arc(sx,sy,112,0,7);x.stroke();x.beginPath();x.arc(sx,sy,96,0,7);x.stroke();
+  x.save();x.fillStyle="#fff";x.font="700 19px Inter, sans-serif";const txt="ATELIER SKILLS  •  CERTIFIÉ  •  ATELIER SKILLS  •  CERTIFIÉ  •  ";const R=122;
+  for(let k=0;k<txt.length;k++){const a=-Math.PI/2+k/txt.length*Math.PI*2;x.save();x.translate(sx+Math.cos(a)*R*.86,sy+Math.sin(a)*R*.86);x.rotate(a+Math.PI/2);x.fillText(txt[k],0,0);x.restore()}x.restore();
+  x.fillStyle=NAVY;x.beginPath();x.arc(sx,sy,62,0,7);x.fill();x.fillStyle=OR;x.beginPath();x.moveTo(sx-18,sy-30);x.lineTo(sx-18,sy+30);x.lineTo(sx+32,sy);x.fill();
+  // number
+  x.fillStyle="#8b8b93";x.font="500 24px Inter, sans-serif";x.fillText("Certificat N° "+id,560,by+108);
+  x.restore()}
+function certName(){return `certificat-atelier-skills-${(PF&&PF.n||"apprenti").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-")}.png`}
+$("certBtn").onclick=async()=>{if(PF&&!PF.cd){PF.cd=Date.now();LS.s("as-prof",PF)}await certFonts();drawCert();
+  const b=await new Promise(r=>$("cv").toBlob(r,"image/png"));
+  if(typeof DL!=="undefined"&&DL){try{await DL.save({filename:certName(),data:b});ntoast("🏅","Certificat enregistré","Bravo, tu peux le partager.");return}catch(e){if(e&&e.code==="declined"){ntoast("⚠️","Téléchargement annulé","Réessaie quand tu veux.");return}}}
+  const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=certName();document.body.appendChild(a);a.click();a.remove();
+  $("cvBig").src=u;$("cvm").hidden=false;ntoast("🏅","Ton certificat est prêt","S'il ne s'est pas téléchargé, appuie longuement sur l'image pour l'enregistrer.")};
+let _cf=null;function certFonts(){if(!_cf)_cf=Promise.all(["700 40px 'Cormorant Garamond'","600 40px 'Cormorant Garamond'","italic 600 40px 'Cormorant Garamond'","400 40px 'Great Vibes'","700 40px Outfit","600 20px Inter"].map(f=>document.fonts?document.fonts.load(f).catch(()=>0):0)).catch(()=>0);return _cf}
 const idc=$("idc");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){idc.parentElement.addEventListener("pointermove",e=>{const r=idc.getBoundingClientRect();idc.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*24+"deg");idc.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*16+"deg")});idc.parentElement.addEventListener("pointerleave",()=>{idc.style.removeProperty("--ry");idc.style.removeProperty("--rx")})}
 function openOb(edit){$("ob").hidden=false;$("obReset").hidden=!edit;$("obS").textContent=edit?"Modifier mon carnet":"Ouvre ton carnet d'apprenti";$("obGo").textContent=edit?"Enregistrer":"Entrer dans l'atelier";if(edit&&PF){$("fN").value=PF.n;$("fM").value=PF.m;document.querySelectorAll("[name=g]").forEach(r=>r.checked=r.value===PF.g)}setTimeout(()=>$("fN").focus(),50)}
 $("meBtn").onclick=()=>openOb(!!PF);
@@ -521,7 +568,7 @@ dash();route();
 renderN();if(PF){renderP();checkNew()}
 (async()=>{const q=new URLSearchParams(location.search).get("code");if(q)history.replaceState(null,"",location.pathname+location.hash);
   const c=q||LS.g("as-code");let ok=false;if(c)ok=await unlock(c,!q);if(q&&!ok)openCode();if(!PF)openOb(false)})();
-if(document.fonts)document.fonts.ready.then(()=>{if(PF)drawCert()});
+certFonts().then(()=>{if(PF)drawCert()});$("cvX").onclick=()=>$("cvm").hidden=true;
 }
 </script>
 </body>
