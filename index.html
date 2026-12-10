@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 /* VOICE: atelier du futur, précis et chaleureux
    IDEA: un radar qui scanne ton métier et en sort un outil
@@ -97,15 +97,31 @@ nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:spac
 .lk pre{margin:0;padding:12px 14px;font:400 13px/1.7 var(--m);color:#dfe5f5;filter:blur(6px);user-select:none;white-space:pre-wrap}
 .lk .ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;background:rgba(10,19,48,.55);backdrop-filter:blur(2px);font-size:14px;padding:10px}
 .lk .ov b{font:700 15px var(--d);color:var(--or2)}
-.cert{position:relative;max-width:760px;margin:0 auto;aspect-ratio:1.414/1;border-radius:18px;padding:clamp(18px,4vw,44px);background:linear-gradient(135deg,#fffdf7,#f6f4ef);color:#18181b;box-shadow:0 40px 100px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(6px,1.4vw,14px);overflow:hidden}
-.cert:before{content:"";position:absolute;inset:clamp(8px,1.5vw,16px);border:2px solid #ff7a1a;border-radius:12px;pointer-events:none}
-.cert small{font:600 clamp(10px,1.4vw,13px) var(--m);letter-spacing:.12em;color:#9a3a00}
-.cert h3{font-size:clamp(22px,4vw,40px);color:#0f1b3d}
-.cert .nm{font:700 clamp(20px,3.6vw,34px) var(--d);color:#0f1b3d;filter:blur(7px);user-select:none;transition:filter .8s}.cert .nm.on{filter:none}
-.cert .mt{font-size:clamp(13px,1.8vw,17px);color:#3f3f46}.cert .mt b{color:#9a3a00}
-.cert .bl{filter:blur(4px);font-size:clamp(11px,1.5vw,14px);color:#52525b;user-select:none}
-.seal{position:absolute;right:clamp(16px,4vw,48px);bottom:clamp(16px,4vw,44px);width:clamp(56px,10vw,96px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffd2a8,#ff7a1a 50%,#9a3a00);box-shadow:0 8px 24px rgba(154,58,0,.4);filter:blur(3px)}
-.cbadge{position:absolute;top:clamp(14px,3vw,30px);left:50%;transform:translateX(-50%);display:inline-flex;gap:8px;align-items:center;background:#0a1330;color:#fff;font:600 12px var(--m);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.grades{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 30px}
+.gr{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font:600 14px var(--b)}
+.gr i{width:10px;height:10px;border-radius:50%;background:var(--or);box-shadow:0 0 12px var(--or)}.gr.last{border-color:rgba(255,122,26,.55);color:var(--or2)}
+.arw{color:var(--mut);font:600 14px var(--m)}
+.certw{position:relative;max-width:880px;margin:0 auto;padding:clamp(6px,1.4vw,14px);border-radius:16px;background:linear-gradient(135deg,#ffb37a,#ff7a1a 40%,#9a3a00);box-shadow:0 50px 120px rgba(0,0,0,.55),0 0 60px rgba(255,122,26,.25)}
+.cert{position:relative;container-type:inline-size;aspect-ratio:1.414/1;border-radius:10px;overflow:hidden;color:#1d1d24;background:radial-gradient(120% 90% at 50% 0%,#fffdf7,#f6efe2 70%,#efe3cc);display:flex;flex-direction:column;align-items:center;text-align:center;padding:5cqw 7cqw 4cqw}
+.cert:before{content:"";position:absolute;inset:2.2cqw;border:.35cqw double #0f1b3d;border-radius:6px;pointer-events:none}
+.cert:after{content:"";position:absolute;inset:3.2cqw;border:1px solid rgba(154,58,0,.45);border-radius:4px;pointer-events:none}
+.wm{position:absolute;inset:0;display:grid;place-items:center;font:700 34cqw/1 "Cormorant Garamond",serif;color:rgba(15,27,61,.035);pointer-events:none;user-select:none}
+.co{position:absolute;width:6cqw;height:6cqw;border:.4cqw solid #ff7a1a}.co.a{top:3.8cqw;left:3.8cqw;border-right:0;border-bottom:0}.co.b{top:3.8cqw;right:3.8cqw;border-left:0;border-bottom:0}.co.c{bottom:3.8cqw;left:3.8cqw;border-right:0;border-top:0}.co.d{bottom:3.8cqw;right:3.8cqw;border-left:0;border-top:0}
+.ctop{display:flex;align-items:center;gap:1.2cqw;font:600 1.45cqw var(--m);letter-spacing:.3em;color:#9a3a00}.ctop img{width:3.4cqw;height:3.4cqw;border-radius:.8cqw}
+.ctitle{font:600 5.4cqw/1 "Cormorant Garamond",serif;color:#0f1b3d;margin:2.2cqw 0 .6cqw;letter-spacing:.01em}
+.csub{font:600 1.5cqw var(--m);letter-spacing:.35em;color:#0f1b3d;opacity:.7}
+.rule{width:22cqw;height:.25cqw;margin:2cqw auto;background:linear-gradient(90deg,transparent,#ff7a1a,transparent)}
+.ctx{font:italic 500 2cqw "Cormorant Garamond",serif;color:#3f3f46}
+.cname{font:400 7cqw/1.15 "Great Vibes",cursive;color:#9a3a00;margin:1cqw 0;min-height:7.6cqw;filter:blur(1.2cqw);transition:filter .9s;user-select:none}.cname.on{filter:none}
+.cbody{font:500 2cqw/1.5 "Cormorant Garamond",serif;color:#27272a;max-width:62cqw}.cbody b{color:#9a3a00;font-weight:700}
+.cgrade{margin-top:1.4cqw;display:inline-flex;align-items:center;gap:1cqw;font:700 1.5cqw var(--m);letter-spacing:.25em;color:#0f1b3d;border:1px solid rgba(15,27,61,.3);border-radius:999px;padding:.7cqw 2cqw}
+.cfoot{margin-top:auto;width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:3cqw}
+.cf{display:flex;flex-direction:column;align-items:center;gap:.5cqw;font:500 1.45cqw var(--b);color:#3f3f46}
+.cf .ln{width:100%;max-width:24cqw;border-top:1px solid #52525b;padding-top:.7cqw}
+.blur{filter:blur(.55cqw);user-select:none}
+.sig{font:400 4.6cqw/1 "Great Vibes",cursive;color:#0f1b3d;transform:rotate(-4deg)}
+.stamp{width:15cqw;height:15cqw;transform:rotate(-12deg);opacity:.92;mix-blend-mode:multiply}
+.cbadge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;gap:8px;align-items:center;background:#0a1330;color:#fff;font:600 12px var(--m);padding:8px 16px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,122,26,.6);box-shadow:0 8px 24px rgba(0,0,0,.4)}
 @media (max-width:520px){.ch{font-size:11px;padding:6px 9px;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-36cqw) rotate(calc(-1 * var(--a)))}.snap{width:100%;padding:0 20px}}
 </style>
 <div class="w">
@@ -136,6 +152,25 @@ nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:spac
 </div>
 </div>
 </header>
+</div>
+
+<style>
+.trust{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));padding:0 0 40px}
+.tr{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--glass);font-size:14.5px}
+.tr b{display:block;font-weight:600}.tr span{color:var(--mut);font-size:13px}
+.tr .ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,122,26,.12);border:1px solid rgba(255,122,26,.3)}
+.why{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.wy{border:1px solid var(--line);border-radius:20px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));display:flex;flex-direction:column;gap:8px}
+.wy h3{font-size:19px}.wy p{margin:0;color:var(--mut);font-size:15px}
+.note{margin-top:18px;font-size:13.5px;color:var(--mut);max-width:60em}
+</style>
+<div class="w">
+<div class="trust">
+<div class="tr"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><b>Paiement sécurisé</b><span>via Maketou</span></div></div>
+<div class="tr"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div><div><b>Mobile Money et carte</b><span>MTN, Moov, Orange, Wave selon ton pays</span></div></div>
+<div class="tr"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><div><b>Accès immédiat</b><span>ton code arrive après le paiement</span></div></div>
+<div class="tr"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg></div><div><b>Formateur joignable</b><span>sur WhatsApp, directement</span></div></div>
+</div>
 </div>
 
 <style>
@@ -259,20 +294,52 @@ h2{font-size:clamp(30px,4vw,44px);margin:12px 0 16px}
 
 <div class="w">
 <section class="rv" id="certificat">
-<span class="eb">// TON CERTIFICAT T'ATTEND</span>
-<h2>À la leçon 10, il porte ton nom.</h2>
-<p class="lead">Chaque grade franchi dans l'Atelier te rapproche de ton certificat. Entre ton prénom et ton métier en haut de page : ils s'inscrivent dessus. Le reste se débloque dans l'Atelier.</p>
-<div class="cert" role="img" aria-label="Aperçu flouté du certificat de fin de formation">
+<span class="eb">// TON CERTIFICAT DE FIN D'APPRENTISSAGE</span>
+<h2>À la fin de l'Atelier, il porte ton nom.</h2>
+<p class="lead">Dans l'Atelier, tu avances par grades, comme un apprenti. À la dernière leçon, tu reçois ton certificat signé, avec ton métier et le cachet de One Person Intelligence.</p>
+<div class="grades"><span class="gr"><i></i>Apprenti</span><span class="arw">→</span><span class="gr"><i></i>Compagnon</span><span class="arw">→</span><span class="gr"><i></i>Maître artisan</span><span class="arw">→</span><span class="gr last"><i></i>Certificat</span></div>
+<div class="certw">
 <span class="cbadge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffb37a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Débloqué à la leçon 10</span>
-<small>ATELIER SKILLS · ONE PERSON INTELLIGENCE</small>
-<h3>Certificat de créateur de skill</h3>
-<span class="mt">décerné à</span>
-<span class="nm cnm">Ton prénom ici</span>
-<span class="mt">pour son skill de métier · <b class="cmet">Ton métier</b></span>
-<span class="bl">A conçu, construit, testé et emballé un skill Claude prêt à vendre</span>
-<span class="bl">N° de carnet · Grade · Date</span>
-<div class="seal" aria-hidden="true"></div>
+<div class="cert" role="img" aria-label="Aperçu du certificat de fin d'apprentissage Atelier Skills, signé et tamponné">
+<div class="wm" aria-hidden="true">OPI</div>
+<i class="co a"></i><i class="co b"></i><i class="co c"></i><i class="co d"></i>
+<div class="ctop"><img src="logo-opi.png" alt="">ONE PERSON INTELLIGENCE</div>
+<div class="ctitle">Certificat de fin d'apprentissage</div>
+<div class="csub">ATELIER SKILLS · CRÉATEUR DE SKILLS CLAUDE</div>
+<div class="rule"></div>
+<div class="ctx">Le présent certificat atteste que</div>
+<div class="cname cnm">Ton prénom</div>
+<div class="cbody">a suivi les 10 leçons de l'Atelier Skills, et a conçu, construit, testé et emballé un skill Claude prêt à vendre dans le métier de <b class="cmet">ton métier</b>.</div>
+<span class="cgrade">GRADE · MAÎTRE ARTISAN</span>
+<div class="cfoot">
+<div class="cf"><span class="blur">Délivré à Cotonou, le 00/00/2027</span><span class="ln">Date et lieu</span><span class="blur">N° OPI-AS-2027-0000</span></div>
+<svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+<defs><path id="cr" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+<circle cx="100" cy="100" r="94" fill="none" stroke="#c2410c" stroke-width="5"/>
+<circle cx="100" cy="100" r="86" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="100" cy="100" r="52" fill="none" stroke="#c2410c" stroke-width="2.5"/>
+<text font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#c2410c" letter-spacing="3"><textPath href="#cr">ONE PERSON INTELLIGENCE · ATELIER SKILLS · COTONOU ·</textPath></text>
+<text x="100" y="98" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="34" font-weight="700" fill="#c2410c">OPI</text>
+<text x="100" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#c2410c" letter-spacing="2">CERTIFIÉ</text>
+</svg>
+<div class="cf"><span class="sig">Mickael Houndjado</span><span class="ln">Celestin Mickael Houndjado</span><span>Fondateur et formateur</span></div>
 </div>
+</div>
+</div>
+</section>
+</div>
+
+<div class="w">
+<section class="rv">
+<span class="eb">// ACHÈTE EN CONFIANCE</span>
+<h2>Ce que tu sais avant de payer.</h2>
+<div class="why">
+<div class="wy"><h3>Un vrai formateur, identifié</h3><p>Celestin Mickael Houndjado, entrepreneur à Cotonou. Son nom est sur chaque certificat, et tu peux lui écrire sur WhatsApp avant d'acheter.</p></div>
+<div class="wy"><h3>Un contenu que tu vois d'abord</h3><p>Le programme des 10 leçons, leurs miniatures et les 7 bonus sont visibles sur cette page. Tu sais exactement ce que tu achètes.</p></div>
+<div class="wy"><h3>Un paiement protégé</h3><p>Le paiement passe par Maketou, une plateforme de paiement en ligne. Tu reçois ton code d'accès automatiquement.</p></div>
+<div class="wy"><h3>Aucune fausse promesse</h3><p>On ne te promet pas de gains. On t'apprend à construire un outil utile ; tes ventes dépendent ensuite de ton travail.</p></div>
+</div>
+<p class="note">Les skills sont une fonctionnalité de Claude, l'assistant IA d'Anthropic. Atelier Skills est une formation indépendante, créée par One Person Intelligence ; elle n'est ni éditée ni certifiée par Anthropic.</p>
 </section>
 </div>
 
