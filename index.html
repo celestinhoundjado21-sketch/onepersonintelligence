@@ -390,6 +390,21 @@ h2{font-size:clamp(30px,4vw,44px);margin:12px 0 16px}
 .lock{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;color:#fff;background:rgba(10,19,48,.62);backdrop-filter:blur(3px);padding:16px}
 .lock b{font-family:Outfit;font-size:20px}
 .lock span{font-size:14px;color:rgba(255,255,255,.8)}
+.pc{aspect-ratio:1.586;display:flex;flex-direction:column;gap:2.6cqw;container-type:inline-size;padding:5.5cqw 6cqw !important;border:1px solid rgba(255,255,255,.18);background:radial-gradient(130% 110% at 100% 0%,rgba(255,122,26,.75),rgba(255,122,26,0) 55%),radial-gradient(90% 90% at 0% 100%,rgba(59,111,224,.45),transparent 60%),linear-gradient(135deg,#1a2b5c,#0a1330 70%) !important;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.25);transform-style:preserve-3d;transition:transform .15s ease-out}
+.pc:before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px);pointer-events:none}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start}
+.pc-brand b{display:block;font:700 5.2cqw/1 var(--d);letter-spacing:-.01em}.pc-brand em{font:600 2.6cqw var(--m);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.pc-logo{width:11cqw;height:11cqw;border-radius:2.6cqw;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.pc-mid{display:flex;align-items:center;gap:3cqw;margin-top:1cqw}.pc-chip{width:13cqw}.pc-nfc{width:6.5cqw}
+.pc-num{font:600 5.4cqw/1 var(--m);letter-spacing:.12em;color:#f6f4ef;text-shadow:0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(255,255,255,.2)}
+.pc-prog{display:flex;align-items:center;gap:3cqw;font:500 2.8cqw var(--b);color:rgba(255,255,255,.75)}.pc-prog b{color:#ffb37a}
+.pc-bar{flex:1;height:1.4cqw;border-radius:1cqw;background:rgba(255,255,255,.15);overflow:hidden}.pc-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff7a1a,#ffd2a8)}
+.pc-bot{margin-top:auto;display:grid;grid-template-columns:1fr auto auto;gap:4cqw;align-items:end}
+.pc-bot small{display:block;font:600 2.3cqw var(--m);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.pc-name{display:block;font:600 4.6cqw/1.1 var(--m);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(255,255,255,.2)}
+.pc-met{font:600 2.9cqw var(--b);color:#ffb37a}.pc-r b{font:600 3cqw var(--m)}
+.pc-mc{display:flex}.pc-mc i{width:9cqw;height:9cqw;border-radius:50%;background:#ff7a1a;opacity:.95}.pc-mc i+i{margin-left:-3.6cqw;background:#ffd2a8;mix-blend-mode:screen}
+.card3d{container-type:inline-size}
 .idt .lg2{width:26px;height:26px;border-radius:8px;background:var(--or);display:grid;place-items:center}
 .cert canvas{filter:blur(9px) saturate(.9);transform:scale(1.04)}
 .lock{background:rgba(10,19,48,.55)}
@@ -405,10 +420,18 @@ h2{font-size:clamp(30px,4vw,44px);margin:12px 0 16px}
 <h2>Ton carnet d'apprenti</h2>
 <p class="lead">Dans un atelier, on avance par grades. Termine les leçons pour passer de grade, jusqu'à ton certificat.</p>
 <div class="cg">
-<div class="card3d"><div class="idc" id="idc">
-<div class="idt"><span class="lg2"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#fff"/></svg></span><b>Atelier Skills</b><em>Carnet d'apprenti</em></div>
-<div class="idm"><div class="idav" id="idav">A</div><div><small>Apprenti</small><b id="idN">Ton prénom</b><span id="idM">Ton métier</span></div></div>
-<div class="idf"><div><small>Entré le</small><b id="idD">—</b></div><div><small>N° de carnet</small><b id="idI">—</b></div><div><small>Grade</small><b id="idG">Apprenti</b></div></div>
+<div class="card3d"><div class="idc pc" id="idc">
+<div class="pc-top"><span class="pc-brand"><b>Atelier Skills</b><em>Carnet d'apprenti</em></span><img class="pc-logo" src="logo-opi.png" alt="One Person Intelligence"></div>
+<div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><defs><linearGradient id="chg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a8"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#a5741c"/></linearGradient></defs><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg)" stroke="#8a5d12" stroke-width="1"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg>
+<svg class="pc-nfc" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19"/></svg></div>
+<div class="pc-num" id="idI">AS •••• •••• ••••</div>
+<div class="pc-prog"><div class="pc-bar"><i style="width:0%"></i></div><span>0/10 leçons · <b id="idG">Apprenti</b></span></div>
+<div class="pc-bot">
+<div><small>Titulaire</small><b class="pc-name" id="idN">TON PRÉNOM</b><span class="pc-met" id="idM">Ton métier</span></div>
+<div class="pc-r"><small>Depuis</small><b id="idD">—</b></div>
+<div class="pc-mc" aria-hidden="true"><i></i><i></i></div>
+</div>
+<span class="idav" id="idav" hidden>A</span>
 <div class="shine"></div>
 </div></div>
 <div class="lvp">
@@ -556,7 +579,7 @@ function drawCert(){const c=$("cv"),x=c.getContext("2d"),W=c.width,H=c.height,NA
 const fontsReady=Promise.all(["700 40px 'Cormorant Garamond'","600 40px 'Cormorant Garamond'","400 40px 'Great Vibes'","700 40px Outfit","600 20px Inter"].map(f=>document.fonts?document.fonts.load(f).catch(()=>0):0)).catch(()=>0);
 fontsReady.then(drawCert);
 function setProfile(n,m){PF={n,m,d:Date.now(),id:"AS-"+new Date().getFullYear()+"-"+String(Math.floor(1000+Math.random()*9000))};
-$("idav").textContent=n.charAt(0).toUpperCase();$("idN").textContent=n;$("idM").textContent=m;$("idD").textContent=fmtD(PF.d);$("idI").textContent=PF.id;fontsReady.then(drawCert)}
+$("idav").textContent=n.charAt(0).toUpperCase();$("idN").textContent=n;$("idM").textContent=m;$("idD").textContent=new Date(PF.d).toLocaleDateString("fr-FR",{month:"2-digit",year:"2-digit"});$("idI").textContent="AS "+PF.id.slice(3,7)+" "+PF.id.slice(8)+" "+String(Math.floor(1000+Math.random()*9000));fontsReady.then(drawCert)}
 function ntoast(ic,ti,tx){const d=document.createElement("div");d.className="nt";const a=document.createElement("span");a.className="nic";a.textContent=ic;const w=document.createElement("div");const b=document.createElement("b");b.textContent=ti;const t=document.createElement("span");t.textContent=tx;w.append(b,t);d.append(a,w);const box=$("nts");box.appendChild(d);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>{d.classList.add("out");setTimeout(()=>d.remove(),400)},5200)}
 function renderN(){const u=NT.filter(x=>x.u).length;$("bdg").hidden=!u;$("bdg").textContent=u;const L2=$("nList");L2.textContent="";
 if(!NT.length){const e=document.createElement("div");e.className="nempty";e.textContent="Aucune notification pour l'instant.";L2.appendChild(e);return}
@@ -567,6 +590,7 @@ $("nRead").onclick=()=>{NT.forEach(x=>x.u=0);LS.s("opi-notif",NT);renderN()};
 document.addEventListener("click",e=>{if(!$("np").hidden&&!e.target.closest("#np,#bell")){$("np").hidden=true;$("bell").setAttribute("aria-expanded","false")}});
 renderN();
 if(!NT.length)setTimeout(()=>push("👋","Bienvenue dans l'Atelier Skills","Entre ton prénom et ton métier, puis appuie sur Snap."),1500);
+{const cd=$("idc"),wr=cd.parentElement;if(!rm&&matchMedia("(hover:hover)").matches){wr.addEventListener("mousemove",e=>{const r=wr.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;cd.style.transform=`rotateY(${px*16}deg) rotateX(${-py*12}deg)`});wr.addEventListener("mouseleave",()=>{cd.style.transform=""})}}
 window.__opiSnap=(n,m,skill)=>{setProfile(n,m);
 setTimeout(()=>push("🔨","Ton carnet d'apprenti est prêt, "+n,"Grade de départ : Apprenti. Il s'active à ton inscription."),400);
 setTimeout(()=>push("🎯","Ton skill à créer : "+skill,"La suite se construit dans l'Atelier, leçons 3 à 8.",true),900);
