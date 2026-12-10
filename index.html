@@ -121,6 +121,10 @@ nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:spac
 .blur{filter:blur(.55cqw);user-select:none}
 .sig{font:400 4.6cqw/1 "Great Vibes",cursive;color:#0f1b3d;transform:rotate(-4deg)}
 .stamp{width:15cqw;height:15cqw;transform:rotate(-12deg);opacity:.92;mix-blend-mode:multiply}
+.cert.locked>*:not(.clk){filter:blur(1.5cqw)!important;user-select:none}
+.clk{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:1.4cqw;text-align:center;background:radial-gradient(circle,rgba(10,19,48,.35),rgba(10,19,48,.65));color:#fff;padding:4cqw}
+.clk .lkr{width:12cqw;height:12cqw;min-width:56px;min-height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(10,19,48,.85);border:2px solid #ff7a1a;box-shadow:0 0 40px rgba(255,122,26,.6);animation:pu 2.4s ease-in-out infinite}
+.clk b{font:700 clamp(17px,3.4cqw,30px) var(--d)}.clk span{font-size:clamp(13px,1.9cqw,17px);color:#e5e7f0;max-width:46ch}
 .cbadge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;gap:8px;align-items:center;background:#0a1330;color:#fff;font:600 12px var(--m);padding:8px 16px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,122,26,.6);box-shadow:0 8px 24px rgba(0,0,0,.4)}
 @media (max-width:520px){.ch{font-size:11px;padding:6px 9px;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-36cqw) rotate(calc(-1 * var(--a)))}.snap{width:100%;padding:0 20px}}
 </style>
@@ -357,7 +361,8 @@ h2{font-size:clamp(30px,4vw,44px);margin:12px 0 16px}
 <div class="grades"><span class="gr"><i></i>Apprenti</span><span class="arw">→</span><span class="gr"><i></i>Compagnon</span><span class="arw">→</span><span class="gr"><i></i>Maître artisan</span><span class="arw">→</span><span class="gr last"><i></i>Certificat</span></div>
 <div class="certw">
 <span class="cbadge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffb37a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Débloqué à la leçon 10</span>
-<div class="cert" role="img" aria-label="Aperçu du certificat de fin d'apprentissage Atelier Skills, signé et tamponné">
+<div class="cert locked" role="img" aria-label="Certificat de fin d'apprentissage verrouillé, débloqué à la leçon 10">
+<div class="clk"><div class="lkr"><svg width="45%" height="45%" viewBox="0 0 24 24" fill="none" stroke="#ffb37a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><b>Certificat verrouillé</b><span>Il se débloque à ton nom, signé et tamponné, quand tu termines la leçon 10.</span></div>
 <div class="wm" aria-hidden="true">OPI</div>
 <i class="co a"></i><i class="co b"></i><i class="co c"></i><i class="co d"></i>
 <div class="ctop"><img src="logo-opi.png" alt="">ONE PERSON INTELLIGENCE</div>
