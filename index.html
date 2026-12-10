@@ -74,6 +74,10 @@ nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:spac
 .ch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-41cqw) rotate(calc(-1 * var(--a)));padding:7px 12px;border-radius:999px;font:600 12.5px var(--b);white-space:nowrap;background:rgba(10,19,48,.85);border:1px solid rgba(255,255,255,.14);color:var(--ink);cursor:pointer;transition:transform .9s cubic-bezier(.6,-.3,.4,1.3),opacity .6s,background .2s,border-color .2s}
 .ch:hover,.ch.sel{background:var(--or);color:#1a0d00;border-color:var(--or)}
 .fast .ch{transform:translate(-50%,-50%) rotate(calc(var(--a) + 540deg)) translateY(0) scale(.2);opacity:0}
+.ent{width:100%;max-width:470px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.ent label{display:flex;flex-direction:column;gap:6px;font:600 12px var(--m);color:var(--or2)}
+.ent input,.ent select{min-height:52px;border-radius:14px;border:1px solid rgba(255,179,122,.35);background:rgba(10,19,48,.8);color:var(--ink);font:500 16px var(--b);padding:0 14px;outline:none}
+.ent input:focus,.ent select:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,122,26,.25)}
 .hud{min-height:26px;font:600 14px var(--m);color:var(--or2);text-align:center}
 .snap{position:relative;overflow:hidden;min-height:60px;padding:0 40px;font-size:18px;border:0;cursor:pointer}
 .snap:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sh 2.8s ease-in-out infinite}@keyframes sh{0%,55%{left:-60%}100%{left:130%}}
@@ -97,7 +101,7 @@ nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:spac
 .cert:before{content:"";position:absolute;inset:clamp(8px,1.5vw,16px);border:2px solid #ff7a1a;border-radius:12px;pointer-events:none}
 .cert small{font:600 clamp(10px,1.4vw,13px) var(--m);letter-spacing:.12em;color:#9a3a00}
 .cert h3{font-size:clamp(22px,4vw,40px);color:#0f1b3d}
-.cert .nm{font:700 clamp(20px,3.6vw,34px) var(--d);color:#0f1b3d;filter:blur(7px);user-select:none}
+.cert .nm{font:700 clamp(20px,3.6vw,34px) var(--d);color:#0f1b3d;filter:blur(7px);user-select:none;transition:filter .8s}.cert .nm.on{filter:none}
 .cert .mt{font-size:clamp(13px,1.8vw,17px);color:#3f3f46}.cert .mt b{color:#9a3a00}
 .cert .bl{filter:blur(4px);font-size:clamp(11px,1.5vw,14px);color:#52525b;user-select:none}
 .seal{position:absolute;right:clamp(16px,4vw,48px);bottom:clamp(16px,4vw,44px);width:clamp(56px,10vw,96px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffd2a8,#ff7a1a 50%,#9a3a00);box-shadow:0 8px 24px rgba(154,58,0,.4);filter:blur(3px)}
@@ -109,7 +113,7 @@ nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:spac
 <div class="tx">
 <span class="eb">// ATELIER SKILLS · FORMATION</span>
 <h1>Arrête de lire des guides. <span>Crée l'outil qui travaille à ta place.</span></h1>
-<p>Un guide se lit, puis s'oublie. Un skill Claude travaille, avec ta méthode, pour toi et pour tes clients. Choisis ton métier, appuie sur Snap : découvre le skill que tu peux créer et vendre.</p>
+<p>Un guide se lit, puis s'oublie. Un skill Claude travaille, avec ta méthode, pour toi et pour tes clients. Entre ton prénom et ton métier, appuie sur Snap : découvre le skill que ton savoir peut devenir.</p>
 <div class="ct"><a class="btn or" href="#rejoindre">Entrer dans l'Atelier</a><a class="btn gh" href="#circuit">Voir le programme</a></div>
 <div class="meta"><span><b>10</b>leçons vidéo</span><span><b>7</b>bonus offerts</span><span><b>1</b>skill prêt à vendre</span></div>
 </div>
@@ -119,10 +123,14 @@ nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:spac
 <div class="nuc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
 <div id="chips"></div>
 </div>
-<div class="hud" id="hud" aria-live="polite">Choisis ton métier sur le radar</div>
+<form class="ent" id="ent" autocomplete="off">
+<label>TON PRÉNOM<input id="pn" name="pn" maxlength="24" placeholder="Ex. Aminata" required></label>
+<label>TON MÉTIER<select id="mt" name="mt" required><option value="">Choisis…</option></select></label>
+</form>
+<div class="hud" id="hud" aria-live="polite">Entre ton prénom et ton métier, puis appuie sur Snap</div>
 <button class="btn or snap" id="snap" type="button">⚡ SNAP · Trouver mon skill</button>
 <div class="res" id="res" aria-live="polite">
-<div class="rc"><span class="eb">// TON SKILL À CRÉER</span><h3 id="rn"></h3><p id="rd"></p></div>
+<div class="rc"><span class="eb" id="rh">// TON SKILL À CRÉER</span><h3 id="rn"></h3><p id="rd"></p></div>
 <div class="term"><div class="tb"><i></i><i></i><i></i><span id="rp">Claude exécute…</span></div><div class="tc cur" id="tc"></div><div class="lk" id="lk" hidden><pre id="lkp"></pre><div class="ov"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb37a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>La suite de ton skill est verrouillée</b><span>Tu la construis dans l'Atelier, leçons 3 à 8.</span></div></div></div>
 <div class="ra"><a class="btn or" href="#rejoindre">Apprendre à le construire</a><button class="btn gh" id="again" type="button">Snapper un autre métier</button></div>
 </div>
@@ -253,13 +261,13 @@ h2{font-size:clamp(30px,4vw,44px);margin:12px 0 16px}
 <section class="rv" id="certificat">
 <span class="eb">// TON CERTIFICAT T'ATTEND</span>
 <h2>À la leçon 10, il porte ton nom.</h2>
-<p class="lead">Chaque grade franchi dans l'Atelier te rapproche de ton certificat. Fais le Snap en haut de page : ton métier s'inscrit dessus.</p>
+<p class="lead">Chaque grade franchi dans l'Atelier te rapproche de ton certificat. Entre ton prénom et ton métier en haut de page : ils s'inscrivent dessus. Le reste se débloque dans l'Atelier.</p>
 <div class="cert" role="img" aria-label="Aperçu flouté du certificat de fin de formation">
 <span class="cbadge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffb37a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Débloqué à la leçon 10</span>
 <small>ATELIER SKILLS · ONE PERSON INTELLIGENCE</small>
 <h3>Certificat de créateur de skill</h3>
 <span class="mt">décerné à</span>
-<span class="nm">Ton prénom ici</span>
+<span class="nm cnm">Ton prénom ici</span>
 <span class="mt">pour son skill de métier · <b class="cmet">Ton métier</b></span>
 <span class="bl">A conçu, construit, testé et emballé un skill Claude prêt à vendre</span>
 <span class="bl">N° de carnet · Grade · Date</span>
@@ -329,7 +337,12 @@ const M=[
 const R=document.getElementById("radar"),C=document.getElementById("chips"),hud=document.getElementById("hud"),btn=document.getElementById("snap"),res=document.getElementById("res"),tc=document.getElementById("tc");
 let sel=-1,busy=false,timer=null;
 const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-M.forEach((m,i)=>{const b=document.createElement("button");b.type="button";b.className="ch";b.textContent=m[0];b.style.setProperty("--a",(i*360/M.length)+"deg");b.onclick=()=>{if(busy)return;sel=i;C.querySelectorAll(".ch").forEach((c,j)=>c.classList.toggle("sel",j===i));hud.textContent="Métier choisi : "+m[0]+". Appuie sur Snap."};C.appendChild(b)});
+const PN=document.getElementById("pn"),MT=document.getElementById("mt");
+M.forEach((m,i)=>{const o=document.createElement("option");o.value=i;o.textContent=m[0];MT.appendChild(o)});
+const pick=i=>{sel=i;MT.value=i;C.querySelectorAll(".ch").forEach((c,j)=>c.classList.toggle("sel",j===i))};
+MT.onchange=()=>{if(MT.value!=="")pick(+MT.value)};
+document.getElementById("ent").onsubmit=e=>{e.preventDefault();btn.click()};
+M.forEach((m,i)=>{const b=document.createElement("button");b.type="button";b.className="ch";b.textContent=m[0];b.style.setProperty("--a",(i*360/M.length)+"deg");b.onclick=()=>{if(busy)return;pick(i);hud.textContent="Métier choisi : "+m[0]+". Appuie sur Snap."};C.appendChild(b)});
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const wrap=(c,t)=>c?'<span class="'+c+'">'+t+'</span>':t;
 function type(L,done){let li=0,ci=0,html="";tc.innerHTML="";tc.classList.add("cur");
@@ -339,15 +352,15 @@ timer=setTimeout(t,ci===0?110:18)};
 if(rm){tc.innerHTML=L.map(l=>wrap(l[0],esc(l[1]))).join("\n");tc.classList.remove("cur")}else t()}
 function lines(m){return [["k","---"],["","name: "+m[1]],["","description: "+m[2].split(".")[0]],["k","---"],["",""],["k","# Étape 1"],["",m[3][0]]]}
 function locked(m){return "# Étape 2\n"+m[3][1]+"\n# Étape 3\n"+m[3][2]+"\n# Ta méthode\nTes chiffres, tes règles, tes astuces de métier.\n✓ Skill assemblé. Prêt à vendre."}
-btn.onclick=()=>{if(busy)return;if(sel<0){sel=Math.floor(Math.random()*(M.length-1));C.querySelectorAll(".ch")[sel].classList.add("sel")}
+btn.onclick=()=>{if(busy)return;const nm=PN.value.trim();if(!nm){hud.textContent="Entre d'abord ton prénom.";PN.focus();return}if(sel<0){hud.textContent="Choisis ton métier.";MT.focus();return}
 busy=true;btn.disabled=true;res.classList.remove("on");clearTimeout(timer);R.classList.add("fast");
-const msg=["Analyse de ton métier…","Recherche de la tâche qui rapporte…","Assemblage du skill…"];let k=0;hud.textContent=msg[0];
+const msg=["Bienvenue "+nm+". Analyse de ton métier…","Recherche de la tâche qui rapporte…","Assemblage de ton skill…"];let k=0;hud.textContent=msg[0];
 const iv=setInterval(()=>{k++;if(k<msg.length)hud.textContent=msg[k]},700);
 setTimeout(()=>{clearInterval(iv);R.classList.remove("fast");const m=M[sel];
 document.getElementById("rn").textContent=m[1];document.getElementById("rd").textContent=m[2];document.getElementById("rp").textContent="Claude exécute · "+m[1]+" / SKILL.md";
-hud.textContent="Skill trouvé pour : "+m[0];const lk=document.getElementById("lk");lk.hidden=true;document.getElementById("lkp").textContent=locked(m);res.classList.add("on");document.querySelectorAll(".cmet").forEach(e=>e.textContent=m[0]);type(lines(m),()=>{lk.hidden=false;busy=false;btn.disabled=false});
+hud.textContent=nm+", ton skill est prêt à être construit.";document.getElementById("rh").textContent="// "+nm.toUpperCase()+", VOICI TON SKILL À CRÉER";document.querySelectorAll(".cnm").forEach(e=>{e.textContent=nm;e.classList.add("on")});const lk=document.getElementById("lk");lk.hidden=true;document.getElementById("lkp").textContent=locked(m);res.classList.add("on");document.querySelectorAll(".cmet").forEach(e=>e.textContent=m[0]);type(lines(m),()=>{lk.hidden=false;busy=false;btn.disabled=false});
 if(innerWidth<900)res.scrollIntoView({behavior:rm?"auto":"smooth",block:"start"})},rm?200:2200)};
-document.getElementById("again").onclick=()=>{if(busy)return;res.classList.remove("on");document.getElementById("lk").hidden=true;sel=-1;C.querySelectorAll(".ch").forEach(c=>c.classList.remove("sel"));hud.textContent="Choisis ton métier sur le radar";R.scrollIntoView({behavior:rm?"auto":"smooth",block:"center"})};
+document.getElementById("again").onclick=()=>{if(busy)return;res.classList.remove("on");document.getElementById("lk").hidden=true;sel=-1;MT.value="";C.querySelectorAll(".ch").forEach(c=>c.classList.remove("sel"));hud.textContent="Choisis un autre métier, puis appuie sur Snap";R.scrollIntoView({behavior:rm?"auto":"smooth",block:"center"})};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 }
