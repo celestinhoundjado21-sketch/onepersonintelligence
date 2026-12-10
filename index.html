@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://onepersonintelligence.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://onepersonintelligence.com/">
-<meta property="og:title" content="Ton métier devient un outil. Ton outil devient un produit.">
+<meta property="og:title" content="Arrête de lire des guides. Crée l'outil qui travaille à ta place.">
 <meta property="og:description" content="Atelier Skills : crée ton skill Claude en 10 leçons vidéo, puis vends-le.">
 <meta property="og:image" content="https://onepersonintelligence.com/partage-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,8 +19,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: atelier du futur, précis et chaleureux
-   IDEA: une forge où le savoir de métier devient un outil
-   PICTURE: un terminal qui assemble un skill en direct, autour d'un noyau orange
+   IDEA: un radar qui scanne ton métier et en sort un outil
+   PICTURE: le radar Snap, puis le terminal où Claude assemble le skill
    COLOUR & TYPE: bleu nuit #0a1330, orange #ff7a1a ; Outfit + Inter + JetBrains Mono
    LAYOUT: héros en deux colonnes, circuit des 4 étapes, coffret, formateur */
 :root{--bg:#0a1330;--bg2:#0f1b3d;--bg3:#1a2b5c;--or:#ff7a1a;--or2:#ffb37a;--ink:#f6f4ef;--mut:#aab4cf;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.04);--d:"Outfit",system-ui,sans-serif;--b:"Inter",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
@@ -54,42 +54,64 @@ nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:spac
 </div>
 
 <style>
-.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:48px 0 72px}
-.hero>div{flex:1 1 440px}
-.hero h1{font-size:clamp(38px,5.4vw,60px);margin:14px 0 18px}.hero h1 span{color:var(--or)}
-.hero p{color:var(--mut);font-size:18.5px;margin:0 0 28px;max-width:34em}
+.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding:36px 0 64px}
+.hero>.tx{flex:1 1 420px}.hero>.mx{flex:1 1 440px}
+.hero h1{font-size:clamp(40px,5.8vw,66px);margin:14px 0 18px;line-height:1}.hero h1 span{display:block;background:linear-gradient(90deg,var(--or),#ffd2a8 60%,var(--or));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:gl 6s linear infinite}
+@keyframes gl{to{background-position:-200% 0}}
+.hero p{color:var(--mut);font-size:18.5px;margin:0 0 26px;max-width:32em}
 .ct{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:14px;color:var(--mut)}.meta b{color:var(--ink);font:700 22px var(--d);display:block}
-.forge{position:relative;aspect-ratio:1/1;max-width:540px;margin:0 auto;display:grid;place-items:center}
-.orb{position:absolute;border-radius:50%;border:1px solid rgba(255,122,26,.35)}
-.o1{inset:4%;animation:sp 28s linear infinite;border-style:dashed}.o2{inset:16%;border-color:rgba(255,179,122,.2);animation:sp 18s linear infinite reverse}
-.o1:before,.o2:before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--or);box-shadow:0 0 18px var(--or)}
-.core{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffd2a8,var(--or) 40%,#9a3a00 100%);box-shadow:0 0 80px rgba(255,122,26,.6),inset -10px -14px 30px rgba(0,0,0,.35);animation:pu 4s ease-in-out infinite}
-@keyframes sp{to{transform:rotate(360deg)}}@keyframes pu{50%{box-shadow:0 0 120px rgba(255,122,26,.8),inset -10px -14px 30px rgba(0,0,0,.35)}}
-.term{position:relative;width:88%;background:rgba(10,19,48,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,179,122,.3);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.tb{display:flex;gap:7px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font:500 12px var(--m);color:var(--mut)}.tb i{width:10px;height:10px;border-radius:50%;background:var(--bg3)}.tb i:first-child{background:var(--or)}.tb span{margin-left:8px}
-.tc{font:400 13.5px/1.7 var(--m);padding:16px 18px;min-height:230px;white-space:pre-wrap;color:#dfe5f5}
-.tc .k{color:var(--or2)}.tc .ok{color:#6ee7a8}
+.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;font-size:14px;color:var(--mut)}.meta b{color:var(--ink);font:700 22px var(--d);display:block}
+/* machine snap */
+.mx{display:flex;flex-direction:column;align-items:center;gap:18px}
+.radar{position:relative;width:min(100%,470px);aspect-ratio:1;container-type:inline-size;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.10) 0 30%,transparent 31%),radial-gradient(circle,rgba(15,27,61,.9),rgba(10,19,48,.6) 70%);border:1px solid rgba(255,179,122,.25);box-shadow:0 0 0 1px rgba(255,255,255,.04),0 40px 100px rgba(0,0,0,.5),inset 0 0 80px rgba(255,122,26,.08)}
+.radar:before,.radar:after{content:"";position:absolute;border-radius:50%;border:1px dashed rgba(255,179,122,.18)}.radar:before{inset:16%}.radar:after{inset:33%}
+.sw{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,122,26,.55),rgba(255,122,26,0) 70deg,transparent 360deg);animation:sp 5s linear infinite;mask:radial-gradient(circle,#000 0 99%,transparent 100%)}
+.fast .sw{animation-duration:.45s}
+@keyframes sp{to{transform:rotate(360deg)}}
+.nuc{position:absolute;inset:39%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#ffd2a8,var(--or) 45%,#8a3300);box-shadow:0 0 60px rgba(255,122,26,.7);transition:transform .4s}
+.fast .nuc{transform:scale(1.18);animation:pu .5s ease-in-out infinite}@keyframes pu{50%{box-shadow:0 0 120px rgba(255,122,26,1)}}
+.nuc svg{width:38%;height:38%}
+.ch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-41cqw) rotate(calc(-1 * var(--a)));padding:7px 12px;border-radius:999px;font:600 12.5px var(--b);white-space:nowrap;background:rgba(10,19,48,.85);border:1px solid rgba(255,255,255,.14);color:var(--ink);cursor:pointer;transition:transform .9s cubic-bezier(.6,-.3,.4,1.3),opacity .6s,background .2s,border-color .2s}
+.ch:hover,.ch.sel{background:var(--or);color:#1a0d00;border-color:var(--or)}
+.fast .ch{transform:translate(-50%,-50%) rotate(calc(var(--a) + 540deg)) translateY(0) scale(.2);opacity:0}
+.hud{min-height:26px;font:600 14px var(--m);color:var(--or2);text-align:center}
+.snap{position:relative;overflow:hidden;min-height:60px;padding:0 40px;font-size:18px;border:0;cursor:pointer}
+.snap:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sh 2.8s ease-in-out infinite}@keyframes sh{0%,55%{left:-60%}100%{left:130%}}
+.snap[disabled]{opacity:.6;cursor:wait}
+/* résultat */
+.res{display:none;width:100%;max-width:560px;flex-direction:column;gap:14px}.res.on{display:flex;animation:up .6s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.rc{border-radius:20px;padding:22px;border:1px solid rgba(255,122,26,.5);background:radial-gradient(120% 100% at 100% 0%,rgba(255,122,26,.22),transparent 60%),rgba(15,27,61,.85)}
+.rc h3{font-size:clamp(24px,3vw,30px);margin:6px 0 8px}.rc p{margin:0;color:var(--mut)}
+.term{background:rgba(10,19,48,.9);border:1px solid rgba(255,179,122,.3);border-radius:18px;overflow:hidden}
+.tb{display:flex;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font:500 12px var(--m);color:var(--mut)}.tb i{width:10px;height:10px;border-radius:50%;background:var(--bg3)}.tb i:first-child{background:var(--or)}.tb span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc{font:400 13px/1.7 var(--m);padding:14px 16px;min-height:200px;white-space:pre-wrap;color:#dfe5f5}.tc .k{color:var(--or2)}.tc .ok{color:#6ee7a8}
 .cur:after{content:"▍";color:var(--or);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.st{display:flex;justify-content:space-between;padding:10px 18px 14px;font:500 12px var(--m);color:var(--mut);border-top:1px solid var(--line)}.st b{color:var(--or2)}
+.ra{display:flex;flex-wrap:wrap;gap:10px}
+.ra .btn{flex:1 1 200px}
+@media (max-width:520px){.ch{font-size:11px;padding:6px 9px;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-36cqw) rotate(calc(-1 * var(--a)))}.snap{width:100%;padding:0 20px}}
 </style>
 <div class="w">
 <header class="hero">
-<div>
-<span class="eb">// FORMATION · ATELIER SKILLS</span>
-<h1>Ton métier devient un outil. <span>Ton outil devient un produit.</span></h1>
-<p>Apprends à transformer ce que tu sais faire en un skill Claude qui travaille avec ton client, étape par étape. Puis vends-le comme un produit digital.</p>
+<div class="tx">
+<span class="eb">// ATELIER SKILLS · FORMATION</span>
+<h1>Arrête de lire des guides. <span>Crée l'outil qui travaille à ta place.</span></h1>
+<p>Un guide se lit, puis s'oublie. Un skill Claude travaille, avec ta méthode, pour toi et pour tes clients. Choisis ton métier, appuie sur Snap : découvre le skill que tu peux créer et vendre.</p>
 <div class="ct"><a class="btn or" href="#rejoindre">Entrer dans l'Atelier</a><a class="btn gh" href="#circuit">Voir le programme</a></div>
-<div class="meta"><span><b>10</b>leçons vidéo</span><span><b>3–5 min</b>par leçon</span><span><b>7</b>bonus offerts</span><span><b>1</b>skill prêt à vendre</span></div>
+<div class="meta"><span><b>10</b>leçons vidéo</span><span><b>7</b>bonus offerts</span><span><b>1</b>skill prêt à vendre</span></div>
 </div>
-<div>
-<div class="forge">
-<div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div><div class="core" aria-hidden="true"></div>
-<div class="term" role="img" aria-label="Un terminal qui assemble un skill pas à pas">
-<div class="tb"><i></i><i></i><i></i><span>atelier / mon-skill / SKILL.md</span></div>
-<div class="tc cur" id="tc"></div>
-<div class="st"><span id="sl">Assemblage…</span><b id="sp">0%</b></div>
+<div class="mx">
+<div class="radar" id="radar">
+<div class="sw" aria-hidden="true"></div>
+<div class="nuc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+<div id="chips"></div>
 </div>
+<div class="hud" id="hud" aria-live="polite">Choisis ton métier sur le radar</div>
+<button class="btn or snap" id="snap" type="button">⚡ SNAP · Trouver mon skill</button>
+<div class="res" id="res" aria-live="polite">
+<div class="rc"><span class="eb">// TON SKILL À CRÉER</span><h3 id="rn"></h3><p id="rd"></p></div>
+<div class="term"><div class="tb"><i></i><i></i><i></i><span id="rp">Claude exécute…</span></div><div class="tc cur" id="tc"></div></div>
+<div class="ra"><a class="btn or" href="#rejoindre">Apprendre à le construire</a><button class="btn gh" id="again" type="button">Snapper un autre métier</button></div>
 </div>
 </div>
 </header>
@@ -261,24 +283,38 @@ footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;paddin
 
 <script>
 {
-const L=[
-["k","---"],["","name: ration-poulets"],["","description: calcule la ration de tes poulets selon leur âge"],["k","---"],
-["",""],["k","# Étape 1"],["","Demande l'âge et le nombre de poulets."],["k","# Étape 2"],["","Applique la méthode de l'éleveur."],["k","# Étape 3"],["","Donne la ration du jour, prête à suivre."],
-["",""],["ok","✓ Skill assemblé. Prêt à vendre."]
+const M=[
+["Éleveur","ration-poulets","Calcule la ration et le planning de vaccins de tes poulets selon leur âge. Les éleveurs autour de toi paieraient pour ne plus se tromper.",["Demande l'âge et le nombre de poulets.","Applique ta méthode d'éleveur.","Donne la ration du jour et le prochain vaccin."]],
+["Couturière","devis-couture","Calcule le métrage de tissu et le prix d'un modèle à partir des mesures. Fini les devis à la main.",["Demande le modèle et les mesures.","Calcule le tissu nécessaire avec ta méthode.","Donne le devis prêt à envoyer à la cliente."]],
+["Coiffeuse","conseil-coiffure","Propose la bonne coiffure selon le type de cheveux et l'occasion, avec les soins à suivre.",["Demande le type de cheveux et l'occasion.","Applique tes règles de coiffeuse.","Donne la coiffure, le temps et l'entretien."]],
+["Commerçant","stock-et-marges","Calcule tes marges et te dit quoi racheter avant la rupture de stock.",["Demande les ventes et le stock de la semaine.","Calcule les marges produit par produit.","Donne la liste des achats à faire."]],
+["Vendeur en ligne","messages-whatsapp","Écrit tes messages de vente, tes statuts et tes relances pour n'importe quel produit.",["Demande le produit, le prix et le client.","Applique ta façon de vendre.","Donne le message, le statut et la relance."]],
+["Enseignant","exercices-sur-mesure","Crée des exercices corrigés adaptés au niveau de chaque élève.",["Demande la matière, la classe et la leçon.","Applique ta progression d'enseignant.","Donne les exercices et leur corrigé."]],
+["Traiteur","devis-traiteur","Calcule les quantités et le prix d'un repas selon le nombre d'invités.",["Demande l'événement et le nombre d'invités.","Applique tes portions de traiteur.","Donne les quantités, les courses et le devis."]],
+["Créateur digital","du-pdf-au-skill","Transforme ton guide PDF en skill qui fait le travail à la place du lecteur.",["Lis ton guide et repère la méthode.","Découpe-la en étapes que Claude suit.","Donne un skill prêt à vendre à tes clients."]],
+["Autre métier","ton-savoir-en-skill","Ton savoir de métier, transformé en outil que d'autres paieront pour utiliser.",["Demande ce que tes clients te demandent souvent.","Applique ta méthode, étape par étape.","Donne un résultat prêt à utiliser."]]
 ];
-const tc=document.getElementById("tc"),sp=document.getElementById("sp"),sl=document.getElementById("sl");
-const total=L.reduce((a,l)=>a+l[1].length+1,0);
+const R=document.getElementById("radar"),C=document.getElementById("chips"),hud=document.getElementById("hud"),btn=document.getElementById("snap"),res=document.getElementById("res"),tc=document.getElementById("tc");
+let sel=-1,busy=false,timer=null;
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+M.forEach((m,i)=>{const b=document.createElement("button");b.type="button";b.className="ch";b.textContent=m[0];b.style.setProperty("--a",(i*360/M.length)+"deg");b.onclick=()=>{if(busy)return;sel=i;C.querySelectorAll(".ch").forEach((c,j)=>c.classList.toggle("sel",j===i));hud.textContent="Métier choisi : "+m[0]+". Appuie sur Snap."};C.appendChild(b)});
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const wrap=(c,t)=>c?'<span class="'+c+'">'+t+'</span>':t;
-let li=0,ci=0,done=0,html="";
-const tick=()=>{
-if(li>=L.length){sl.textContent="Terminé";sp.textContent="100%";setTimeout(()=>{li=0;ci=0;done=0;html="";tc.innerHTML="";sl.textContent="Assemblage…";tick()},4200);return}
-const [cls,txt]=L[li];
-if(ci<=txt.length){tc.innerHTML=html+wrap(cls,esc(txt.slice(0,ci)));ci+=2;done+=2}
-else{html+=wrap(cls,esc(txt))+"\n";li++;ci=0;done++}
-sp.textContent=Math.min(99,Math.round(done/total*100))+"%";
-setTimeout(tick,ci===0?120:22)};
-if(matchMedia("(prefers-reduced-motion:reduce)").matches){tc.innerHTML=L.map(l=>wrap(l[0],esc(l[1]))).join("\n");sp.textContent="100%";sl.textContent="Terminé"}else tick();
+function type(L,done){let li=0,ci=0,html="";tc.innerHTML="";tc.classList.add("cur");
+const t=()=>{if(li>=L.length){tc.classList.remove("cur");done&&done();return}const [c,x]=L[li];
+if(ci<=x.length){tc.innerHTML=html+wrap(c,esc(x.slice(0,ci)));ci+=2}else{html+=wrap(c,esc(x))+"\n";li++;ci=0}
+timer=setTimeout(t,ci===0?110:18)};
+if(rm){tc.innerHTML=L.map(l=>wrap(l[0],esc(l[1]))).join("\n");tc.classList.remove("cur")}else t()}
+function lines(m){return [["k","---"],["","name: "+m[1]],["","description: "+m[2].split(".")[0]],["k","---"],["",""],["k","# Étape 1"],["",m[3][0]],["k","# Étape 2"],["",m[3][1]],["k","# Étape 3"],["",m[3][2]],["",""],["ok","✓ Skill assemblé. Prêt à vendre."]]}
+btn.onclick=()=>{if(busy)return;if(sel<0){sel=Math.floor(Math.random()*(M.length-1));C.querySelectorAll(".ch")[sel].classList.add("sel")}
+busy=true;btn.disabled=true;res.classList.remove("on");clearTimeout(timer);R.classList.add("fast");
+const msg=["Analyse de ton métier…","Recherche de la tâche qui rapporte…","Assemblage du skill…"];let k=0;hud.textContent=msg[0];
+const iv=setInterval(()=>{k++;if(k<msg.length)hud.textContent=msg[k]},700);
+setTimeout(()=>{clearInterval(iv);R.classList.remove("fast");const m=M[sel];
+document.getElementById("rn").textContent=m[1];document.getElementById("rd").textContent=m[2];document.getElementById("rp").textContent="Claude exécute · "+m[1]+" / SKILL.md";
+hud.textContent="Skill trouvé pour : "+m[0];res.classList.add("on");type(lines(m),()=>{busy=false;btn.disabled=false});
+if(innerWidth<900)res.scrollIntoView({behavior:rm?"auto":"smooth",block:"start"})},rm?200:2200)};
+document.getElementById("again").onclick=()=>{if(busy)return;res.classList.remove("on");sel=-1;C.querySelectorAll(".ch").forEach(c=>c.classList.remove("sel"));hud.textContent="Choisis ton métier sur le radar";R.scrollIntoView({behavior:rm?"auto":"smooth",block:"center"})};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 }
