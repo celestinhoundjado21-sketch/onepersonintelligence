@@ -245,6 +245,29 @@ a.res{text-decoration:none;color:inherit}a.res:hover{border-color:var(--or)}a.re
 .cvm{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:rgba(6,10,26,.85)}.cvm[hidden]{display:none}.cvm img{max-width:100%;max-height:78vh;border-radius:8px;box-shadow:0 30px 60px rgba(0,0,0,.5)}.cvm p{color:#fff;text-align:center;margin:12px 0 0;font-size:15px}.cvm .mx{position:absolute;top:14px;right:14px}
 .wab{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;background:#1fa855;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 16px;border-radius:99px;box-shadow:0 12px 28px -10px rgba(0,0,0,.45);min-height:48px}.wab:hover{background:#178a45}
 .avc a{justify-self:start;margin-top:6px;background:#1fa855;color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:12px}
+
+.card3d{container-type:inline-size}
+.idc.pc{aspect-ratio:1.586;display:flex;flex-direction:column;justify-content:flex-start;gap:2.6cqw;padding:5.5cqw 6cqw;border:1px solid rgba(255,255,255,.22);box-shadow:0 40px 70px -30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+.pc:before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px),radial-gradient(120% 80% at 100% 0%,rgba(255,255,255,.22),transparent 55%);pointer-events:none}
+.pc.t1{background:linear-gradient(135deg,#2e1408,#7a3d1b 38%,#c4834f 62%,#6b3416 85%,#2e1408)}
+.pc.t2{background:linear-gradient(135deg,#232a36,#5d6878 38%,#b7c0cc 62%,#5d6878 85%,#232a36)}
+.pc.t3{background:linear-gradient(135deg,#3a2604,#94680f 38%,#efc75e 62%,#94680f 85%,#3a2604)}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start}
+.pc-brand b{display:block;font:700 5.2cqw/1 Outfit,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.4)}.pc-brand em{font:600 2.5cqw Inter,sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.pc-logo{width:11cqw;height:11cqw;border-radius:2.6cqw;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.pc-mid{display:flex;align-items:center;gap:3cqw}.pc-chip{width:13cqw}.pc-nfc{width:6.5cqw}
+.pc-tier{margin-left:auto;font:700 2.6cqw Inter,sans-serif;letter-spacing:.25em;padding:1cqw 2.4cqw;border-radius:99px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.35)}
+.pc-num{font:600 5.4cqw/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-shadow:0 2px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,255,255,.3)}
+.pc-prog{display:flex;align-items:center;gap:3cqw;font:500 2.8cqw Inter,sans-serif;color:rgba(255,255,255,.85)}.pc-prog b{color:#fff}
+.pc-bar{flex:1;height:1.4cqw;border-radius:1cqw;background:rgba(0,0,0,.3);overflow:hidden}.pc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7a1a,#ffe2b8);transition:width 1s}
+.pc-bot{margin-top:auto;display:grid;grid-template-columns:1fr auto auto;gap:4cqw;align-items:end}
+.pc-bot small{display:block;font:600 2.2cqw Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.pc-name{display:block;font:600 4.6cqw/1.1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+.pc-met{font:600 2.9cqw Inter,sans-serif;color:#fff;opacity:.9}.pc-r b{font:600 3cqw ui-monospace,Menlo,monospace}
+.pc-mc{display:flex}.pc-mc i{width:9cqw;height:9cqw;border-radius:50%;background:#ff7a1a}.pc-mc i+i{margin-left:-3.6cqw;background:#ffd2a8;mix-blend-mode:screen}
+.cardcol{display:flex;flex-direction:column;gap:14px}
+.tierx{margin:0;font-size:14px;color:var(--mute)}.tierx .bz{color:#b8733e}.tierx .ag{color:#8a95a5}.tierx .or{color:#c9932e}
+.cardbtn{justify-content:center}
 </style>
 </head>
 <body>
@@ -289,12 +312,17 @@ a.res{text-decoration:none;color:inherit}a.res:hover{border-color:var(--or)}a.re
     <h2>Ton carnet d'apprenti</h2>
     <p class="sub">Dans un atelier, on avance par grades. Termine les leçons pour passer de grade, jusqu'à ton certificat.</p>
     <div class="cg">
-      <div class="card3d"><div class="idc" id="idc">
-        <div class="idt"><span class="lg"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#fff"/></svg></span><b>Atelier Skills</b><em>Carnet d'apprenti</em></div>
-        <div class="idm"><div class="idav" id="idav">A</div><div><small>Apprenti</small><b id="idN">—</b><span id="idM">—</span></div></div>
-        <div class="idf"><div><small>Entré le</small><b id="idD">—</b></div><div><small>N° de carnet</small><b id="idI">—</b></div><div><small>Grade</small><b id="idG">—</b></div></div>
+      <div class="cardcol"><div class="card3d"><div class="idc pc t1" id="idc">
+        <div class="pc-top"><span class="pc-brand"><b>Atelier Skills</b><em>Carnet d'apprenti</em></span><img class="pc-logo" src="../logo-opi.png" alt="One Person Intelligence"></div>
+        <div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><defs><linearGradient id="chg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a8"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#a5741c"/></linearGradient></defs><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg)" stroke="#8a5d12"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg><svg class="pc-nfc" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19"/></svg><span class="pc-tier" id="idT">BRONZE</span></div>
+        <div class="pc-num" id="idI">AS •••• ••••</div>
+        <div class="pc-prog"><div class="pc-bar"><i id="idBar"></i></div><span><span id="idP">0/10 leçons</span> · <b id="idG">Apprenti</b></span></div>
+        <div class="pc-bot"><div><small>Titulaire</small><b class="pc-name" id="idN">—</b><span class="pc-met" id="idM">—</span></div><div class="pc-r"><small>Depuis</small><b id="idD">—</b></div><div class="pc-mc" aria-hidden="true"><i></i><i></i></div></div>
+        <span id="idav" hidden>A</span>
         <div class="shine"></div>
       </div></div>
+      <p class="tierx">Ta carte change de couleur avec ton grade : <b class="bz">bronze</b> Apprenti, <b class="ag">argent</b> Compagnon, <b class="or">or</b> Maître artisan.</p>
+      <button class="go cardbtn" id="cardBtn" type="button">Télécharger ma carte</button></div>
       <div class="lvp">
         <div class="steps" id="steps"></div>
         <div class="lvb"><i id="lvBar"></i></div>
@@ -451,7 +479,7 @@ $("bell").onclick=e=>{e.stopPropagation();const o=$("np").hidden;$("np").hidden=
 $("nRead").onclick=()=>{NT.forEach(x=>x.u=0);LS.s("as-notif",NT);renderN()};
 document.addEventListener("click",e=>{if(!$("np").hidden&&!e.target.closest("#np,#bell")){$("np").hidden=true;$("bell").setAttribute("aria-expanded","false")}});
 function renderP(){if(!PF)return;$("meName").textContent=PF.n;$("av").textContent=ini(PF.n);$("idav").textContent=ini(PF.n);$("idN").textContent=PF.n;$("idM").textContent=PF.m;$("idD").textContent=fmtD(PF.d);$("idI").textContent=PF.id;
-  const n=nDone(),g=grade(n);$("idG").textContent=g.n;$("hello").textContent=`Bon retour, ${PF.n} · ${g.e} ${g.n}`;
+  const n=nDone(),g=grade(n);$("idG").textContent=g.n;{const ti=GR.indexOf(g);$("idc").className="idc pc t"+(ti+1);$("idT").textContent=["BRONZE","ARGENT","OR"][ti];$("idBar").style.width=n/L.length*100+"%";$("idP").textContent=n+"/"+L.length+" leçons";$("idD").textContent=new Date(PF.d).toLocaleDateString("fr-FR",{month:"2-digit",year:"2-digit"});$("idI").textContent=cardNum()}$("hello").textContent=`Bon retour, ${PF.n} · ${g.e} ${g.n}`;
   $("steps").innerHTML=GR.map(x=>`<div class="sp${n>=x.m?" on":""}${x===g?" cur":""}"><span class="em">${x.e}</span><b>${x.n}</b><small>${x.d}</small></div>`).join("");
   const nx=GR.find(x=>x.m>n);$("lvBar").style.width=n/L.length*100+"%";
   $("lvTxt").textContent=n>=L.length?"Les 10 leçons sont terminées. Ton certificat est prêt.":nx?`${n} leçon${n>1?"s":""} sur ${L.length}. Encore ${nx.m-n} pour devenir ${nx.n}.`:`${n} leçons sur ${L.length}. Encore ${L.length-n} pour ton certificat.`;
@@ -511,6 +539,39 @@ $("certBtn").onclick=async()=>{if(PF&&!PF.cd){PF.cd=Date.now();LS.s("as-prof",PF
   if(typeof DL!=="undefined"&&DL){try{await DL.save({filename:certName(),data:b});ntoast("🏅","Certificat enregistré","Bravo, tu peux le partager.");return}catch(e){if(e&&e.code==="declined"){ntoast("⚠️","Téléchargement annulé","Réessaie quand tu veux.");return}}}
   const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=certName();document.body.appendChild(a);a.click();a.remove();
   $("cvBig").src=u;$("cvm").hidden=false;ntoast("🏅","Ton certificat est prêt","S'il ne s'est pas téléchargé, appuie longuement sur l'image pour l'enregistrer.")};
+
+function cardNum(){const d=((PF&&PF.id)||"AS-0000-0000").replace(/[^0-9A-Z]/gi,"").replace(/^AS/i,"");return "AS "+d.replace(/(.{4})/g,"$1 ").trim()}
+function cardName(){return `carte-atelier-skills-${(PF&&PF.n||"apprenti").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-")}.png`}
+const _lg=new Image();_lg.src="../logo-opi.png";
+async function drawCard(){await certFonts();if(!_lg.complete)await new Promise(r=>{_lg.onload=_lg.onerror=r});
+const W=1600,H=1009,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+const n=nDone(),g=grade(n),ti=GR.indexOf(g);
+const TH=[["#2e1408","#7a3d1b","#c4834f","#6b3416"],["#232a36","#5d6878","#b7c0cc","#5d6878"],["#3a2604","#94680f","#efc75e","#94680f"]][ti];
+x.save();x.beginPath();x.roundRect(0,0,W,H,64);x.clip();
+const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,TH[0]);bg.addColorStop(.38,TH[1]);bg.addColorStop(.62,TH[2]);bg.addColorStop(.85,TH[3]);bg.addColorStop(1,TH[0]);x.fillStyle=bg;x.fillRect(0,0,W,H);
+x.globalAlpha=.06;x.strokeStyle="#fff";x.lineWidth=3;for(let k=-H;k<W;k+=14){x.beginPath();x.moveTo(k,H);x.lineTo(k+H*.47,0);x.stroke()}x.globalAlpha=1;
+const sh=x.createRadialGradient(W,0,10,W,0,W*.8);sh.addColorStop(0,"rgba(255,255,255,.28)");sh.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=sh;x.fillRect(0,0,W,H);
+const P=96;x.fillStyle="#fff";x.textBaseline="alphabetic";x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=6;
+x.font="700 84px Outfit, Inter, sans-serif";x.fillText("Atelier Skills",P,P+70);x.shadowBlur=0;
+x.fillStyle="rgba(255,255,255,.8)";x.font="600 38px Inter, sans-serif";x.save();x.letterSpacing="10px";x.fillText("CARNET D'APPRENTI",P,P+130);x.restore();
+if(_lg.naturalWidth){x.save();x.beginPath();x.roundRect(W-P-176,P,176,176,40);x.clip();x.drawImage(_lg,W-P-176,P,176,176);x.restore()}
+const cy=P+200;const cg=x.createLinearGradient(P,cy,P+208,cy+160);cg.addColorStop(0,"#ffe6a8");cg.addColorStop(.5,"#d9a441");cg.addColorStop(1,"#a5741c");x.fillStyle=cg;x.beginPath();x.roundRect(P,cy,208,160,28);x.fill();x.strokeStyle="#8a5d12";x.lineWidth=3;x.stroke();
+x.beginPath();x.moveTo(P,cy+55);x.lineTo(P+66,cy+55);x.moveTo(P,cy+105);x.lineTo(P+66,cy+105);x.moveTo(P+142,cy+55);x.lineTo(P+208,cy+55);x.moveTo(P+142,cy+105);x.lineTo(P+208,cy+105);x.moveTo(P+66,cy);x.lineTo(P+66,cy+160);x.moveTo(P+142,cy);x.lineTo(P+142,cy+160);x.stroke();
+x.fillStyle="#fff";x.font="700 40px Inter, sans-serif";x.textAlign="right";x.save();x.letterSpacing="12px";x.fillText(["BRONZE","ARGENT","OR"][ti],W-P,cy+100);x.restore();x.textAlign="left";
+x.shadowColor="rgba(0,0,0,.45)";x.shadowOffsetY=4;x.font="600 96px Menlo, ui-monospace, monospace";x.save();x.letterSpacing="14px";x.fillText(cardNum(),P,cy+290);x.restore();x.shadowOffsetY=0;x.shadowColor="transparent";
+const py=cy+360;x.fillStyle="rgba(0,0,0,.3)";x.beginPath();x.roundRect(P,py,W-2*P-560,22,11);x.fill();const pg=x.createLinearGradient(P,0,W-P-560,0);pg.addColorStop(0,"#ff7a1a");pg.addColorStop(1,"#ffe2b8");x.fillStyle=pg;x.beginPath();x.roundRect(P,py,Math.max(22,(W-2*P-560)*n/L.length),22,11);x.fill();
+x.fillStyle="#fff";x.font="600 42px Inter, sans-serif";x.fillText(`${n}/${L.length} leçons · ${g.n}`,W-P-520,py+20);
+const by=H-P;x.fillStyle="rgba(255,255,255,.75)";x.font="600 30px Inter, sans-serif";x.save();x.letterSpacing="8px";x.fillText("TITULAIRE",P,by-130);x.fillText("DEPUIS",W-P-560,by-130);x.restore();
+x.fillStyle="#fff";x.shadowColor="rgba(0,0,0,.45)";x.shadowOffsetY=4;x.font="600 76px Menlo, ui-monospace, monospace";x.save();x.letterSpacing="8px";x.fillText(((PF&&PF.n)||"Apprenti").toUpperCase(),P,by-50);x.restore();
+x.font="600 52px Menlo, ui-monospace, monospace";x.fillText(new Date((PF&&PF.d)||Date.now()).toLocaleDateString("fr-FR",{month:"2-digit",year:"2-digit"}),W-P-560,by-50);x.shadowOffsetY=0;x.shadowColor="transparent";
+x.font="600 44px Inter, sans-serif";x.fillStyle="rgba(255,255,255,.92)";x.fillText((PF&&PF.m)||"",P,by+10);
+x.fillStyle="#ff7a1a";x.beginPath();x.arc(W-P-150,by-60,72,0,7);x.fill();x.globalCompositeOperation="screen";x.fillStyle="#ffd2a8";x.beginPath();x.arc(W-P-60,by-60,72,0,7);x.fill();x.globalCompositeOperation="source-over";
+x.fillStyle="rgba(255,255,255,.75)";x.font="500 28px Inter, sans-serif";x.fillText("onepersonintelligence.com",W-P-560,by+10);
+x.restore();return c}
+$("cardBtn").onclick=async()=>{const c=await drawCard();const b=await new Promise(r=>c.toBlob(r,"image/png"));
+if(typeof DL!=="undefined"&&DL){try{await DL.save({filename:cardName(),data:b});ntoast("💳","Carte enregistrée","Partage-la en statut WhatsApp !");return}catch(e){if(e&&e.code==="declined"){ntoast("⚠️","Téléchargement annulé","Réessaie quand tu veux.");return}}}
+const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=cardName();document.body.appendChild(a);a.click();a.remove();
+$("cvBig").src=u;$("cvm").hidden=false;ntoast("💳","Ta carte est prête","Partage-la en statut WhatsApp. Si elle ne s'est pas téléchargée, appuie longuement sur l'image.")};
 let _cf=null;function certFonts(){if(!_cf)_cf=Promise.all(["700 40px 'Cormorant Garamond'","600 40px 'Cormorant Garamond'","italic 600 40px 'Cormorant Garamond'","400 40px 'Great Vibes'","700 40px Outfit","600 20px Inter"].map(f=>document.fonts?document.fonts.load(f).catch(()=>0):0)).catch(()=>0);return _cf}
 const idc=$("idc");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){idc.parentElement.addEventListener("pointermove",e=>{const r=idc.getBoundingClientRect();idc.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*24+"deg");idc.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*16+"deg")});idc.parentElement.addEventListener("pointerleave",()=>{idc.style.removeProperty("--ry");idc.style.removeProperty("--rx")})}
 function openOb(edit){$("ob").hidden=false;$("obReset").hidden=!edit;$("obS").textContent=edit?"Modifier mon carnet":"Ouvre ton carnet d'apprenti";$("obGo").textContent=edit?"Enregistrer":"Entrer dans l'atelier";if(edit&&PF){$("fN").value=PF.n;$("fM").value=PF.m;document.querySelectorAll("[name=g]").forEach(r=>r.checked=r.value===PF.g)}setTimeout(()=>$("fN").focus(),50)}
