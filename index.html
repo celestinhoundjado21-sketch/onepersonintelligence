@@ -2,233 +2,286 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#050B16">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One Person Intelligence — Des skills Claude pour vendre</title>
-<meta name="claude:search" content="Page d'accueil de One Person Intelligence, une boutique de skills Claude en français pour vendre sur WhatsApp, Facebook et TikTok. Le visiteur voit une démo animée, fait un diagnostic de 3 questions qui lui recommande un skill, puis parcourt le catalogue et la formation Atelier Skills. Fond bleu nuit, accents dorés.">
-<meta name="description" content="Arrête de lire des guides. Des skills Claude en français qui écrivent tes messages de vente, tes pubs et tes réponses aux clients. Paiement Mobile Money.">
+<meta name="theme-color" content="#0a1330">
+<title>Atelier Skills — One Person Intelligence</title>
+<meta name="claude:search" content="Page d'accueil futuriste de One Person Intelligence consacrée à la formation Atelier Skills : apprendre à créer un skill Claude à partir de son métier, puis le vendre. Un terminal animé assemble un skill en direct, un circuit lumineux présente les 10 leçons en 4 étapes, puis viennent les bonus, le formateur et la FAQ. Fond bleu nuit, lumière orange.">
+<meta name="description" content="Atelier Skills : 10 leçons vidéo pour transformer ton savoir de métier en skill Claude, puis le vendre comme un produit digital. Paiement Mobile Money.">
 <link rel="canonical" href="https://onepersonintelligence.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://onepersonintelligence.com/">
-<meta property="og:title" content="Arrête de lire des guides. Utilise des outils qui vendent avec toi.">
-<meta property="og:description" content="Des skills Claude en français pour vendre sur WhatsApp, Facebook et TikTok. Paiement Mobile Money.">
+<meta property="og:title" content="Ton métier devient un outil. Ton outil devient un produit.">
+<meta property="og:description" content="Atelier Skills : crée ton skill Claude en 10 leçons vidéo, puis vends-le.">
 <meta property="og:image" content="https://onepersonintelligence.com/partage-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050B16;--bg2:#0B1730;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);--text:#F3F6FF;--muted:#A3AEC6;--gold:#FFC428;--gold2:#FFD873;--blue:#3B6FE0;--d:"Sora",system-ui,sans-serif;--b:"Inter",system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--b);font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:-20% -20% auto;height:90vh;background:radial-gradient(ellipse at 50% 0%,rgba(59,111,224,.32),transparent 65%);pointer-events:none;z-index:-1}
-h1,h2,h3{font-family:var(--d);letter-spacing:-.03em;line-height:1.08;margin:0}
-a{color:inherit}
-.w{max-width:1080px;margin:0 auto;padding:0 20px}
-.k{font:700 12px var(--d);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.muted{color:var(--muted)}
-section{padding:72px 0 0}
-h2{font-size:clamp(28px,4vw,38px);margin:10px 0 22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:16px;padding:17px 24px;font:700 17px var(--b);text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
-.btn:active{transform:scale(.98)}
-.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1b1300;box-shadow:0 14px 40px rgba(255,196,40,.25)}
-.ghost{background:var(--card);border:1px solid var(--line);color:var(--text)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-/* nav */
-nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}.logo img{width:38px;height:38px;border-radius:10px}.logo span{font:700 16px var(--d)}
-.links{display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-size:15px}.links a{text-decoration:none;color:var(--muted)}.links a:hover{color:var(--text)}
-/* hero */
-.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding:40px 0 0}
-.hero>div{flex:1 1 420px;min-width:0}
-.hero h1{font-size:clamp(36px,5.6vw,56px)}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.hero p{font-size:18px;margin:18px 0 26px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-/* chat */
-.chat{display:flex;flex-direction:column;gap:12px}
-.bub{max-width:88%;padding:13px 15px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-line}
-.me{align-self:flex-end;background:rgba(59,111,224,.25);border-bottom-right-radius:4px}
-.ai{align-self:flex-start;background:rgba(255,196,40,.1);border:1px solid rgba(255,196,40,.3);border-bottom-left-radius:4px;min-height:48px}
-.caret:after{content:"▍";color:var(--gold);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.tag{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-/* table */
-.tw{overflow-x:auto}table{width:100%;min-width:540px;border-collapse:collapse}th,td{text-align:left;padding:15px 16px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}th.y{color:var(--gold)}td:first-child{color:var(--muted)}
-/* diagnostic */
-.diag{background:linear-gradient(180deg,rgba(59,111,224,.14),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:26px;padding:28px}
-.bar{height:6px;background:rgba(255,255,255,.08);border-radius:3px;margin:14px 0 22px}.bar i{display:block;height:6px;background:var(--gold);border-radius:3px;transition:width .3s}
-.q{font:700 clamp(21px,3vw,26px) var(--d);margin:0 0 16px}
-.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.opt{text-align:left;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:16px;font:500 16px var(--b);cursor:pointer}
-.opt:hover{border-color:var(--gold)}
-.scan{display:flex;align-items:center;gap:14px;font-weight:600}.ring{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,196,40,.25);border-top-color:var(--gold);animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.res{display:flex;flex-wrap:wrap;gap:24px}.res>div{flex:1 1 300px;min-width:0}
-/* catalogue */
-.pill{display:inline-block;font:700 11.5px var(--b);letter-spacing:.06em;border-radius:999px;padding:5px 11px}
-.on{background:var(--gold);color:#1b1300}.soon{border:1px solid var(--line);color:var(--muted)}
-.prod{display:flex;flex-direction:column;gap:12px}.prod h3{font-size:21px}.prod .price{font:800 24px var(--d)}
-.prod.hl{border-color:rgba(255,196,40,.55)}
-.step b{font:800 40px var(--d);color:var(--gold)}
-footer{margin-top:80px;padding:32px 0 48px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:var(--muted)}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}summary{font-weight:700;cursor:pointer}details p{margin:10px 0 0;color:var(--muted)}
+/* VOICE: atelier du futur, précis et chaleureux
+   IDEA: une forge où le savoir de métier devient un outil
+   PICTURE: un terminal qui assemble un skill en direct, autour d'un noyau orange
+   COLOUR & TYPE: bleu nuit #0a1330, orange #ff7a1a ; Outfit + Inter + JetBrains Mono
+   LAYOUT: héros en deux colonnes, circuit des 4 étapes, coffret, formateur */
+:root{--bg:#0a1330;--bg2:#0f1b3d;--bg3:#1a2b5c;--or:#ff7a1a;--or2:#ffb37a;--ink:#f6f4ef;--mut:#aab4cf;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.04);--d:"Outfit",system-ui,sans-serif;--b:"Inter",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:inherit}.w{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;font:700 16.5px var(--b);text-decoration:none;transition:transform .15s,box-shadow .2s}
+.or{background:var(--or);color:#1a0d00;box-shadow:0 0 0 1px rgba(255,179,122,.5),0 10px 40px rgba(255,122,26,.35)}.or:hover{box-shadow:0 0 0 1px var(--or2),0 14px 50px rgba(255,122,26,.55)}
+.gh{border:1px solid var(--line);background:var(--glass);color:var(--ink)}
+.eb{font:600 13px var(--m);color:var(--or2)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+
+<style>
+.sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 75% 20%,rgba(255,122,26,.18),transparent 70%),radial-gradient(50% 50% at 10% 80%,rgba(26,43,92,.9),transparent 70%),var(--bg)}
+.sky:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 60% 30%,#000 30%,transparent 75%)}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0}
+.lg{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--d)}.lg img{width:36px;height:36px;border-radius:10px}
+.nl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.nl .btn{min-height:44px;padding:0 18px;font-size:15px}
+</style>
+<div class="sky" aria-hidden="true"></div>
 <div class="w">
-
 <nav>
-<a class="logo" href="/"><img src="logo-opi.png" alt=""><span>One Person Intelligence</span></a>
-<div class="links"><a href="#diagnostic">Diagnostic</a><a href="#skills">Les skills</a><a href="#formation">Formation</a><a class="btn gold" style="padding:12px 18px;font-size:15px" href="#diagnostic">Trouver mon skill</a></div>
+<a class="lg" href="/"><img src="logo-opi.png" alt="">One Person Intelligence</a>
+<div class="nl"><a class="btn gh" href="/atelier-skills/">J'ai mon code</a><a class="btn or" href="#rejoindre">Rejoindre l'Atelier</a></div>
 </nav>
+</div>
 
-<div class="hero">
+<style>
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:48px 0 72px}
+.hero>div{flex:1 1 440px}
+.hero h1{font-size:clamp(38px,5.4vw,60px);margin:14px 0 18px}.hero h1 span{color:var(--or)}
+.hero p{color:var(--mut);font-size:18.5px;margin:0 0 28px;max-width:34em}
+.ct{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:14px;color:var(--mut)}.meta b{color:var(--ink);font:700 22px var(--d);display:block}
+.forge{position:relative;aspect-ratio:1/1;max-width:540px;margin:0 auto;display:grid;place-items:center}
+.orb{position:absolute;border-radius:50%;border:1px solid rgba(255,122,26,.35)}
+.o1{inset:4%;animation:sp 28s linear infinite;border-style:dashed}.o2{inset:16%;border-color:rgba(255,179,122,.2);animation:sp 18s linear infinite reverse}
+.o1:before,.o2:before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--or);box-shadow:0 0 18px var(--or)}
+.core{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffd2a8,var(--or) 40%,#9a3a00 100%);box-shadow:0 0 80px rgba(255,122,26,.6),inset -10px -14px 30px rgba(0,0,0,.35);animation:pu 4s ease-in-out infinite}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes pu{50%{box-shadow:0 0 120px rgba(255,122,26,.8),inset -10px -14px 30px rgba(0,0,0,.35)}}
+.term{position:relative;width:88%;background:rgba(10,19,48,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,179,122,.3);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.tb{display:flex;gap:7px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font:500 12px var(--m);color:var(--mut)}.tb i{width:10px;height:10px;border-radius:50%;background:var(--bg3)}.tb i:first-child{background:var(--or)}.tb span{margin-left:8px}
+.tc{font:400 13.5px/1.7 var(--m);padding:16px 18px;min-height:230px;white-space:pre-wrap;color:#dfe5f5}
+.tc .k{color:var(--or2)}.tc .ok{color:#6ee7a8}
+.cur:after{content:"▍";color:var(--or);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.st{display:flex;justify-content:space-between;padding:10px 18px 14px;font:500 12px var(--m);color:var(--mut);border-top:1px solid var(--line)}.st b{color:var(--or2)}
+</style>
+<div class="w">
+<header class="hero">
 <div>
-<span class="k">Des skills Claude en français, pour vendre</span>
-<h1 style="margin-top:14px">Arrête de lire des guides. Utilise des <em>outils qui vendent</em> avec toi.</h1>
-<p class="muted">Un guide se lit. Un skill travaille. Tu tapes ta demande, Claude écrit tes messages de vente, tes pubs et tes réponses aux clients, étape par étape.</p>
-<div class="cta"><a class="btn gold" href="#diagnostic">Faire le diagnostic · 30 s</a><a class="btn ghost" href="#skills">Voir les skills</a></div>
-<p class="muted" style="font-size:13.5px;margin-top:16px">Paiement Mobile Money. Aucun gain garanti : tes ventes dépendent de ce que tu fais.</p>
+<span class="eb">// FORMATION · ATELIER SKILLS</span>
+<h1>Ton métier devient un outil. <span>Ton outil devient un produit.</span></h1>
+<p>Apprends à transformer ce que tu sais faire en un skill Claude qui travaille avec ton client, étape par étape. Puis vends-le comme un produit digital.</p>
+<div class="ct"><a class="btn or" href="#rejoindre">Entrer dans l'Atelier</a><a class="btn gh" href="#circuit">Voir le programme</a></div>
+<div class="meta"><span><b>10</b>leçons vidéo</span><span><b>3–5 min</b>par leçon</span><span><b>7</b>bonus offerts</span><span><b>1</b>skill prêt à vendre</span></div>
 </div>
 <div>
-<div class="card chat" aria-live="polite">
-<span class="tag">Démo en direct</span>
-<div class="bub me" id="hq">Écris un message WhatsApp pour vendre mes jus naturels aux employés de bureau.</div>
-<div class="bub ai caret" id="ha"></div>
+<div class="forge">
+<div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div><div class="core" aria-hidden="true"></div>
+<div class="term" role="img" aria-label="Un terminal qui assemble un skill pas à pas">
+<div class="tb"><i></i><i></i><i></i><span>atelier / mon-skill / SKILL.md</span></div>
+<div class="tc cur" id="tc"></div>
+<div class="st"><span id="sl">Assemblage…</span><b id="sp">0%</b></div>
 </div>
 </div>
+</div>
+</header>
 </div>
 
-<section>
-<span class="k">La différence</span>
-<h2>Guide PDF ou skill ?</h2>
-<div class="tw"><table>
-<thead><tr><th></th><th>Guide PDF</th><th class="y">Skill</th></tr></thead>
-<tbody>
-<tr><td>Ce que tu fais</td><td>Tu lis 10 à 20 pages</td><td>Tu tapes une demande</td></tr>
-<tr><td>Le travail</td><td>Tu fais tout seul</td><td>Claude le fait avec toi, étape par étape</td></tr>
-<tr><td>Le résultat</td><td>Des conseils à appliquer</td><td>Un texte ou une pub prête à publier</td></tr>
-</tbody>
-</table></div>
+<style>
+.tick{border-block:1px solid var(--line);background:rgba(255,122,26,.05);overflow:hidden;white-space:nowrap}
+.tick div{display:inline-flex;gap:48px;padding:16px 0;animation:mq 26s linear infinite;font:600 15px var(--m);color:var(--or2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="tick" aria-hidden="true"><div><span>01 COMPRENDRE</span><span>→</span><span>02 CONCEVOIR</span><span>→</span><span>03 CONSTRUIRE</span><span>→</span><span>04 VENDRE ET TRANSMETTRE</span><span>→</span><span>01 COMPRENDRE</span><span>→</span><span>02 CONCEVOIR</span><span>→</span><span>03 CONSTRUIRE</span><span>→</span><span>04 VENDRE ET TRANSMETTRE</span><span>→</span></div></div>
+
+<style>
+section{padding:96px 0 0}
+h2{font-size:clamp(30px,4vw,44px);margin:12px 0 16px}
+.lead{color:var(--mut);max-width:40em;margin:0 0 36px}
+.circ{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.stg{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px}
+.stg:before{content:"";position:absolute;top:-1px;left:22px;right:22px;height:2px;background:linear-gradient(90deg,var(--or),transparent)}
+.stg .n{font:600 13px var(--m);color:var(--or2)}.stg h3{font-size:22px;margin:6px 0 14px}
+.ls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.ls li{display:flex;gap:10px;align-items:baseline;font-size:15px}.ls li span{font:600 12px var(--m);color:var(--mut);flex:none;width:22px}
+.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 0 8px}
+.reel figure{flex:0 0 min(300px,78vw);margin:0;scroll-snap-align:start;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+.reel img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.reel figcaption{padding:12px 14px;font-size:14px}.reel figcaption b{font:600 12px var(--m);color:var(--or2);display:block}
+</style>
+<div class="w">
+<section id="circuit" class="rv">
+<span class="eb">// LE CIRCUIT</span>
+<h2>4 étapes, comme un apprenti dans un atelier.</h2>
+<p class="lead">Chaque leçon dure 3 à 5 minutes, avec un exercice pratique. À la fin, tu as ton propre skill, testé et prêt à vendre.</p>
+<div class="circ">
+<div class="stg"><span class="n">ÉTAPE 01</span><h3>Comprendre</h3><ul class="ls"><li><span>01</span>C'est quoi un skill ?</li><li><span>02</span>Choisir la bonne tâche</li></ul></div>
+<div class="stg"><span class="n">ÉTAPE 02</span><h3>Concevoir</h3><ul class="ls"><li><span>03</span>Le plan de ton skill</li><li><span>04</span>Le nom et la description</li><li><span>05</span>Écrire les instructions</li></ul></div>
+<div class="stg"><span class="n">ÉTAPE 03</span><h3>Construire</h3><ul class="ls"><li><span>06</span>Construire ton skill avec Claude</li><li><span>07</span>Tester et corriger</li><li><span>08</span>Emballer ton skill</li></ul></div>
+<div class="stg"><span class="n">ÉTAPE 04</span><h3>Vendre et transmettre</h3><ul class="ls"><li><span>09</span>Fixer ton prix et vendre</li><li><span>10</span>Enseigner à ton tour</li></ul></div>
+</div>
+<div class="reel" aria-label="Aperçu des leçons">
+<figure><img src="atelier-skills/miniature-lecon01.jpg" alt="" loading="lazy"><figcaption><b>LEÇON 01</b>C'est quoi un skill ?</figcaption></figure>
+<figure><img src="atelier-skills/miniature-lecon02.jpg" alt="" loading="lazy"><figcaption><b>LEÇON 02</b>Choisir la bonne tâche</figcaption></figure>
+<figure><img src="atelier-skills/miniature-lecon03.jpg" alt="" loading="lazy"><figcaption><b>LEÇON 03</b>Le plan de ton skill</figcaption></figure>
+<figure><img src="atelier-skills/miniature-lecon04.jpg" alt="" loading="lazy"><figcaption><b>LEÇON 04</b>Le nom et la description</figcaption></figure>
+<figure><img src="atelier-skills/miniature-lecon05.jpg" alt="" loading="lazy"><figcaption><b>LEÇON 05</b>Écrire les instructions</figcaption></figure>
+<figure><img src="atelier-skills/miniature-lecon06.jpg" alt="" loading="lazy"><figcaption><b>LEÇON 06</b>Construire ton skill avec Claude</figcaption></figure>
+<figure><img src="atelier-skills/miniature-lecon07.jpg" alt="" loading="lazy"><figcaption><b>LEÇON 07</b>Tester et corriger</figcaption></figure>
+<figure><img src="atelier-skills/miniature-lecon08.jpg" alt="" loading="lazy"><figcaption><b>LEÇON 08</b>Emballer ton skill</figcaption></figure>
+<figure><img src="atelier-skills/miniature-lecon09.jpg" alt="" loading="lazy"><figcaption><b>LEÇON 09</b>Fixer ton prix et vendre</figcaption></figure>
+<figure><img src="atelier-skills/miniature-lecon10.jpg" alt="" loading="lazy"><figcaption><b>LEÇON 10</b>Enseigner à ton tour</figcaption></figure>
+</div>
 </section>
-
-<section id="diagnostic">
-<div class="diag">
-<span class="k">Diagnostic · 3 questions</span>
-<div id="dq">
-<div class="bar"><i id="bar" style="width:0%"></i></div>
-<p class="q" id="qt"></p>
-<div class="opts" id="qo"></div>
 </div>
-<div id="ds" hidden><div class="scan"><span class="ring"></span><span>Analyse de tes réponses…</span></div></div>
-<div id="dr" hidden>
-<div class="res" style="margin-top:14px">
+
+<style>
+.vs{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.vc{border-radius:20px;padding:26px;border:1px solid var(--line)}
+.vc h3{font-size:22px;margin:8px 0 14px}.vc ul{margin:0;padding-left:18px;color:var(--mut);display:flex;flex-direction:column;gap:8px}
+.vc.hot{border-color:rgba(255,122,26,.5);background:radial-gradient(120% 120% at 100% 0%,rgba(255,122,26,.16),transparent 60%)}.vc.hot ul{color:var(--ink)}
+</style>
+<div class="w">
+<section class="rv">
+<span class="eb">// POURQUOI UN SKILL</span>
+<h2>Un guide se lit. Un skill travaille.</h2>
+<div class="vs">
+<div class="vc"><span class="eb" style="color:var(--mut)">GUIDE PDF</span><h3>Ton client lit, puis se débrouille</h3><ul><li>10 à 20 pages à lire</li><li>Il applique seul, quand il a le temps</li><li>Il retient des conseils</li></ul></div>
+<div class="vc hot"><span class="eb">SKILL CLAUDE</span><h3>Ton savoir fait le travail avec lui</h3><ul><li>Il tape une demande</li><li>Claude suit ta méthode, étape par étape</li><li>Il repart avec un résultat prêt</li></ul></div>
+</div>
+</section>
+</div>
+
+<style>
+.cof{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.bx{position:relative;border:1px solid var(--line);border-radius:20px;padding:18px;background:linear-gradient(180deg,rgba(26,43,92,.6),rgba(10,19,48,.6));display:flex;flex-direction:column;gap:10px;transition:transform .25s,border-color .25s}
+.bx:hover{transform:translateY(-4px);border-color:rgba(255,122,26,.5)}
+.bx img{width:100%;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.bx h3{font-size:17px}.bx.star{border-color:rgba(255,122,26,.55)}.bx .tag{position:absolute;top:14px;left:14px;font:600 11px var(--m);background:var(--or);color:#1a0d00;border-radius:999px;padding:4px 10px}
+</style>
+<div class="w">
+<section class="rv">
+<span class="eb">// LE COFFRET</span>
+<h2>7 outils offerts pour aller plus vite.</h2>
+<p class="lead">Les modèles, les exemples et les skills que tu utilises pendant les leçons. Inclus dans la formation.</p>
+<div class="cof">
+<div class="bx star"><span class="tag">CADEAU VEDETTE</span><img src="atelier-skills/3d-bonus-skill-pub-offert.webp" alt="" loading="lazy"><h3>Ton Skill Pub offert</h3></div>
+<div class="bx"><img src="atelier-skills/3d-bonus-du-pdf-au-skill.webp" alt="" loading="lazy"><h3>Du PDF au skill</h3></div>
+<div class="bx"><img src="atelier-skills/3d-bonus-50-idees-de-skills.webp" alt="" loading="lazy"><h3>50 idées de skills</h3></div>
+<div class="bx"><img src="atelier-skills/3d-bonus-kit-de-demarrage.webp" alt="" loading="lazy"><h3>Le kit de démarrage</h3></div>
+<div class="bx"><img src="atelier-skills/3d-ration-poulets.webp" alt="" loading="lazy"><h3>Le skill exemple</h3></div>
+<div class="bx"><img src="atelier-skills/3d-bonus-kit-de-vente.webp" alt="" loading="lazy"><h3>Le kit de vente</h3></div>
+<div class="bx"><img src="atelier-skills/3d-skill-pub.webp" alt="" loading="lazy"><h3>Le guide du Skill Pub</h3></div>
+</div>
+</section>
+</div>
+
+<style>
+.duo{display:flex;flex-wrap:wrap;gap:18px}
+.duo>div{flex:1 1 340px;border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--glass)}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 22px var(--d);background:var(--or);color:#1a0d00;margin-bottom:14px}
+.need{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.need li{display:flex;gap:12px}.need svg{flex:none;margin-top:3px}
+</style>
+<div class="w">
+<section class="rv">
+<div class="duo">
 <div>
-<span class="tag">Le skill qu'il te faut</span>
-<h3 id="rn" style="font-size:30px;margin:8px 0 10px"></h3>
-<p class="muted" id="rw"></p>
-<div class="cta" style="margin-top:18px"><a class="btn gold" id="rb" href="#skills"></a><button class="btn ghost" id="rr" type="button">Refaire</button></div>
+<div class="av" aria-hidden="true">MH</div>
+<span class="eb">// TON FORMATEUR</span>
+<h3 style="font-size:26px;margin:8px 0 10px">Celestin Mickael Houndjado</h3>
+<p style="color:var(--mut);margin:0">Fondateur de One Person Intelligence, entrepreneur à Cotonou. Il crée des produits digitaux en français et te montre comment construire des skills utiles avec ton propre savoir.</p>
 </div>
-<div class="card chat">
-<span class="tag">Ce que le skill t'écrirait</span>
-<div class="bub ai caret" id="ra"></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section id="skills">
-<span class="k">Niveau 1 · Utiliser</span>
-<h2>Les skills</h2>
-<div class="grid">
-<div class="card prod hl">
-<span class="pill on">DISPONIBLE</span>
-<h3>Skill Pub</h3>
-<p class="muted" style="margin:0">Crée les pubs vidéo de tes produits : angles de vente, accroches, script, vidéo 9:16 et textes.</p>
-<span class="price">5 000 FCFA</span>
-<a class="btn gold" href="https://skillpub.mymaketou.shop/products/skill-pub-produits-digitaux-tes-pubs-video-avec-claude">Je prends le Skill Pub</a>
-<a href="/skillpub/" class="muted" style="font-size:14px">Voir le détail</a>
-</div>
-<div class="card prod">
-<span class="pill soon">BIENTÔT</span>
-<h3>Copywriting WhatsApp</h3>
-<p class="muted" style="margin:0">Écrit tes messages de vente, tes statuts et tes relances pour n'importe quel produit.</p>
-</div>
-<div class="card prod">
-<span class="pill soon">BIENTÔT</span>
-<h3>Réponses aux objections</h3>
-<p class="muted" style="margin:0">« C'est cher », « je vais réfléchir » : la bonne réponse pour conclure la vente.</p>
+<div>
+<span class="eb">// AVANT DE COMMENCER</span>
+<h3 style="font-size:26px;margin:8px 0 16px">Rien de technique.</h3>
+<ul class="need">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Un téléphone ou un ordinateur</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Un compte Claude, même gratuit</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ton savoir de métier : tes chiffres, tes méthodes, tes astuces</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>De l'aide sur WhatsApp si tu bloques</span></li>
+</ul>
 </div>
 </div>
 </section>
+</div>
 
-<section>
-<span class="k">Comment ça marche</span>
-<h2>3 étapes</h2>
-<div class="grid">
-<div class="step"><b>1</b><h3 style="font-size:19px;margin:6px 0">Tu paies en Mobile Money</h3><p class="muted" style="margin:0">Tu reçois ton skill et son guide d'installation tout de suite.</p></div>
-<div class="step"><b>2</b><h3 style="font-size:19px;margin:6px 0">Tu l'installes dans Claude</h3><p class="muted" style="margin:0">Quelques clics dans les réglages de Claude. Rien de technique.</p></div>
-<div class="step"><b>3</b><h3 style="font-size:19px;margin:6px 0">Tu demandes, tu publies, tu vends</h3><p class="muted" style="margin:0">Le skill prépare le travail. C'est toi qui l'envoies à tes clients.</p></div>
-</div>
-</section>
-
-<section id="formation">
-<span class="k">Niveau 3 · Créer</span>
-<h2>Apprends à créer tes propres skills</h2>
-<div class="card" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center">
-<div style="flex:1 1 380px;min-width:0">
-<h3 style="font-size:26px">Atelier Skills</h3>
-<p class="muted">Transforme ton savoir de métier en un skill qui fait une vraie tâche, puis vends-le comme un produit digital. 10 leçons vidéo de 3 à 5 minutes, un exercice à chaque leçon, 7 bonus et le Skill Pub offert.</p>
-</div>
-<div style="display:flex;flex-direction:column;gap:10px;flex:0 1 280px">
-<a class="btn gold" href="https://skillpub.mymaketou.shop/products/atelier-skills-cree-et-vends-tes-skills-claude">Rejoindre l'Atelier</a>
-<a class="btn ghost" href="/atelier-skills/">Voir l'espace élève</a>
-</div>
-</div>
-<p class="muted" style="font-size:14px;margin-top:12px">Niveau 2 (revendre les skills) : bientôt.</p>
-</section>
-
-<section>
-<span class="k">Questions</span>
+<style>
+.faq{display:flex;flex-direction:column;gap:10px;max-width:820px}
+details{border:1px solid var(--line);border-radius:16px;padding:16px 20px;background:var(--glass)}summary{font-weight:600;cursor:pointer;min-height:24px}details[open] summary{color:var(--or2)}details p{color:var(--mut);margin:10px 0 0}
+</style>
+<div class="w">
+<section class="rv">
+<span class="eb">// QUESTIONS</span>
 <h2>Questions fréquentes</h2>
-<div style="display:flex;flex-direction:column;gap:10px">
-<details><summary>C'est quoi, un skill ?</summary><p>Un fichier qui apprend à Claude une tâche précise. Une fois installé, Claude l'utilise tout seul quand ta demande correspond.</p></details>
-<details><summary>Il me faut un compte Claude payant ?</summary><p>Non pour commencer : les skills s'installent aussi avec un compte gratuit, en activant l'option de création de fichiers dans les réglages. Le compte gratuit a des limites d'utilisation par jour.</p></details>
-<details><summary>Je ne suis pas à l'aise avec la technique.</summary><p>Chaque skill arrive avec un guide d'installation illustré. Si tu bloques, écris-moi sur WhatsApp.</p></details>
-<details><summary>Est-ce que je vais forcément gagner de l'argent ?</summary><p>Non, et personne d'honnête ne peut te le promettre. Le skill prépare le travail ; tes ventes dépendent de ce que tu publies et de ta régularité.</p></details>
+<div class="faq">
+<details><summary>Je n'ai jamais créé de skill. C'est pour moi ?</summary><p>Oui. La formation part de zéro : la leçon 1 explique ce qu'est un skill, et tu construis le tien avec Claude à la leçon 6.</p></details>
+<details><summary>Comment j'accède à la formation ?</summary><p>Après ton paiement sur Maketou, tu reçois un code. Tu l'entres dans l'espace élève et tes leçons s'ouvrent.</p></details>
+<details><summary>Je peux vraiment vendre mon skill ?</summary><p>Oui, c'est ton skill : il vient de ton savoir. Les leçons 9 et 10 t'apprennent à fixer ton prix et à le vendre. Tes ventes dépendent ensuite de ton travail : personne d'honnête ne peut te promettre un gain.</p></details>
+<details><summary>Comment je paie ?</summary><p>Par Mobile Money ou par carte, sur la page de paiement sécurisée Maketou.</p></details>
 </div>
 </section>
-
-<footer>
-<span>© 2026 One Person Intelligence · Celestin Mickael Houndjado · Cotonou, Bénin</span>
-<a href="https://wa.me/2290152024486?text=Bonjour%20Mickael%2C%20j%27ai%20une%20question%20sur%20les%20skills" style="color:var(--gold)">Une question ? WhatsApp</a>
-</footer>
-
 </div>
-<script>
-(function(){
-function type(el,text,done){el.textContent="";el.classList.add("caret");var i=0;(function t(){if(i<=text.length){el.textContent=text.slice(0,i);i+=2;setTimeout(t,18)}else{el.classList.remove("caret");done&&done()}})()}
-type(document.getElementById("ha"),"Bonjour [PRÉNOM] ! Midi approche et il fait chaud au bureau.\nJe prépare des jus naturels faits maison, livrés frais avant 12 h.\nJe t'en mets une bouteille de côté pour demain ?");
 
-var Q=[
-{t:"Qu'est-ce que tu vends ?",o:[["digital","Des produits digitaux (guides, formations)"],["physique","Des produits physiques"],["service","Un service"],["rien","Rien encore"]]},
-{t:"Où vends-tu surtout ?",o:[["wa","Sur WhatsApp"],["reseaux","Sur Facebook ou TikTok"],["boutique","Sur une boutique en ligne"],["terrain","En face à face"]]},
-{t:"Qu'est-ce qui te bloque le plus ?",o:[["vue","Personne ne voit mes produits"],["ecrire","Je ne sais pas quoi écrire pour vendre"],["cher","Les gens disent « c'est cher »"],["creer","Je veux créer mes propres outils"]]}
+<style>
+.fin{margin:96px 0 0;position:relative;overflow:hidden;border-radius:28px;border:1px solid rgba(255,122,26,.45);padding:clamp(28px,5vw,56px);background:radial-gradient(80% 120% at 100% 0%,rgba(255,122,26,.28),transparent 60%),var(--bg2);display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.fin h2{margin:8px 0 10px}.fin .pr{font:800 clamp(30px,4vw,42px) var(--d)}
+footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:40px 0 110px;color:var(--mut);font-size:14px}
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:18px;background:rgba(15,27,61,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,122,26,.35)}
+.dock .btn{min-height:46px;padding:0 18px;font-size:15px}
+@media (max-width:700px){.dock{display:flex}}
+</style>
+<div class="w">
+<div class="fin rv" id="rejoindre">
+<div style="flex:1 1 380px">
+<span class="eb">// ENTRE DANS L'ATELIER</span>
+<h2>Ton premier skill, prêt à vendre.</h2>
+<p style="color:var(--mut);margin:0">10 leçons vidéo · 7 bonus · ton certificat à la fin · paiement Mobile Money</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;flex:0 1 300px">
+<span class="pr">[PRIX] FCFA</span>
+<a class="btn or" href="https://skillpub.mymaketou.shop/products/atelier-skills-cree-et-vends-tes-skills-claude">Rejoindre l'Atelier Skills</a>
+<a class="btn gh" href="/atelier-skills/">J'ai déjà mon code</a>
+</div>
+</div>
+<footer>
+<span>© 2026 One Person Intelligence · Cotonou, Bénin</span>
+<a href="https://wa.me/2290152024486?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20l%27Atelier%20Skills." style="color:var(--or2)">Une question ? WhatsApp</a>
+</footer>
+</div>
+<div class="dock"><span style="font:700 15px var(--d)">Atelier Skills</span><a class="btn or" href="https://skillpub.mymaketou.shop/products/atelier-skills-cree-et-vends-tes-skills-claude">Rejoindre</a></div>
+
+<script>
+{
+const L=[
+["k","---"],["","name: ration-poulets"],["","description: calcule la ration de tes poulets selon leur âge"],["k","---"],
+["",""],["k","# Étape 1"],["","Demande l'âge et le nombre de poulets."],["k","# Étape 2"],["","Applique la méthode de l'éleveur."],["k","# Étape 3"],["","Donne la ration du jour, prête à suivre."],
+["",""],["ok","✓ Skill assemblé. Prêt à vendre."]
 ];
-var S={
-vue:{n:"Skill Pub",w:"Ton problème, c'est la visibilité. Le Skill Pub te prépare des pubs vidéo et leurs textes, prêtes à publier sur TikTok, Facebook et en statut.",b:"Je prends le Skill Pub · 5 000 FCFA",h:"https://skillpub.mymaketou.shop/products/skill-pub-produits-digitaux-tes-pubs-video-avec-claude",d:{digital:"Accroche : « Tu lis encore des guides de 20 pages ? »\nScène 1 : écran du téléphone, la demande tapée.\nScène 2 : le résultat apparaît en 10 secondes.\nAppel : « Lien en bio, paiement Mobile Money. »",physique:"Accroche : « Ce que tes clientes cherchent avant Noël… »\nScène 1 : le produit en gros plan.\nScène 2 : une cliente qui l'utilise.\nAppel : « Écris-moi sur WhatsApp pour commander. »",service:"Accroche : « Tu perds encore des heures à… ? »\nScène 1 : le problème du client.\nScène 2 : ton service qui le règle.\nAppel : « Réserve sur WhatsApp. »",rien:"Accroche : « J'ai lancé mon premier produit cette semaine. »\nScène 1 : ce que tu sais faire.\nScène 2 : le produit que tu en as tiré.\nAppel : « Dis-moi en commentaire si ça t'intéresse. »"}},
-ecrire:{n:"Copywriting WhatsApp",w:"Tu as un produit, il te manque les mots. Ce skill écrit tes messages de vente, tes statuts et tes relances. Il arrive bientôt : écris-moi pour être prévenu en premier.",b:"Être prévenu sur WhatsApp",h:"https://wa.me/2290152024486?text=Bonjour%20Mickael%2C%20pr%C3%A9viens-moi%20pour%20le%20skill%20Copywriting%20WhatsApp",d:{digital:"Bonjour [PRÉNOM] ! Tu veux enfin vendre sans passer des heures à écrire ?\nJ'ai un outil qui le fait avec toi, en 2 minutes.\nJe t'envoie la démo ?",physique:"Bonjour [PRÉNOM] ! Nouvel arrivage cette semaine, en quantité limitée.\nJe t'en mets un de côté avant que tout parte ?",service:"Bonjour [PRÉNOM] ! Il me reste 3 places cette semaine.\nTu veux que je t'en réserve une ?",rien:"Bonjour [PRÉNOM] ! Je lance quelque chose de nouveau et je cherche 5 premières personnes pour tester.\nÇa te dit ?"}},
-cher:{n:"Réponses aux objections",w:"Les gens sont intéressés mais ne paient pas. Ce skill te donne la bonne réponse à chaque objection. Il arrive bientôt : écris-moi pour être prévenu en premier.",b:"Être prévenu sur WhatsApp",h:"https://wa.me/2290152024486?text=Bonjour%20Mickael%2C%20pr%C3%A9viens-moi%20pour%20le%20skill%20R%C3%A9ponses%20aux%20objections",d:{digital:"« C'est cher » ?\nJe comprends. Combien d'heures ça te prendrait de le faire seul ?\nAvec l'outil, c'est fait en 2 minutes, et tu le gardes à vie.",physique:"« C'est cher » ?\nJe comprends. C'est la qualité qui fait le prix : il dure plus longtemps.\nJe peux te faire le paiement en 2 fois si ça t'arrange.",service:"« C'est cher » ?\nJe comprends. Regarde ce que ça te coûte de ne pas le faire.\nOn peut commencer par une petite formule pour que tu testes.",rien:"« C'est cher » ?\nJe comprends. Commence par la petite version, et tu reprends la suite si ça t'aide."}},
-creer:{n:"Atelier Skills",w:"Tu veux construire tes propres outils. L'Atelier t'apprend à transformer ton savoir de métier en skill, puis à le vendre.",b:"Rejoindre l'Atelier Skills",h:"https://skillpub.mymaketou.shop/products/atelier-skills-cree-et-vends-tes-skills-claude",d:{digital:"Leçon 1 : choisir la tâche que ton skill va faire.\nLeçon 4 : écrire ses instructions.\nLeçon 10 : le vendre comme un produit digital.",physique:"Ton skill : il écrit les fiches de tes produits et les messages de vente de ta boutique.",service:"Ton skill : il prépare tes devis et tes messages de suivi client, avec ta méthode.",rien:"Ton skill : on part de ce que tu sais déjà faire, et on en fait un outil."}}
-};
-var A={},step=0;
-var qt=document.getElementById("qt"),qo=document.getElementById("qo"),bar=document.getElementById("bar");
-function show(){var q=Q[step];qt.textContent=q.t;qo.innerHTML="";bar.style.width=(step/Q.length*100)+"%";q.o.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o[1];b.onclick=function(){A[step]=o[0];step++;if(step<Q.length){show()}else{finish()}};qo.appendChild(b)})}
-function finish(){bar.style.width="100%";document.getElementById("dq").hidden=true;document.getElementById("ds").hidden=false;setTimeout(function(){document.getElementById("ds").hidden=true;var s=S[A[2]];document.getElementById("rn").textContent=s.n;document.getElementById("rw").textContent=s.w;var rb=document.getElementById("rb");rb.textContent=s.b;rb.href=s.h;document.getElementById("dr").hidden=false;type(document.getElementById("ra"),s.d[A[0]])},1400)}
-document.getElementById("rr").onclick=function(){A={};step=0;document.getElementById("dr").hidden=true;document.getElementById("dq").hidden=false;show()};
-show();
-})();
+const tc=document.getElementById("tc"),sp=document.getElementById("sp"),sl=document.getElementById("sl");
+const total=L.reduce((a,l)=>a+l[1].length+1,0);
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const wrap=(c,t)=>c?'<span class="'+c+'">'+t+'</span>':t;
+let li=0,ci=0,done=0,html="";
+const tick=()=>{
+if(li>=L.length){sl.textContent="Terminé";sp.textContent="100%";setTimeout(()=>{li=0;ci=0;done=0;html="";tc.innerHTML="";sl.textContent="Assemblage…";tick()},4200);return}
+const [cls,txt]=L[li];
+if(ci<=txt.length){tc.innerHTML=html+wrap(cls,esc(txt.slice(0,ci)));ci+=2;done+=2}
+else{html+=wrap(cls,esc(txt))+"\n";li++;ci=0;done++}
+sp.textContent=Math.min(99,Math.round(done/total*100))+"%";
+setTimeout(tick,ci===0?120:22)};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){tc.innerHTML=L.map(l=>wrap(l[0],esc(l[1]))).join("\n");sp.textContent="100%";sl.textContent="Terminé"}else tick();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+}
 </script>
 </body>
 </html>
