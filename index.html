@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a1330">
 <title>Atelier Skills — One Person Intelligence</title>
-<meta name="claude:search" content="Page d'accueil futuriste de One Person Intelligence consacrée à la formation Atelier Skills : apprendre à créer un skill Claude à partir de son métier, puis le vendre. Un terminal animé assemble un skill en direct, un circuit lumineux présente les 10 leçons en 4 étapes, puis viennent les bonus, le formateur et la FAQ. Fond bleu nuit, lumière orange.">
+<meta name="claude:search" content="Page d'accueil simple de One Person Intelligence pour la formation Atelier Skills. Le visiteur entre son prénom et son métier, voit sa carte d'apprenti premium se créer à son nom, puis rejoint la formation à 9 900 FCFA. Fond bleu nuit, lumière orange.">
 <meta name="description" content="Atelier Skills : 10 leçons vidéo pour transformer ton savoir de métier en skill Claude, puis le vendre comme un produit digital. Paiement Mobile Money.">
 <link rel="canonical" href="https://onepersonintelligence.com/">
 <meta property="og:type" content="website">
@@ -18,378 +18,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-/* VOICE: atelier du futur, précis et chaleureux
-   IDEA: un radar qui scanne ton métier et en sort un outil
-   PICTURE: le radar Snap, puis le terminal où Claude assemble le skill
-   COLOUR & TYPE: bleu nuit #0a1330, orange #ff7a1a ; Outfit + Inter + JetBrains Mono
-   LAYOUT: héros en deux colonnes, circuit des 4 étapes, coffret, formateur */
-:root{--bg:#0a1330;--bg2:#0f1b3d;--bg3:#1a2b5c;--or:#ff7a1a;--or2:#ffb37a;--ink:#f6f4ef;--mut:#aab4cf;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.04);--card:#161d2e;--mute:#9ea2ad;--or-soft:#2e2015;--navy:#0f1b3d;--navy2:#1a2b5c;--green:#1f9d63;--sh:0 1px 0 var(--line),0 22px 44px -30px rgba(0,0,0,.6);--d:"Outfit",system-ui,sans-serif;--b:"Inter",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--d);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-a{color:inherit}.w{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;font:700 16.5px var(--b);text-decoration:none;transition:transform .15s,box-shadow .2s}
-.or{background:var(--or);color:#1a0d00;box-shadow:0 0 0 1px rgba(255,179,122,.5),0 10px 40px rgba(255,122,26,.35)}.or:hover{box-shadow:0 0 0 1px var(--or2),0 14px 50px rgba(255,122,26,.55)}
-.gh{border:1px solid var(--line);background:var(--glass);color:var(--ink)}
+:root{--bg:#0a1330;--bg2:#0f1b3d;--or:#ff7a1a;--or2:#ffb37a;--ink:#f6f4ef;--mut:#aab4cf;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.05);--d:"Outfit",system-ui,sans-serif;--b:"Inter",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16.5px/1.6 var(--b);background:radial-gradient(60% 50% at 80% 10%,rgba(255,122,26,.2),transparent 70%),radial-gradient(50% 50% at 0% 100%,rgba(26,43,92,.9),transparent 70%),var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1{font:700 clamp(34px,5vw,54px)/1.04 var(--d);letter-spacing:-.02em;margin:12px 0 14px;text-wrap:balance}h1 span{color:var(--or)}
+a{color:inherit}
+.w{max-width:1100px;margin:0 auto;padding:0 max(4vw,18px)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
+.lg{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--d)}.lg img{width:34px;height:34px;border-radius:9px}
+.code{white-space:nowrap;font-size:14px;color:var(--mut);text-decoration:none;border:1px solid var(--line);padding:10px 14px;border-radius:12px}
 .eb{font:600 13px var(--m);color:var(--or2)}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-
-<style>
-.sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 75% 20%,rgba(255,122,26,.18),transparent 70%),radial-gradient(50% 50% at 10% 80%,rgba(26,43,92,.9),transparent 70%),var(--bg)}
-.sky:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 60% 30%,#000 30%,transparent 75%)}
-nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0}
-.lg{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--d)}.lg img{width:36px;height:36px;border-radius:10px}
-.nl{position:relative;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.nl .btn{min-height:44px;padding:0 18px;font-size:15px}
-</style>
-<div class="sky" aria-hidden="true"></div>
-<div class="w">
-<nav>
-<a class="lg" href="/"><img src="logo-opi.png" alt="">One Person Intelligence</a>
-<div class="nl"><button class="bell" id="bell" type="button" aria-label="Notifications" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="bdg" hidden></i></button>
-<div class="np" id="np" hidden><div class="nh"><b>Notifications</b><button id="nRead" type="button">Tout marquer comme lu</button></div><div id="nList"></div></div>
-<a class="btn gh" href="/atelier-skills/">J'ai mon code</a><a class="btn or" href="#rejoindre">Rejoindre l'Atelier</a></div>
-</nav>
-</div>
-
-<style>
-.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding:36px 0 64px}
-.hero>.tx{flex:1 1 420px}.hero>.mx{flex:1 1 440px}
-.hero h1{font-size:clamp(40px,5.8vw,66px);margin:14px 0 18px;line-height:1}.hero h1 span{display:block;background:linear-gradient(90deg,var(--or),#ffd2a8 60%,var(--or));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:gl 6s linear infinite}
-@keyframes gl{to{background-position:-200% 0}}
-.hero p{color:var(--mut);font-size:18.5px;margin:0 0 26px;max-width:32em}
-.ct{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;font-size:14px;color:var(--mut)}.meta b{color:var(--ink);font:700 22px var(--d);display:block}
-/* machine snap */
-.mx{display:flex;flex-direction:column;align-items:center;gap:18px}
-.radar{position:relative;width:min(100%,470px);aspect-ratio:1;container-type:inline-size;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.10) 0 30%,transparent 31%),radial-gradient(circle,rgba(15,27,61,.9),rgba(10,19,48,.6) 70%);border:1px solid rgba(255,179,122,.25);box-shadow:0 0 0 1px rgba(255,255,255,.04),0 40px 100px rgba(0,0,0,.5),inset 0 0 80px rgba(255,122,26,.08)}
-.radar:before,.radar:after{content:"";position:absolute;border-radius:50%;border:1px dashed rgba(255,179,122,.18)}.radar:before{inset:16%}.radar:after{inset:33%}
-.sw{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,122,26,.55),rgba(255,122,26,0) 70deg,transparent 360deg);animation:sp 5s linear infinite;mask:radial-gradient(circle,#000 0 99%,transparent 100%)}
-.fast .sw{animation-duration:.45s}
-@keyframes sp{to{transform:rotate(360deg)}}
-.nuc{position:absolute;inset:39%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#ffd2a8,var(--or) 45%,#8a3300);box-shadow:0 0 60px rgba(255,122,26,.7);transition:transform .4s}
-.fast .nuc{transform:scale(1.18);animation:pu .5s ease-in-out infinite}@keyframes pu{50%{box-shadow:0 0 120px rgba(255,122,26,1)}}
-.nuc svg{width:38%;height:38%}
-.ch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-41cqw) rotate(calc(-1 * var(--a)));padding:7px 12px;border-radius:999px;font:600 12.5px var(--b);white-space:nowrap;background:rgba(10,19,48,.85);border:1px solid rgba(255,255,255,.14);color:var(--ink);cursor:pointer;transition:transform .9s cubic-bezier(.6,-.3,.4,1.3),opacity .6s,background .2s,border-color .2s}
-.ch:hover,.ch.sel{background:var(--or);color:#1a0d00;border-color:var(--or)}
-.fast .ch{transform:translate(-50%,-50%) rotate(calc(var(--a) + 540deg)) translateY(0) scale(.2);opacity:0}
-.ent{width:100%;max-width:470px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-.ent label{display:flex;flex-direction:column;gap:6px;font:600 12px var(--m);color:var(--or2)}
-.ent input,.ent select{min-height:52px;border-radius:14px;border:1px solid rgba(255,179,122,.35);background:rgba(10,19,48,.8);color:var(--ink);font:500 16px var(--b);padding:0 14px;outline:none}
-.ent input:focus,.ent select:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,122,26,.25)}
-.hud{min-height:26px;font:600 14px var(--m);color:var(--or2);text-align:center}
-.snap{position:relative;overflow:hidden;min-height:60px;padding:0 40px;font-size:18px;border:0;cursor:pointer}
-.snap:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sh 2.8s ease-in-out infinite}@keyframes sh{0%,55%{left:-60%}100%{left:130%}}
-.snap[disabled]{opacity:.6;cursor:wait}
-/* résultat */
-.res{display:none;width:100%;max-width:560px;flex-direction:column;gap:14px}.res.on{display:flex;animation:up .6s ease-out}
-@keyframes up{from{opacity:0;transform:translateY(20px) scale(.97)}}
-.rc{border-radius:20px;padding:22px;border:1px solid rgba(255,122,26,.5);background:radial-gradient(120% 100% at 100% 0%,rgba(255,122,26,.22),transparent 60%),rgba(15,27,61,.85)}
-.rc h3{font-size:clamp(24px,3vw,30px);margin:6px 0 8px}.rc p{margin:0;color:var(--mut)}
-.term{background:rgba(10,19,48,.9);border:1px solid rgba(255,179,122,.3);border-radius:18px;overflow:hidden}
-.tb{display:flex;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font:500 12px var(--m);color:var(--mut)}.tb i{width:10px;height:10px;border-radius:50%;background:var(--bg3)}.tb i:first-child{background:var(--or)}.tb span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tc{font:400 13px/1.7 var(--m);padding:14px 16px;min-height:200px;white-space:pre-wrap;color:#dfe5f5}.tc .k{color:var(--or2)}.tc .ok{color:#6ee7a8}
-.cur:after{content:"▍";color:var(--or);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.ra{display:flex;flex-wrap:wrap;gap:10px}
-.ra .btn{flex:1 1 200px}
-.lk{position:relative;margin:0 16px 16px;border-radius:12px;overflow:hidden}
-.lk pre{margin:0;padding:12px 14px;font:400 13px/1.7 var(--m);color:#dfe5f5;filter:blur(6px);user-select:none;white-space:pre-wrap}
-.lk .ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;background:rgba(10,19,48,.55);backdrop-filter:blur(2px);font-size:14px;padding:10px}
-.lk .ov b{font:700 15px var(--d);color:var(--or2)}
-@media (max-width:520px){.ch{font-size:11px;padding:6px 9px;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-36cqw) rotate(calc(-1 * var(--a)))}.snap{width:100%;padding:0 20px}}
-</style>
-<div class="w">
-<header class="hero">
-<div class="tx">
-<span class="eb">// ATELIER SKILLS · FORMATION</span>
-<h1>Arrête de lire des guides. <span>Crée l'outil qui travaille à ta place.</span></h1>
-<p>Un guide se lit, puis s'oublie. Un skill Claude travaille, avec ta méthode, pour toi et pour tes clients. Entre ton prénom et ton métier, appuie sur Snap : découvre le skill que ton savoir peut devenir.</p>
-<div class="ct"><a class="btn or" href="#rejoindre">Entrer dans l'Atelier</a><a class="btn gh" href="#apprentissage">Voir le programme</a></div>
-<div class="meta"><span><b>10</b>leçons vidéo</span><span><b>7</b>bonus offerts</span><span><b>1</b>skill prêt à vendre</span></div>
-</div>
-<div class="mx">
-<div class="radar" id="radar">
-<div class="sw" aria-hidden="true"></div>
-<div class="nuc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0d00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
-<div id="chips"></div>
-</div>
-<form class="ent" id="ent" autocomplete="off">
-<label>TON PRÉNOM<input id="pn" name="pn" maxlength="24" placeholder="Ex. Aminata" required></label>
-<label>TON MÉTIER<select id="mt" name="mt" required><option value="">Choisis…</option></select></label>
-</form>
-<div class="hud" id="hud" aria-live="polite">Entre ton prénom et ton métier, puis appuie sur Snap</div>
-<button class="btn or snap" id="snap" type="button">⚡ SNAP · Trouver mon skill</button>
-<div class="res" id="res" aria-live="polite">
-<div class="rc"><span class="eb" id="rh">// TON SKILL À CRÉER</span><h3 id="rn"></h3><p id="rd"></p></div>
-<div class="term"><div class="tb"><i></i><i></i><i></i><span id="rp">Claude exécute…</span></div><div class="tc cur" id="tc"></div><div class="lk" id="lk" hidden><pre id="lkp"></pre><div class="ov"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb37a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>La suite de ton skill est verrouillée</b><span>Tu la construis dans l'Atelier, leçons 3 à 8.</span></div></div></div>
-<div class="ra"><a class="btn or" href="#rejoindre">Apprendre à le construire</a><button class="btn gh" id="again" type="button">Snapper un autre métier</button></div>
-</div>
-</div>
-</header>
-</div>
-
-<style>
-.trust{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));padding:0 0 40px}
-.tr{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--glass);font-size:14.5px}
-.tr b{display:block;font-weight:600}.tr span{color:var(--mut);font-size:13px}
-.tr .ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,122,26,.12);border:1px solid rgba(255,122,26,.3)}
-.why{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.wy{border:1px solid var(--line);border-radius:20px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));display:flex;flex-direction:column;gap:8px}
-.wy h3{font-size:19px}.wy p{margin:0;color:var(--mut);font-size:15px}
-.note{margin-top:18px;font-size:13.5px;color:var(--mut);max-width:60em}
-</style>
-<div class="w">
-<div class="trust">
-<div class="tr"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><b>Paiement sécurisé</b><span>via Maketou</span></div></div>
-<div class="tr"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div><div><b>Mobile Money et carte</b><span>MTN, Moov, Orange, Wave selon ton pays</span></div></div>
-<div class="tr"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><div><b>Accès immédiat</b><span>ton code arrive après le paiement</span></div></div>
-<div class="tr"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg></div><div><b>Formateur joignable</b><span>sur WhatsApp, directement</span></div></div>
-</div>
-</div>
-
-<style>
-.tick{border-block:1px solid var(--line);background:rgba(255,122,26,.05);overflow:hidden;white-space:nowrap}
-.tick div{display:inline-flex;gap:48px;padding:16px 0;animation:mq 26s linear infinite;font:600 15px var(--m);color:var(--or2)}
-@keyframes mq{to{transform:translateX(-50%)}}
-</style>
-<div class="tick" aria-hidden="true"><div><span>01 COMPRENDRE</span><span>→</span><span>02 CONCEVOIR</span><span>→</span><span>03 CONSTRUIRE</span><span>→</span><span>04 VENDRE ET TRANSMETTRE</span><span>→</span><span>01 COMPRENDRE</span><span>→</span><span>02 CONCEVOIR</span><span>→</span><span>03 CONSTRUIRE</span><span>→</span><span>04 VENDRE ET TRANSMETTRE</span><span>→</span></div></div>
-
-<style>
-.tabs{position:sticky;top:0;z-index:15;padding:12px 0;background:linear-gradient(180deg,rgba(10,19,48,.96),rgba(10,19,48,.85));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:620px;margin:0 auto;padding:6px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
-.seg button{min-height:48px;border:0;border-radius:13px;background:transparent;color:var(--mut);font:700 15px var(--b);cursor:pointer}
-.seg button[aria-selected=true]{background:var(--or);color:#1a0d00;box-shadow:0 8px 24px rgba(255,122,26,.35)}
-.pnl[hidden]{display:none}.pnl{animation:fd .45s ease-out}@keyframes fd{from{opacity:0;transform:translateY(10px)}}
-.path{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
-.pt{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--glass);flex:1 1 150px}
-.pt b{font:600 12px var(--m);color:var(--or2)}.pt span{font-weight:600;font-size:15px}
-.pt.end{border-color:rgba(255,122,26,.55);background:rgba(255,122,26,.08)}
-</style>
-<div class="tabs" id="tabs"><div class="w"><div class="seg" role="tablist" aria-label="Sections de la page">
-<button role="tab" id="t-dec" aria-controls="p-dec" aria-selected="true" type="button">Découvrir</button>
-<button role="tab" id="t-app" aria-controls="p-app" aria-selected="false" type="button">Parcours de l'apprenant</button>
-</div></div></div>
-<div class="pnl" id="p-dec" role="tabpanel" aria-labelledby="t-dec">
-<style>
-.vs{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.vc{border-radius:20px;padding:26px;border:1px solid var(--line)}
-.vc h3{font-size:22px;margin:8px 0 14px}.vc ul{margin:0;padding-left:18px;color:var(--mut);display:flex;flex-direction:column;gap:8px}
-.vc.hot{border-color:rgba(255,122,26,.5);background:radial-gradient(120% 120% at 100% 0%,rgba(255,122,26,.16),transparent 60%)}.vc.hot ul{color:var(--ink)}
-</style>
-<div class="w">
-<section class="rv">
-<span class="eb">// POURQUOI UN SKILL</span>
-<h2>Un guide se lit. Un skill travaille.</h2>
-<div class="vs">
-<div class="vc"><span class="eb" style="color:var(--mut)">GUIDE PDF</span><h3>Ton client lit, puis se débrouille</h3><ul><li>10 à 20 pages à lire</li><li>Il applique seul, quand il a le temps</li><li>Il retient des conseils</li></ul></div>
-<div class="vc hot"><span class="eb">SKILL CLAUDE</span><h3>Ton savoir fait le travail avec lui</h3><ul><li>Il tape une demande</li><li>Claude suit ta méthode, étape par étape</li><li>Il repart avec un résultat prêt</li></ul></div>
-</div>
-</section>
-</div>
-
-<div class="w">
-<section class="rv">
-<span class="eb">// ACHÈTE EN CONFIANCE</span>
-<h2>Ce que tu sais avant de payer.</h2>
-<div class="why">
-<div class="wy"><h3>Un vrai formateur, identifié</h3><p>Celestin Mickael Houndjado, entrepreneur à Cotonou. Son nom est sur chaque certificat, et tu peux lui écrire sur WhatsApp avant d'acheter.</p></div>
-<div class="wy"><h3>Un contenu que tu vois d'abord</h3><p>Le programme des 10 leçons, leurs miniatures et les 7 bonus sont visibles sur cette page. Tu sais exactement ce que tu achètes.</p></div>
-<div class="wy"><h3>Un paiement protégé</h3><p>Le paiement passe par Maketou, une plateforme de paiement en ligne. Tu reçois ton code d'accès automatiquement.</p></div>
-<div class="wy"><h3>Aucune fausse promesse</h3><p>On ne te promet pas de gains. On t'apprend à construire un outil utile ; tes ventes dépendent ensuite de ton travail.</p></div>
-</div>
-<p class="note">Les skills sont une fonctionnalité de Claude, l'assistant IA d'Anthropic. Atelier Skills est une formation indépendante, créée par One Person Intelligence ; elle n'est ni éditée ni certifiée par Anthropic.</p>
-</section>
-</div>
-
-<style>
-.duo{display:flex;flex-wrap:wrap;gap:18px}
-.duo>div{flex:1 1 340px;border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--glass)}
-.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 22px var(--d);background:var(--or);color:#1a0d00;margin-bottom:14px}
-.need{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-.need li{display:flex;gap:12px}.need svg{flex:none;margin-top:3px}
-</style>
-<div class="w">
-<section class="rv">
-<div class="duo">
-<div>
-<div class="av" aria-hidden="true">MH</div>
-<span class="eb">// TON FORMATEUR</span>
-<h3 style="font-size:26px;margin:8px 0 10px">Celestin Mickael Houndjado</h3>
-<p style="color:var(--mut);margin:0">Fondateur de One Person Intelligence, entrepreneur à Cotonou. Il crée des produits digitaux en français et te montre comment construire des skills utiles avec ton propre savoir.</p>
-</div>
-<div>
-<span class="eb">// AVANT DE COMMENCER</span>
-<h3 style="font-size:26px;margin:8px 0 16px">Rien de technique.</h3>
-<ul class="need">
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Un téléphone ou un ordinateur</span></li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Un compte Claude, même gratuit</span></li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ton savoir de métier : tes chiffres, tes méthodes, tes astuces</span></li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>De l'aide sur WhatsApp si tu bloques</span></li>
-</ul>
-</div>
-</div>
-</section>
-</div>
-
-<style>
-.faq{display:flex;flex-direction:column;gap:10px;max-width:820px}
-details{border:1px solid var(--line);border-radius:16px;padding:16px 20px;background:var(--glass)}summary{font-weight:600;cursor:pointer;min-height:24px}details[open] summary{color:var(--or2)}details p{color:var(--mut);margin:10px 0 0}
-</style>
-<div class="w">
-<section class="rv">
-<span class="eb">// QUESTIONS</span>
-<h2>Questions fréquentes</h2>
-<div class="faq">
-<details><summary>Je n'ai jamais créé de skill. C'est pour moi ?</summary><p>Oui. La formation part de zéro : la leçon 1 explique ce qu'est un skill, et tu construis le tien avec Claude à la leçon 6.</p></details>
-<details><summary>Comment j'accède à la formation ?</summary><p>Après ton paiement sur Maketou, tu reçois un code. Tu l'entres dans l'espace élève et tes leçons s'ouvrent.</p></details>
-<details><summary>Je peux vraiment vendre mon skill ?</summary><p>Oui, c'est ton skill : il vient de ton savoir. Les leçons 9 et 10 t'apprennent à fixer ton prix et à le vendre. Tes ventes dépendent ensuite de ton travail : personne d'honnête ne peut te promettre un gain.</p></details>
-<details><summary>Comment je paie ?</summary><p>Par Mobile Money ou par carte, sur la page de paiement sécurisée Maketou.</p></details>
-</div>
-</section>
-</div>
-
-</div>
-<div class="pnl" id="p-app" role="tabpanel" aria-labelledby="t-app" hidden>
-<div class="w"><section style="padding-top:64px"><span class="eb">// DU DÉBUT À LA FIN</span><h2>Ton parcours d'apprenant</h2>
-<div class="path">
-<div class="pt"><b>JOUR 1</b><span>Tu paies, tu reçois ton code</span></div>
-<div class="pt"><b>ÉTAPES 1 À 4</b><span>10 leçons de 3 à 5 min</span></div>
-<div class="pt"><b>LEÇON 6</b><span>Tu construis ton skill</span></div>
-<div class="pt"><b>LEÇON 9</b><span>Tu fixes ton prix et tu vends</span></div>
-<div class="pt end"><b>LEÇON 10</b><span>Ton certificat signé</span></div>
-</div></section></div>
-<style>
-section{padding:96px 0 0}
-h2{font-size:clamp(30px,4vw,44px);margin:12px 0 16px}
-.lead{color:var(--mut);max-width:40em;margin:0 0 36px}
-.circ{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.stg{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px}
-.stg:before{content:"";position:absolute;top:-1px;left:22px;right:22px;height:2px;background:linear-gradient(90deg,var(--or),transparent)}
-.stg .n{font:600 13px var(--m);color:var(--or2)}.stg h3{font-size:22px;margin:6px 0 14px}
-.ls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
-.ls li{display:flex;gap:10px;align-items:baseline;font-size:15px}.ls li span{font:600 12px var(--m);color:var(--mut);flex:none;width:22px}
-.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 0 8px}
-.reel figure{flex:0 0 min(300px,78vw);margin:0;scroll-snap-align:start;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
-.reel img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.reel figcaption{padding:12px 14px;font-size:14px}.reel figcaption b{font:600 12px var(--m);color:var(--or2);display:block}
-</style>
-<div class="w">
-<section id="prog">
-<span class="eb">// LE PROGRAMME</span>
-<h2>Le programme</h2>
-<p class="lead">Quatre étapes, comme un apprenti dans un atelier : comprendre, concevoir, construire, puis vendre.</p>
-<div id="mods"></div>
-</section>
-</div>
-
-<style>
-.cof{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.bx{position:relative;border:1px solid var(--line);border-radius:20px;padding:18px;background:linear-gradient(180deg,rgba(26,43,92,.6),rgba(10,19,48,.6));display:flex;flex-direction:column;gap:10px;transition:transform .25s,border-color .25s}
-.bx:hover{transform:translateY(-4px);border-color:rgba(255,122,26,.5)}
-.bx img{width:100%;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
-.bx h3{font-size:17px}.bx.star{border-color:rgba(255,122,26,.55)}.bx .tag{position:absolute;top:14px;left:14px;font:600 11px var(--m);background:var(--or);color:#1a0d00;border-radius:999px;padding:4px 10px}
-</style>
-<div class="w">
-<section class="rv">
-<span class="eb">// LE COFFRET</span>
-<h2>7 outils offerts pour aller plus vite.</h2>
-<p class="lead">Les modèles, les exemples et les skills que tu utilises pendant les leçons. Inclus dans la formation.</p>
-<div class="cof">
-<div class="bx star"><span class="tag">CADEAU VEDETTE</span><img src="atelier-skills/3d-bonus-skill-pub-offert.webp" alt="" loading="lazy"><h3>Ton Skill Pub offert</h3></div>
-<div class="bx"><img src="atelier-skills/3d-bonus-du-pdf-au-skill.webp" alt="" loading="lazy"><h3>Du PDF au skill</h3></div>
-<div class="bx"><img src="atelier-skills/3d-bonus-50-idees-de-skills.webp" alt="" loading="lazy"><h3>50 idées de skills</h3></div>
-<div class="bx"><img src="atelier-skills/3d-bonus-kit-de-demarrage.webp" alt="" loading="lazy"><h3>Le kit de démarrage</h3></div>
-<div class="bx"><img src="atelier-skills/3d-ration-poulets.webp" alt="" loading="lazy"><h3>Le skill exemple</h3></div>
-<div class="bx"><img src="atelier-skills/3d-bonus-kit-de-vente.webp" alt="" loading="lazy"><h3>Le kit de vente</h3></div>
-<div class="bx"><img src="atelier-skills/3d-skill-pub.webp" alt="" loading="lazy"><h3>Le guide du Skill Pub</h3></div>
-</div>
-</section>
-</div>
-
-<style>
-.go{background:var(--or);border:0;color:#fff;font-weight:600;padding:0 24px;min-height:52px;border-radius:14px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 10px 24px -10px rgba(255,122,26,.7)}
-.go:hover{background:#ff6a00}
-.mod{margin-top:34px}
-.mh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:16px}
-.mh .num{font-family:"Patrick Hand";font-size:24px;color:var(--or)}
-.mh h3{font-size:24px}
-.mh small{color:var(--mute);margin-left:auto;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.card:not(:disabled):hover{transform:translateY(-3px);box-shadow:var(--sh)}
-.th{position:relative;aspect-ratio:16/9;background:#fafaf7}
-.th img{width:100%;height:100%;object-fit:cover;display:block}
-.th .lock{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--navy2),var(--navy));color:rgba(255,255,255,.9)}
-.th .lock span{font-family:"Patrick Hand";font-size:44px;color:var(--or)}
-.th .play{position:absolute;inset:auto 12px 12px auto;width:42px;height:42px;border-radius:50%;background:var(--or);display:grid;place-items:center;box-shadow:0 8px 18px -6px rgba(0,0,0,.4)}
-.badge{position:absolute;top:12px;left:12px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.95);color:#18181b}
-.badge.ok{background:var(--green);color:#fff}
-.badge.soon{background:rgba(255,255,255,.14);color:#fff}
-.cb{padding:16px 18px 18px}
-.cb small{color:var(--mute);font-size:13px}
-.cb h4{font-family:Outfit;font-weight:600;font-size:18px;margin:4px 0 0;line-height:1.25}
-.card:disabled{cursor:default}
-.card:disabled h4{color:var(--mute)}
-.bell,.pf{background:none;border:0;color:#fff;display:flex;align-items:center;gap:10px;padding:6px;border-radius:12px;min-height:44px;position:relative}
-.bell:hover,.pf:hover{background:rgba(255,255,255,.08)}
-.bell i{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--or);font:700 11px/18px Inter;font-style:normal;text-align:center;padding:0 4px;box-shadow:0 0 0 2px var(--navy);animation:bp 2s ease-in-out infinite}
-
-@keyframes bp{50%{transform:scale(1.15)}}
-.np{position:absolute;right:0;top:56px;width:min(380px,92vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);overflow:hidden;z-index:20;animation:pop .25s ease}
-.nh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
-.nh b{font-family:Outfit;font-size:17px}
-.nh button{background:none;border:0;color:var(--or);font-size:13px;font-weight:600}
-.ni{display:flex;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}
-.ni.u{background:var(--or-soft)}
-.ni .nic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:17px;background:var(--navy);color:#fff}
-.ni b{display:block;font-size:14.5px}
-.ni span{display:block;color:var(--mute);font-size:13.5px}
-.ni small{color:var(--mute);font-size:12px}
-.nempty{padding:26px 16px;color:var(--mute);text-align:center}
-.nts{position:fixed;right:18px;bottom:18px;z-index:90;display:grid;gap:10px;width:min(360px,calc(100vw - 36px))}
-.nt{display:flex;gap:12px;align-items:center;background:#0f1b3d;color:#fff;border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--or);border-radius:14px;padding:13px 15px;box-shadow:0 24px 40px -18px rgba(0,0,0,.6);animation:tin .45s cubic-bezier(.2,.9,.3,1.2)}
-.nt.out{animation:tout .35s ease forwards}
-.nt .nic{font-size:20px}
-.nt b{display:block;font-size:14.5px}
-.nt span{display:block;font-size:13.5px;color:rgba(255,255,255,.75)}
-
-@keyframes tin{from{opacity:0;transform:translateY(20px) scale(.95)}}
-@keyframes tout{to{opacity:0;transform:translateX(40px)}}
-.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);margin-top:26px;align-items:start}
-.card3d{perspective:1000px}
-.idc{position:relative;overflow:hidden;aspect-ratio:1.586;border-radius:22px;padding:clamp(16px,2.4vw,26px);color:#fff;background:radial-gradient(120% 120% at 100% 0%,rgba(255,122,26,.55),rgba(255,122,26,0) 45%),linear-gradient(140deg,#1a2b5c,#0f1b3d 60%,#0a1330);box-shadow:0 40px 60px -30px rgba(15,27,61,.8),inset 0 0 0 1px rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:space-between;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-10deg));transition:transform .3s ease-out}
-.idt{display:flex;align-items:center;gap:10px}
-.idt b{font-family:Outfit;font-size:18px}
-.idt em{margin-left:auto;font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.idm{display:flex;align-items:center;gap:16px}
-.idav{width:clamp(52px,6vw,68px);aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,var(--or),#ffb36b);display:grid;place-items:center;font:700 clamp(22px,2.6vw,28px) Outfit;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
-.idm small,.idf small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-.idm b{display:block;font:600 clamp(22px,2.8vw,30px)/1.1 Outfit}
-.idm span{color:#ffb37a;font-weight:600;font-size:14px}
-.idf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.idf b{font-size:clamp(12.5px,1.3vw,15px);font-family:Outfit}
-.shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);transform:translateX(-100%);animation:shc 5s ease-in-out infinite 1s;pointer-events:none}
-
-@keyframes shc{40%,100%{transform:translateX(100%)}}
-.lvp{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,26px);box-shadow:var(--sh)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.sp{border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center;opacity:.55;transition:.3s}
-.sp.on{opacity:1;border-color:var(--or);background:var(--or-soft)}
-.sp.cur{box-shadow:0 0 0 4px rgba(255,122,26,.18)}
-.sp .em{font-size:24px;display:block}
-.sp b{display:block;font-family:Outfit;font-size:15.5px;margin-top:4px}
-.sp small{color:var(--mute);font-size:12.5px}
-.lvb{height:10px;border-radius:5px;background:var(--line);margin:18px 0 8px;overflow:hidden}
-.lvb i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--or),#ffb36b);transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.lvt{margin:0 0 16px;color:var(--mute);font-size:14.5px}
-.cert{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 20px 40px -24px rgba(0,0,0,.5)}
-.cert canvas{width:100%;height:auto;display:block}
-.lock{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;color:#fff;background:rgba(10,19,48,.62);backdrop-filter:blur(3px);padding:16px}
-.lock b{font-family:Outfit;font-size:20px}
-.lock span{font-size:14px;color:rgba(255,255,255,.8)}
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"a c" "b c" "d c";column-gap:48px;align-items:center;padding:28px 0 56px}
+.ga{grid-area:a}.gb{grid-area:b}.gc{grid-area:c}.gd{grid-area:d}
+@media (max-width:860px){.main{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c" "d"}.gc{margin-bottom:22px}}
+.sub{color:var(--mut);font-size:18px;margin:0 0 26px;max-width:32em}
+.f{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:22px}
+.f label{display:flex;flex-direction:column;gap:6px;font:600 12px var(--m);color:var(--or2)}
+.f input,.f select{min-height:54px;border-radius:14px;border:1px solid rgba(255,179,122,.35);background:rgba(10,19,48,.8);color:var(--ink);font:500 16px var(--b);padding:0 14px;outline:none}
+.f input:focus,.f select:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,122,26,.25)}
+.buy{border-radius:22px;border:1px solid rgba(255,122,26,.45);background:radial-gradient(120% 120% at 100% 0%,rgba(255,122,26,.2),transparent 60%),rgba(15,27,61,.85);padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.pr{font:800 clamp(30px,4vw,40px)/1 var(--d)}.pr small{display:block;font:500 14px var(--b);color:var(--mut);margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:14px;background:var(--or);color:#1a0d00;font:700 17px var(--b);text-decoration:none;box-shadow:0 12px 40px rgba(255,122,26,.4);flex:1 1 220px}
+.tr{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13.5px;color:var(--mut)}.tr span:before{content:"✓ ";color:var(--or)}
+.cardw{display:flex;flex-direction:column;align-items:center;gap:14px}
+.card3d{width:min(100%,460px);perspective:1000px}
+.idc{position:relative;overflow:hidden;border-radius:22px;color:#fff}
+.hint{font-size:13.5px;color:var(--mut);text-align:center}
+footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .pc{aspect-ratio:1.586;display:flex;flex-direction:column;gap:2.6cqw;container-type:inline-size;padding:5.5cqw 6cqw !important;border:1px solid rgba(255,255,255,.18);background:radial-gradient(130% 110% at 100% 0%,rgba(255,122,26,.75),rgba(255,122,26,0) 55%),radial-gradient(90% 90% at 0% 100%,rgba(59,111,224,.45),transparent 60%),linear-gradient(135deg,#1a2b5c,#0a1330 70%) !important;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.25);transform-style:preserve-3d;transition:transform .15s ease-out}
 .pc:before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px);pointer-events:none}
 .pc-top{display:flex;justify-content:space-between;align-items:flex-start}
@@ -405,205 +60,59 @@ h2{font-size:clamp(30px,4vw,44px);margin:12px 0 16px}
 .pc-met{font:600 2.9cqw var(--b);color:#ffb37a}.pc-r b{font:600 3cqw var(--m)}
 .pc-mc{display:flex}.pc-mc i{width:9cqw;height:9cqw;border-radius:50%;background:#ff7a1a;opacity:.95}.pc-mc i+i{margin-left:-3.6cqw;background:#ffd2a8;mix-blend-mode:screen}
 .card3d{container-type:inline-size}
-.idt .lg2{width:26px;height:26px;border-radius:8px;background:var(--or);display:grid;place-items:center}
-.cert canvas{filter:blur(9px) saturate(.9);transform:scale(1.04)}
-.lock{background:rgba(10,19,48,.55)}
-.lock .lkr{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(10,19,48,.85);border:2px solid var(--or);box-shadow:0 0 36px rgba(255,122,26,.6);margin-bottom:6px}
-.card:disabled{opacity:1}
-.th .lk2{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,19,48,.45)}
-@media (max-width:760px){.cg{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cb{padding:12px}.cb h4{font-size:15px}.badge{font-size:11px;top:8px;left:8px}}
-@media (prefers-reduced-motion:reduce){.shine,.bell i{animation:none}}
+.shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);transform:translateX(-100%);animation:shc 5s ease-in-out infinite 1s;pointer-events:none}
+@keyframes shc{40%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+</head>
+<body>
 <div class="w">
-<section id="certificat">
-<span class="eb">// TON CARNET D'APPRENTI</span>
-<h2>Ton carnet d'apprenti</h2>
-<p class="lead">Dans un atelier, on avance par grades. Termine les leçons pour passer de grade, jusqu'à ton certificat.</p>
-<div class="cg">
+<nav><a class="lg" href="/"><img src="logo-opi.png" alt="">One Person Intelligence</a><a class="code" href="/atelier-skills/">J'ai mon code</a></nav>
+<div class="main">
+<div class="ga">
+<span class="eb">// ATELIER SKILLS · FORMATION</span>
+<h1>Arrête de lire des guides. <span>Crée l'outil qui travaille à ta place.</span></h1>
+<p class="sub">10 leçons vidéo pour transformer ton savoir de métier en skill Claude, puis le vendre. Entre ton prénom et ton métier : ta carte d'apprenti se crée.</p>
+</div>
+<form class="f gb" id="f" autocomplete="off" onsubmit="return false">
+<label>TON PRÉNOM<input id="pn" maxlength="24" placeholder="Ex. Aminata"></label>
+<label>TON MÉTIER<select id="mt"><option value="">Choisis…</option><option>Éleveur</option><option>Couturière / couturier</option><option>Coiffeuse / coiffeur</option><option>Commerçant</option><option>Vendeur en ligne</option><option>Enseignant</option><option>Restauration</option><option>Créateur de produits digitaux</option><option>Autre métier</option></select></label>
+</form>
+<div class="gd">
+<div class="buy">
+<div class="pr">9 900 FCFA<small>Paiement unique · Mobile Money ou carte</small></div>
+<a class="btn" href="https://skillpub.mymaketou.shop/products/atelier-skills-cree-et-vends-tes-skills-claude">Rejoindre l'Atelier</a>
+</div>
+<div class="tr"><span>10 leçons vidéo</span><span>7 bonus offerts</span><span>Accès immédiat</span><span>Certificat à la fin</span></div>
+</div>
+<div class="cardw gc">
 <div class="card3d"><div class="idc pc" id="idc">
 <div class="pc-top"><span class="pc-brand"><b>Atelier Skills</b><em>Carnet d'apprenti</em></span><img class="pc-logo" src="logo-opi.png" alt="One Person Intelligence"></div>
-<div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><defs><linearGradient id="chg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a8"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#a5741c"/></linearGradient></defs><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg)" stroke="#8a5d12" stroke-width="1"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg>
+<div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><defs><linearGradient id="chg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a8"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#a5741c"/></linearGradient></defs><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg)" stroke="#8a5d12"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg>
 <svg class="pc-nfc" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19"/></svg></div>
-<div class="pc-num" id="idI">AS •••• •••• ••••</div>
-<div class="pc-prog"><div class="pc-bar"><i style="width:0%"></i></div><span>0/10 leçons · <b id="idG">Apprenti</b></span></div>
+<div class="pc-num" id="num">AS •••• •••• ••••</div>
+<div class="pc-prog"><div class="pc-bar"><i style="width:0%"></i></div><span>0/10 leçons · <b>Apprenti</b></span></div>
 <div class="pc-bot">
-<div><small>Titulaire</small><b class="pc-name" id="idN">TON PRÉNOM</b><span class="pc-met" id="idM">Ton métier</span></div>
-<div class="pc-r"><small>Depuis</small><b id="idD">—</b></div>
+<div><small>Titulaire</small><b class="pc-name" id="nm">TON PRÉNOM</b><span class="pc-met" id="me">Ton métier</span></div>
+<div class="pc-r"><small>Depuis</small><b id="dt">—</b></div>
 <div class="pc-mc" aria-hidden="true"><i></i><i></i></div>
 </div>
-<span class="idav" id="idav" hidden>A</span>
 <div class="shine"></div>
 </div></div>
-<div class="lvp">
-<div class="steps" id="steps"></div>
-<div class="lvb"><i id="lvBar"></i></div>
-<p class="lvt" id="lvTxt">0 leçon sur 10. Ton parcours commence après ton inscription.</p>
-<div class="cert" id="cert"><canvas id="cv" width="2400" height="1697" aria-hidden="true"></canvas><div class="lock"><div class="lkr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffb37a" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><b>Ton certificat</b><span>Débloqué après les 10 leçons · 0/10</span></div></div>
+<p class="hint">Ta carte s'active quand tu rejoins l'Atelier.</p>
 </div>
 </div>
-</section>
+<footer><span>© 2026 One Person Intelligence · Cotonou, Bénin · Aucun gain n'est garanti.</span><a href="https://wa.me/2290152024486?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20l%27Atelier%20Skills." style="color:var(--or2)">Une question ? WhatsApp</a></footer>
 </div>
-
-</div>
-
-<style>
-.fin{margin:96px 0 0;position:relative;overflow:hidden;border-radius:28px;border:1px solid rgba(255,122,26,.45);padding:clamp(28px,5vw,56px);background:radial-gradient(80% 120% at 100% 0%,rgba(255,122,26,.28),transparent 60%),var(--bg2);display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
-.fin h2{margin:8px 0 10px}.fin .pr{font:800 clamp(30px,4vw,42px) var(--d)}
-footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:40px 0 110px;color:var(--mut);font-size:14px}
-.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:18px;background:rgba(15,27,61,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,122,26,.35)}
-.dock .btn{min-height:46px;padding:0 18px;font-size:15px}
-@media (max-width:700px){.dock{display:flex}}
-</style>
-<div class="w">
-<div class="fin rv" id="rejoindre">
-<div style="flex:1 1 380px">
-<span class="eb">// ENTRE DANS L'ATELIER</span>
-<h2>Ton premier skill, prêt à vendre.</h2>
-<p style="color:var(--mut);margin:0">10 leçons vidéo · 7 bonus · ton certificat à la fin · paiement Mobile Money</p>
-</div>
-<div style="display:flex;flex-direction:column;gap:10px;flex:0 1 300px">
-<span class="pr">9 900 FCFA</span>
-<a class="btn or" href="https://skillpub.mymaketou.shop/products/atelier-skills-cree-et-vends-tes-skills-claude">Rejoindre l'Atelier Skills</a>
-<a class="btn gh" href="/atelier-skills/">J'ai déjà mon code</a>
-</div>
-</div>
-<footer>
-<span>© 2026 One Person Intelligence · Cotonou, Bénin</span>
-<a href="https://wa.me/2290152024486?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20l%27Atelier%20Skills." style="color:var(--or2)">Une question ? WhatsApp</a>
-</footer>
-</div>
-<div class="nts" id="nts" aria-live="polite"></div>
-<div class="dock"><span style="font:700 15px var(--d)">Atelier Skills</span><a class="btn or" href="https://skillpub.mymaketou.shop/products/atelier-skills-cree-et-vends-tes-skills-claude">Rejoindre</a></div>
-
 <script>
 {
-const M=[
-["Éleveur","ration-poulets","Calcule la ration et le planning de vaccins de tes poulets selon leur âge. Les éleveurs autour de toi paieraient pour ne plus se tromper.",["Demande l'âge et le nombre de poulets.","Applique ta méthode d'éleveur.","Donne la ration du jour et le prochain vaccin."]],
-["Couturière","devis-couture","Calcule le métrage de tissu et le prix d'un modèle à partir des mesures. Fini les devis à la main.",["Demande le modèle et les mesures.","Calcule le tissu nécessaire avec ta méthode.","Donne le devis prêt à envoyer à la cliente."]],
-["Coiffeuse","conseil-coiffure","Propose la bonne coiffure selon le type de cheveux et l'occasion, avec les soins à suivre.",["Demande le type de cheveux et l'occasion.","Applique tes règles de coiffeuse.","Donne la coiffure, le temps et l'entretien."]],
-["Commerçant","stock-et-marges","Calcule tes marges et te dit quoi racheter avant la rupture de stock.",["Demande les ventes et le stock de la semaine.","Calcule les marges produit par produit.","Donne la liste des achats à faire."]],
-["Vendeur en ligne","messages-whatsapp","Écrit tes messages de vente, tes statuts et tes relances pour n'importe quel produit.",["Demande le produit, le prix et le client.","Applique ta façon de vendre.","Donne le message, le statut et la relance."]],
-["Enseignant","exercices-sur-mesure","Crée des exercices corrigés adaptés au niveau de chaque élève.",["Demande la matière, la classe et la leçon.","Applique ta progression d'enseignant.","Donne les exercices et leur corrigé."]],
-["Restauration","devis-repas","Calcule les quantités, les courses et le prix d'un repas selon le nombre de couverts.",["Demande le plat et le nombre de couverts.","Applique tes portions et tes prix.","Donne les quantités, les courses et le devis."]],
-["Créateur digital","du-pdf-au-skill","Transforme ton guide PDF en skill qui fait le travail à la place du lecteur.",["Lis ton guide et repère la méthode.","Découpe-la en étapes que Claude suit.","Donne un skill prêt à vendre à tes clients."]],
-["Autre métier","ton-savoir-en-skill","Ton savoir de métier, transformé en outil que d'autres paieront pour utiliser.",["Demande ce que tes clients te demandent souvent.","Applique ta méthode, étape par étape.","Donne un résultat prêt à utiliser."]]
-];
-const R=document.getElementById("radar"),C=document.getElementById("chips"),hud=document.getElementById("hud"),btn=document.getElementById("snap"),res=document.getElementById("res"),tc=document.getElementById("tc");
-let sel=-1,busy=false,timer=null;
-const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const PN=document.getElementById("pn"),MT=document.getElementById("mt");
-M.forEach((m,i)=>{const o=document.createElement("option");o.value=i;o.textContent=m[0];MT.appendChild(o)});
-const pick=i=>{sel=i;MT.value=i;C.querySelectorAll(".ch").forEach((c,j)=>c.classList.toggle("sel",j===i))};
-MT.onchange=()=>{if(MT.value!=="")pick(+MT.value)};
-document.getElementById("ent").onsubmit=e=>{e.preventDefault();btn.click()};
-M.forEach((m,i)=>{const b=document.createElement("button");b.type="button";b.className="ch";b.textContent=m[0];b.style.setProperty("--a",(i*360/M.length)+"deg");b.onclick=()=>{if(busy)return;pick(i);hud.textContent="Métier choisi : "+m[0]+". Appuie sur Snap."};C.appendChild(b)});
-const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const wrap=(c,t)=>c?'<span class="'+c+'">'+t+'</span>':t;
-function type(L,done){let li=0,ci=0,html="";tc.innerHTML="";tc.classList.add("cur");
-const t=()=>{if(li>=L.length){tc.classList.remove("cur");done&&done();return}const [c,x]=L[li];
-if(ci<=x.length){tc.innerHTML=html+wrap(c,esc(x.slice(0,ci)));ci+=2}else{html+=wrap(c,esc(x))+"\n";li++;ci=0}
-timer=setTimeout(t,ci===0?110:18)};
-if(rm){tc.innerHTML=L.map(l=>wrap(l[0],esc(l[1]))).join("\n");tc.classList.remove("cur")}else t()}
-function lines(m){return [["k","---"],["","name: "+m[1]],["","description: "+m[2].split(".")[0]],["k","---"],["",""],["k","# Étape 1"],["",m[3][0]]]}
-function locked(m){return "# Étape 2\n"+m[3][1]+"\n# Étape 3\n"+m[3][2]+"\n# Ta méthode\nTes chiffres, tes règles, tes astuces de métier.\n✓ Skill assemblé. Prêt à vendre."}
-btn.onclick=()=>{if(busy)return;const nm=PN.value.trim();if(!nm){hud.textContent="Entre d'abord ton prénom.";PN.focus();return}if(sel<0){hud.textContent="Choisis ton métier.";MT.focus();return}
-busy=true;btn.disabled=true;res.classList.remove("on");clearTimeout(timer);R.classList.add("fast");
-const msg=["Bienvenue "+nm+". Analyse de ton métier…","Recherche de la tâche qui rapporte…","Assemblage de ton skill…"];let k=0;hud.textContent=msg[0];
-const iv=setInterval(()=>{k++;if(k<msg.length)hud.textContent=msg[k]},700);
-setTimeout(()=>{clearInterval(iv);R.classList.remove("fast");const m=M[sel];
-document.getElementById("rn").textContent=m[1];document.getElementById("rd").textContent=m[2];document.getElementById("rp").textContent="Claude exécute · "+m[1]+" / SKILL.md";
-hud.textContent=nm+", ton skill est prêt à être construit.";document.getElementById("rh").textContent="// "+nm.toUpperCase()+", VOICI TON SKILL À CRÉER";window.__opiSnap(nm,m[0],m[1]);const lk=document.getElementById("lk");lk.hidden=true;document.getElementById("lkp").textContent=locked(m);res.classList.add("on");document.querySelectorAll(".cmet").forEach(e=>e.textContent=m[0]);type(lines(m),()=>{lk.hidden=false;busy=false;btn.disabled=false});
-if(innerWidth<900)res.scrollIntoView({behavior:rm?"auto":"smooth",block:"start"})},rm?200:2200)};
-document.getElementById("again").onclick=()=>{if(busy)return;res.classList.remove("on");document.getElementById("lk").hidden=true;sel=-1;MT.value="";C.querySelectorAll(".ch").forEach(c=>c.classList.remove("sel"));hud.textContent="Choisis un autre métier, puis appuie sur Snap";R.scrollIntoView({behavior:rm?"auto":"smooth",block:"center"})};
-/* ===== Programme, carnet, certificat, notifications (repris de l'espace élève) ===== */
-const $=id=>document.getElementById(id);
-const LS={g:k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const LE=[["C'est quoi un skill ?","5 min"],["Choisir la bonne tâche","4 min"],["Le plan de ton skill","3 min"],["Le nom et la description","3 min"],["Écrire les instructions","3 min"],["Construire ton skill avec Claude","3 min"],["Tester et corriger","3 min"],["Emballer ton skill","2 min"],["Fixer ton prix et vendre","2 min"],["Enseigner à ton tour","3 min"]];
-const MO=[{n:"Module 1",t:"Comprendre",l:[0,1]},{n:"Module 2",t:"Concevoir",l:[2,3]},{n:"Module 3",t:"Construire",l:[4,5,6]},{n:"Module 4",t:"Vendre et transmettre",l:[7,8,9]}];
-const LOCK='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb37a" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-$("mods").innerHTML=MO.map(m=>`<div class="mod"><div class="mh"><span class="num">${m.n}</span><h3>${m.t}</h3><small>0 / ${m.l.length} terminées</small></div><div class="grid">${m.l.map(i=>`<button class="card" type="button" disabled><div class="th"><img src="atelier-skills/miniature-lecon${String(i+1).padStart(2,"0")}.jpg" alt="" loading="lazy"><span class="lk2">${LOCK}</span><span class="badge soon">Réservé aux élèves</span></div><div class="cb"><small>Leçon ${i+1} · ${LE[i][1]}</small><h4>${LE[i][0]}</h4></div></button>`).join("")}</div></div>`).join("");
-const GR=[{n:"Apprenti",e:"🔨",m:0,d:"Tu découvres l'atelier"},{n:"Compagnon",e:"⚒️",m:4,d:"4 leçons terminées"},{n:"Maître artisan",e:"🏅",m:8,d:"8 leçons terminées"}];
-const fmtD=ts=>new Date(ts).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
-const ago=ts=>{const m=Math.round((Date.now()-ts)/60000);return m<1?"à l'instant":m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:fmtD(ts)};
-let PF=null,NT=LS.g("opi-notif")||[];
-$("steps").innerHTML=GR.map((x,i)=>`<div class="sp${i===0?" on cur":""}"><span class="em">${x.e}</span><b>${x.n}</b><small>${x.d}</small></div>`).join("");
-function drawCert(){const c=$("cv"),x=c.getContext("2d"),W=c.width,H=c.height,NAVY="#0f1b3d",OR="#ff7a1a",GOLD="#c9932e",INK="#1c1c22";
-  const nm=PF?PF.n:"Ton prénom",met=PF?PF.m:"",id=PF?PF.id:"AS-0000-0000",dt=fmtD(PF&&PF.cd?PF.cd:Date.now());
-  x.save();x.clearRect(0,0,W,H);
-  const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#fffdf7");bg.addColorStop(1,"#f8f1e3");x.fillStyle=bg;x.fillRect(0,0,W,H);
-  // guilloche
-  x.save();x.globalAlpha=.10;x.strokeStyle=GOLD;x.lineWidth=1.4;
-  for(let k=0;k<26;k++){x.beginPath();for(let px=0;px<=W;px+=8){const y=H*.5+Math.sin(px/140+k*.45)*(220+k*9)*Math.sin(px/(W/3.2)+k*.12);px?x.lineTo(px,y):x.moveTo(px,y)}x.stroke()}
-  x.restore();
-  // watermark ring
-  x.save();x.globalAlpha=.05;x.fillStyle=OR;x.beginPath();x.arc(W/2,H/2,560,0,7);x.fill();x.restore();
-  // borders
-  x.fillStyle=NAVY;x.fillRect(0,0,W,46);x.fillRect(0,H-46,W,46);x.fillRect(0,0,46,H);x.fillRect(W-46,0,46,H);
-  x.strokeStyle=GOLD;x.lineWidth=5;x.strokeRect(78,78,W-156,H-156);x.lineWidth=1.5;x.strokeRect(96,96,W-192,H-192);
-  const corner=(cx,cy,sx,sy)=>{x.save();x.translate(cx,cy);x.scale(sx,sy);x.strokeStyle=GOLD;x.lineWidth=4;x.beginPath();x.moveTo(0,120);x.quadraticCurveTo(0,0,120,0);x.stroke();x.lineWidth=2;x.beginPath();x.moveTo(24,140);x.quadraticCurveTo(24,24,140,24);x.stroke();x.fillStyle=OR;x.beginPath();x.moveTo(0,0);x.lineTo(14,-14);x.lineTo(28,0);x.lineTo(14,14);x.closePath();x.translate(-14,0);x.fill();x.restore()};
-  corner(118,118,1,1);corner(W-118,118,-1,1);corner(118,H-118,1,-1);corner(W-118,H-118,-1,-1);
-  x.textAlign="center";
-  // logo
-  const ly=210;x.fillStyle=OR;x.beginPath();x.roundRect(W/2-250,ly-34,68,68,16);x.fill();x.fillStyle="#fff";x.beginPath();x.moveTo(W/2-226,ly-16);x.lineTo(W/2-226,ly+16);x.lineTo(W/2-198,ly);x.fill();
-  x.fillStyle=NAVY;x.textAlign="left";x.font="700 54px Outfit, Inter, sans-serif";x.fillText("Atelier Skills",W/2-160,ly+19);x.textAlign="center";
-  x.fillStyle=GOLD;x.font="600 30px Inter, sans-serif";x.save();x.letterSpacing="14px";x.fillText("CERTIFICAT",W/2,ly+120);x.restore();
-  x.fillStyle=NAVY;x.font="700 112px 'Cormorant Garamond', Georgia, serif";x.fillText("de fin de formation",W/2,ly+240);
-  x.strokeStyle=GOLD;x.lineWidth=2;x.beginPath();x.moveTo(W/2-330,ly+290);x.lineTo(W/2-40,ly+290);x.moveTo(W/2+40,ly+290);x.lineTo(W/2+330,ly+290);x.stroke();
-  x.fillStyle=OR;x.beginPath();x.moveTo(W/2,ly+276);x.lineTo(W/2+14,ly+290);x.lineTo(W/2,ly+304);x.lineTo(W/2-14,ly+290);x.fill();
-  x.fillStyle="#5b5b63";x.font="italic 600 46px 'Cormorant Garamond', Georgia, serif";x.fillText("Ce certificat est fièrement remis à",W/2,ly+390);
-  let fs=200;x.font=`400 ${fs}px 'Great Vibes', cursive`;while(x.measureText(nm).width>W-700&&fs>90){fs-=8;x.font=`400 ${fs}px 'Great Vibes', cursive`}
-  x.fillStyle=OR;x.fillText(nm,W/2,ly+590);
-  x.strokeStyle=NAVY;x.lineWidth=2;x.beginPath();x.moveTo(W/2-520,ly+630);x.lineTo(W/2+520,ly+630);x.stroke();
-  if(met){x.fillStyle=NAVY;x.font="600 36px Inter, sans-serif";x.fillText(met,W/2,ly+690)}
-  x.fillStyle=INK;x.font="600 46px 'Cormorant Garamond', Georgia, serif";x.fillText("pour avoir suivi l'intégralité des 10 leçons de la formation",W/2,ly+780);
-  x.fillStyle=NAVY;x.font="700 62px 'Cormorant Garamond', Georgia, serif";x.fillText("« Crée et vends tes skills Claude »",W/2,ly+860);
-  x.fillStyle=GOLD;x.font="600 28px Inter, sans-serif";x.fillText("CONCEVOIR  ·  CONSTRUIRE  ·  TESTER  ·  VENDRE UN SKILL",W/2,ly+930);
-  // bottom: date / seal / signature
-  const by=H-260;
-  x.fillStyle=INK;x.font="600 40px 'Cormorant Garamond', Georgia, serif";x.fillText(dt,560,by);
-  x.strokeStyle="#9c8f78";x.lineWidth=2;x.beginPath();x.moveTo(330,by+22);x.lineTo(790,by+22);x.moveTo(W-790,by+22);x.lineTo(W-330,by+22);x.stroke();
-  x.fillStyle="#6b6b73";x.font="500 26px Inter, sans-serif";x.fillText("Date de délivrance",560,by+64);x.fillText("Celestin Mickael Houndjado, formateur",W-560,by+64);
-  x.fillStyle=NAVY;x.font="400 84px 'Great Vibes', cursive";x.fillText("C. M. Houndjado",W-560,by-4);
-  // seal
-  const sx=W/2,sy=by-10;
-  x.fillStyle=OR;[[-1,1],[1,1]].forEach(([d])=>{x.beginPath();x.moveTo(sx+d*30,sy+60);x.lineTo(sx+d*85,sy+195);x.lineTo(sx+d*55,sy+175);x.lineTo(sx+d*35,sy+205);x.lineTo(sx+d*-10,sy+80);x.fill()});
-  x.beginPath();for(let k=0;k<48;k++){const a=k/48*Math.PI*2,r=k%2?138:150;x.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r)}x.closePath();
-  const sg=x.createRadialGradient(sx-40,sy-50,10,sx,sy,150);sg.addColorStop(0,"#ffe08a");sg.addColorStop(.55,"#e3a93a");sg.addColorStop(1,"#a8711c");x.fillStyle=sg;x.fill();
-  x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=3;x.beginPath();x.arc(sx,sy,112,0,7);x.stroke();x.beginPath();x.arc(sx,sy,96,0,7);x.stroke();
-  x.save();x.fillStyle="#fff";x.font="700 19px Inter, sans-serif";const txt="ATELIER SKILLS  •  CERTIFIÉ  •  ATELIER SKILLS  •  CERTIFIÉ  •  ";const R=122;
-  for(let k=0;k<txt.length;k++){const a=-Math.PI/2+k/txt.length*Math.PI*2;x.save();x.translate(sx+Math.cos(a)*R*.86,sy+Math.sin(a)*R*.86);x.rotate(a+Math.PI/2);x.fillText(txt[k],0,0);x.restore()}x.restore();
-  x.fillStyle=NAVY;x.beginPath();x.arc(sx,sy,62,0,7);x.fill();x.fillStyle=OR;x.beginPath();x.moveTo(sx-18,sy-30);x.lineTo(sx-18,sy+30);x.lineTo(sx+32,sy);x.fill();
-  // number
-  x.fillStyle="#8b8b93";x.font="500 24px Inter, sans-serif";x.fillText("Certificat N° "+id,560,by+108);
-  x.restore()}
-const fontsReady=Promise.all(["700 40px 'Cormorant Garamond'","600 40px 'Cormorant Garamond'","400 40px 'Great Vibes'","700 40px Outfit","600 20px Inter"].map(f=>document.fonts?document.fonts.load(f).catch(()=>0):0)).catch(()=>0);
-fontsReady.then(drawCert);
-function setProfile(n,m){PF={n,m,d:Date.now(),id:"AS-"+new Date().getFullYear()+"-"+String(Math.floor(1000+Math.random()*9000))};
-$("idav").textContent=n.charAt(0).toUpperCase();$("idN").textContent=n;$("idM").textContent=m;$("idD").textContent=new Date(PF.d).toLocaleDateString("fr-FR",{month:"2-digit",year:"2-digit"});$("idI").textContent="AS "+PF.id.slice(3,7)+" "+PF.id.slice(8)+" "+String(Math.floor(1000+Math.random()*9000));fontsReady.then(drawCert)}
-function ntoast(ic,ti,tx){const d=document.createElement("div");d.className="nt";const a=document.createElement("span");a.className="nic";a.textContent=ic;const w=document.createElement("div");const b=document.createElement("b");b.textContent=ti;const t=document.createElement("span");t.textContent=tx;w.append(b,t);d.append(a,w);const box=$("nts");box.appendChild(d);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>{d.classList.add("out");setTimeout(()=>d.remove(),400)},5200)}
-function renderN(){const u=NT.filter(x=>x.u).length;$("bdg").hidden=!u;$("bdg").textContent=u;const L2=$("nList");L2.textContent="";
-if(!NT.length){const e=document.createElement("div");e.className="nempty";e.textContent="Aucune notification pour l'instant.";L2.appendChild(e);return}
-NT.forEach(x=>{const r=document.createElement("div");r.className="ni"+(x.u?" u":"");const a=document.createElement("span");a.className="nic";a.textContent=x.ic;const w=document.createElement("div");const b=document.createElement("b");b.textContent=x.ti;const t=document.createElement("span");t.textContent=x.tx;const sm=document.createElement("small");sm.textContent=ago(x.ts);w.append(b,t,sm);r.append(a,w);L2.appendChild(r)})}
-function push(ic,ti,tx,quiet){NT.unshift({ic,ti,tx,ts:Date.now(),u:1});NT=NT.slice(0,20);LS.s("opi-notif",NT);renderN();if(!quiet)ntoast(ic,ti,tx)}
-$("bell").onclick=e=>{e.stopPropagation();const o=$("np").hidden;$("np").hidden=!o;$("bell").setAttribute("aria-expanded",o)};
-$("nRead").onclick=()=>{NT.forEach(x=>x.u=0);LS.s("opi-notif",NT);renderN()};
-document.addEventListener("click",e=>{if(!$("np").hidden&&!e.target.closest("#np,#bell")){$("np").hidden=true;$("bell").setAttribute("aria-expanded","false")}});
-renderN();
-if(!NT.length)setTimeout(()=>push("👋","Bienvenue dans l'Atelier Skills","Entre ton prénom et ton métier, puis appuie sur Snap."),1500);
-{const cd=$("idc"),wr=cd.parentElement;if(!rm&&matchMedia("(hover:hover)").matches){wr.addEventListener("mousemove",e=>{const r=wr.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;cd.style.transform=`rotateY(${px*16}deg) rotateX(${-py*12}deg)`});wr.addEventListener("mouseleave",()=>{cd.style.transform=""})}}
-window.__opiSnap=(n,m,skill)=>{setProfile(n,m);
-setTimeout(()=>push("🔨","Ton carnet d'apprenti est prêt, "+n,"Grade de départ : Apprenti. Il s'active à ton inscription."),400);
-setTimeout(()=>push("🎯","Ton skill à créer : "+skill,"La suite se construit dans l'Atelier, leçons 3 à 8.",true),900);
-setTimeout(()=>push("🔒","Ton certificat t'attend","Il se débloque à ton nom après les 10 leçons."),5800)};
-const TD=document.getElementById("t-dec"),TA=document.getElementById("t-app"),PD=document.getElementById("p-dec"),PA=document.getElementById("p-app");
-const show=(app,scroll)=>{TD.setAttribute("aria-selected",!app);TA.setAttribute("aria-selected",app);PD.hidden=app;PA.hidden=!app;
-document.querySelectorAll(".pnl .rv").forEach(el=>el.classList.add("in"));
-if(scroll)document.getElementById("tabs").scrollIntoView({behavior:rm?"auto":"smooth"})};
-TD.onclick=()=>{show(false,true);history.replaceState(null,"","#decouvrir")};TA.onclick=()=>{show(true,true);history.replaceState(null,"","#apprentissage")};
-const route=()=>{const h=location.hash;if(h==="#apprentissage"||h==="#circuit"||h==="#certificat")show(true,true);else if(h==="#decouvrir")show(false,true)};
-addEventListener("hashchange",route);if(location.hash)route();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const $=id=>document.getElementById(id),pn=$("pn"),mt=$("mt");
+const num="AS "+new Date().getFullYear()+" "+String(Math.floor(1000+Math.random()*9000))+" "+String(Math.floor(1000+Math.random()*9000));
+const up=()=>{const n=pn.value.trim(),m=mt.value;$("nm").textContent=n?n:"TON PRÉNOM";$("me").textContent=m||"Ton métier";
+if(n||m){$("num").textContent=num;$("dt").textContent=new Date().toLocaleDateString("fr-FR",{month:"2-digit",year:"2-digit"})}};
+pn.addEventListener("input",up);mt.addEventListener("change",up);
+const cd=$("idc"),wr=cd.parentElement;
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&matchMedia("(hover:hover)").matches){wr.addEventListener("mousemove",e=>{const r=wr.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;cd.style.transform=`rotateY(${px*16}deg) rotateX(${-py*12}deg)`});wr.addEventListener("mouseleave",()=>{cd.style.transform=""})}
 }
 </script>
 </body>
