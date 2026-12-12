@@ -20,7 +20,7 @@
 <style>
 :root{--bg:#0a1330;--bg2:#0f1b3d;--pan:#111d45;--or:#ff7a1a;--or2:#ffb37a;--gold:#f0c55c;--ink:#f6f4ef;--mut:#aab4cf;--line:rgba(255,255,255,.1);--d:"Outfit",system-ui,sans-serif;--b:"Inter",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{margin:0;color:var(--ink);font:16px/1.6 var(--b);background:radial-gradient(70% 40% at 80% 0%,rgba(59,82,170,.45),transparent 70%),radial-gradient(60% 30% at 0% 40%,rgba(26,43,92,.8),transparent 70%),var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 .w{max-width:760px;margin:0 auto;padding:0 max(4.5vw,18px)}
@@ -332,6 +332,115 @@ body.botopen #botb{display:none}
 .faq p{margin:0 0 12px;color:var(--mut);font-size:15px}
 @media(prefers-reduced-motion:reduce){.demo *{animation:none!important}}
 @media(min-width:1000px){.demo{max-width:620px}.trust2{max-width:760px}.who,.faq{max-width:780px;margin-left:auto;margin-right:auto}}
+/* ---------- univers de la carte ---------- */
+.uni{position:relative;padding:26px 0 10px;text-align:center;isolation:isolate}
+.uni:before{content:"";position:absolute;left:50%;top:46%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(closest-side,rgba(255,122,26,.33),rgba(255,122,26,.08) 55%,transparent 72%);animation:breath 6s ease-in-out infinite}
+.uni:after{content:"";position:absolute;left:50%;top:46%;width:118%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,190,120,.5) 80%,transparent 90%);-webkit-mask:radial-gradient(closest-side,transparent 96%,#000 97%,#000 99%,transparent 100%);mask:radial-gradient(closest-side,transparent 96%,#000 97%,#000 99%,transparent 100%);animation:spin 9s linear infinite}
+@keyframes breath{50%{transform:translate(-50%,-50%) scale(1.06);opacity:.85}}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd9b0;opacity:.0;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.9}}
+.float{width:min(100%,520px);margin:0 auto;perspective:1200px;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+ background:radial-gradient(130% 110% at 100% 0%,rgba(255,206,150,.55),rgba(255,206,150,0) 55%),radial-gradient(90% 90% at 0% 100%,rgba(40,14,4,.7),transparent 60%),linear-gradient(135deg,#4a220c,#8a4a22 40%,#b8743f 62%,#6e3415);
+ box-shadow:0 50px 90px -30px rgba(0,0,0,.85),0 0 60px rgba(255,140,60,.18),inset 0 1px 0 rgba(255,255,255,.3);transform:rotateX(4deg) rotateY(-5deg);transition:transform .2s ease-out}
+.sub{color:var(--mut);font-size:17px;margin:26px auto 18px;max-width:520px}.sub b{color:var(--ink)}
+.bigbtn{display:flex;align-items:center;justify-content:center;min-height:62px;padding:0 30px;border-radius:18px;border:0;background:linear-gradient(90deg,#ff7a1a,#ff9a3d);color:#fff;font:800 19px var(--d);text-decoration:none;cursor:pointer;box-shadow:0 14px 36px rgba(255,122,26,.35);width:100%;max-width:420px;margin:0 auto;position:relative;overflow:hidden}
+.bigbtn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);animation:sh 3.5s ease-in-out 2s infinite}
+.pills2{list-style:none;padding:0;margin:16px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:560px}
+.pills2 li{padding:7px 12px;border-radius:30px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:13.5px;color:var(--mut)}.pills2 b{color:var(--ink);font-weight:600}
+/* ---------- sections ---------- */
+.lsec{padding:54px 0 0}
+.kick{font:700 13px var(--m);letter-spacing:.2em;color:var(--or);text-transform:uppercase}
+.lsec h2{font:800 clamp(26px,6vw,36px)/1.15 var(--d);letter-spacing:-.015em;margin:8px 0 18px}
+.lsec h2 .sf{font-family:"Cormorant",Georgia,serif;font-style:italic;font-weight:700;color:var(--or2);font-size:1.12em}
+/* scène */
+.stage{position:relative;border-radius:28px;background:linear-gradient(170deg,#132157,#0b1335);border:1px solid var(--line);padding:18px;overflow:hidden;min-height:560px}
+.mtabs{display:flex;gap:8px;margin-bottom:14px}
+.mtabs button{flex:1;padding:10px 6px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mut);font:700 14px var(--d);cursor:pointer;position:relative;overflow:hidden}
+.mtabs button.on{color:#fff;border-color:rgba(255,122,26,.6)}
+.mtabs button i{position:absolute;left:0;bottom:0;height:3px;background:var(--or);width:0}
+.scene{position:relative;height:520px}
+.page{position:absolute;left:50%;top:10px;width:220px;height:290px;margin-left:-110px;border-radius:14px;background:#f6f3ee;color:#3b322a;padding:18px 16px;box-shadow:0 20px 40px rgba(0,0,0,.4);transform-origin:50% 50%}
+.page b{display:block;font:800 16px var(--d);margin-bottom:6px}.page small{display:block;font:700 11px var(--m);color:#c0392b;letter-spacing:.1em;margin-bottom:12px}
+.page i{display:block;height:8px;border-radius:4px;background:#d9cfc1;margin-bottom:11px}
+.phone{position:absolute;left:50%;top:0;width:290px;height:480px;margin-left:-145px;border-radius:48px;padding:11px;
+ background:linear-gradient(145deg,#5b5f68 0%,#2a2d33 18%,#15171b 50%,#2e3138 82%,#6a6e77 100%);
+ box-shadow:0 40px 70px rgba(0,0,0,.6),0 0 0 1px #0c0d10,inset 0 0 0 2px rgba(255,255,255,.08),inset 0 0 0 5px #0b0c0f}
+.phone:before,.phone:after{content:"";position:absolute;width:4px;border-radius:2px;background:linear-gradient(#5b5f68,#2a2d33)}
+.phone:before{left:-4px;top:96px;height:56px;box-shadow:0 70px 0 #3a3d44}
+.phone:after{right:-4px;top:120px;height:84px}
+.phone .sc{position:relative;height:100%;border-radius:38px;background:#efe9e1;color:#1c1c22;overflow:hidden;display:flex;flex-direction:column}
+.phone .sc:after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 28%);pointer-events:none}
+.isl{position:absolute;left:50%;top:9px;width:86px;height:25px;margin-left:-43px;border-radius:14px;background:#000;z-index:3}
+.isl:after{content:"";position:absolute;right:11px;top:8px;width:9px;height:9px;border-radius:50%;background:radial-gradient(#1d3a5c,#05070a 70%)}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 0 26px;height:38px;font:600 13px -apple-system,"Inter",sans-serif;color:#111}
+.sbar .ic{display:flex;gap:5px;align-items:center}
+.phone .hd{display:flex;align-items:center;gap:9px;padding:6px 12px 9px;background:#f7f3ee;border-bottom:1px solid #e2dbd1;font:600 14px var(--b)}
+.phone .hd .bk{color:#c4551a;font-size:22px;line-height:1;margin-right:-2px}
+.phone .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#7a3d1b,#c4834f);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.phone .hd small{display:block;font:500 11px var(--b);color:#2ea65a}
+.phone .bd{flex:1;padding:12px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden;background:#efe9e1}
+.day{align-self:center;font:600 10.5px var(--b);color:#8a7f72;background:#e4ddd3;padding:3px 9px;border-radius:8px}
+.q{align-self:flex-end;max-width:84%;background:#d9f2c9;color:#1c1c22;border-radius:14px 14px 4px 14px;padding:8px 10px 6px;font:500 13.5px/1.4 var(--b);box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.r{max-width:92%;background:#fff;border-radius:14px 14px 14px 4px;padding:8px 10px 6px;font:500 13px/1.48 var(--b);white-space:pre-line;min-height:34px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.r b{font-weight:700}
+.tm{display:block;text-align:right;font:500 10px var(--b);color:#8a8f8a;margin-top:2px}
+.ibar{display:flex;align-items:center;gap:8px;padding:8px 10px 20px;background:#f7f3ee;border-top:1px solid #e2dbd1}
+.ibar span{flex:1;background:#fff;border:1px solid #e2dbd1;border-radius:18px;padding:7px 12px;font:500 12.5px var(--b);color:#9a9389}
+.ibar i{width:32px;height:32px;border-radius:50%;background:#c4551a;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+.hbar{position:absolute;left:50%;bottom:7px;width:104px;height:4px;margin-left:-52px;border-radius:3px;background:#1c1c22;opacity:.85}
+.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:#c4834f;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{50%{opacity:.3;transform:translateY(-3px)}}
+.slab{position:absolute;left:0;right:0;bottom:-6px;margin:0;text-align:center;font-size:12.5px;color:var(--mut)}
+/* curseur avant/après */
+.vs{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);height:300px;user-select:none;touch-action:pan-y}
+.vs .side{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.vs .pdf{background:#1a1d26;color:#9aa0ad}
+.vs .skl{background:linear-gradient(150deg,#ff7a1a,#c4551a);color:#fff;clip-path:inset(0 0 0 50%)}
+.vs h3{margin:0;font:800 24px var(--d)}
+.vs ul{list-style:none;margin:0;padding:0;font:700 19px/1.8 var(--d)}
+.vs .pdf ul li:before{content:"✗ ";color:#e74c3c}.vs .skl ul li:before{content:"✓ "}
+.vs .pdf{text-align:left;padding-right:53%}.vs .skl{text-align:right;align-items:flex-end;padding-left:53%}.vs h3{font-size:20px}.vs ul{font-size:16px}
+.knob{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 16px rgba(255,255,255,.6)}
+.knob:after{content:"⇆";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:#c4551a;font:900 22px var(--d);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.vs input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.vhint{text-align:center;font-size:13.5px;color:var(--mut);margin-top:10px}
+/* étapes */
+.road{list-style:none;margin:0;padding:0;position:relative}
+.road:before{content:"";position:absolute;left:23px;top:10px;bottom:10px;width:3px;background:rgba(255,255,255,.1);border-radius:3px}
+.road .fill{position:absolute;left:23px;top:10px;width:3px;height:0;background:linear-gradient(#ff7a1a,#ffb37a);border-radius:3px;transition:height .6s}
+.road li{position:relative;padding:0 0 26px 70px;opacity:.35;transform:translateX(10px);transition:all .6s}
+.road li.on{opacity:1;transform:none}
+.road li i{position:absolute;left:0;top:0;width:49px;height:49px;border-radius:50%;background:#16224f;border:2px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:22px;font-style:normal;transition:all .6s}
+.road li.on i{background:var(--or);border-color:var(--or);box-shadow:0 0 24px rgba(255,122,26,.55)}
+.road b{display:block;font:700 19px var(--d)}.road span{color:var(--mut);font-size:15px}
+/* bas */
+.fab{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(120px);width:calc(100% - 32px);max-width:420px;z-index:30;transition:transform .35s}
+.fab.on{transform:translateX(-50%)}
+/* choix */
+#sheet{position:fixed;inset:0;z-index:50;background:rgba(5,9,25,.7);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+#sheet .in{width:100%;max-width:520px;background:#0f1a40;border-radius:26px 26px 0 0;border:1px solid var(--line);padding:22px 18px 26px;animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(100%)}}
+#sheet h3{margin:0 0 4px;font:800 22px var(--d)}#sheet p{margin:0 0 14px;color:var(--mut);font-size:14.5px}
+.opt{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-decoration:none;margin-bottom:10px}
+.opt .e{width:48px;height:48px;border-radius:14px;background:rgba(255,122,26,.15);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.opt b{display:block;font:700 17px var(--d)}.opt span{font-size:14px;color:var(--mut)}.opt:after{content:"›";margin-left:auto;font-size:28px;color:var(--or)}
+.sm{display:block;text-align:center;color:var(--or2);font-weight:600;text-decoration:none;font-size:14.5px;margin-top:8px}
+.rv{opacity:0;transform:translateY(24px);transition:all .7s}.rv.on{opacity:1;transform:none}
+
+.cards.one{display:block;margin:0}.cards.one:before{display:none}
+.cards.one .card3d{width:100%;perspective:1200px}.uni .pc,.uni .pc-bot{text-align:left}
+.uni .pc{box-shadow:0 50px 90px -30px rgba(0,0,0,.85),0 0 60px rgba(255,140,60,.18),inset 0 1px 0 rgba(255,255,255,.3);transform:rotateX(4deg) rotateY(-5deg);transition:transform .2s ease-out}
+.nmed{display:block;margin:14px auto 0;font-size:14.5px}.uni .idf{margin:12px auto 0;max-width:520px}
+.llinks{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:20px}
+.lsec .crest{margin-top:0}
+.opt{width:100%;text-align:left;color:var(--ink);cursor:pointer;font-family:var(--b)}
+.sm{display:block;margin:8px auto 0}
+body.fabon #botb{bottom:88px}
+#fab{display:none}#fab.on{display:block}
+.uni{text-align:center}.uni h1{margin:6px 0 22px}
+@media(min-width:1000px){.uni .float{width:min(100%,560px)}.stage{max-width:620px;margin:0 auto}.vs{max-width:760px;margin:0 auto}.road{max-width:760px}}
 </style>
 </head>
 <body>
@@ -341,22 +450,12 @@ body.botopen #botb{display:none}
 <!-- ACCUEIL -->
 <main id="home" class="view">
 <p class="wel" id="wel"></p>
-<h1>Arrête de lire des guides.<br>Crée <span class="grad">l'outil qui travaille à ta place</span>.</h1>
-<div class="demo" aria-label="Exemple : un guide PDF devient un skill qui répond">
- <div class="dm-f"><span class="dm-pdf">📄 guide-cuisine.pdf</span><span class="dm-ar">→</span><span class="dm-sk">⚡ Skill</span></div>
- <p class="dm-q">J'ai du riz, du poisson et des tomates. Je cuisine quoi ce soir ?</p>
- <div class="dm-a"><b>Riz au poisson sauce tomate.</b><span>Pour 4 : 400 g de riz, 600 g de poisson.</span><span>1. Prépare la sauce : oignon, tomate…</span></div>
-</div>
-<p class="lead">Ton guide devient un assistant qui <b>répond à tes clients</b>. Prêt à vendre.</p>
-<ul class="trust2"><li>👀 Tu vois ton skill <b>avant de payer</b></li><li>🔒 Ton PDF <b>reste sur ton téléphone</b></li><li>💬 Aide WhatsApp si tu bloques</li></ul>
-<button class="lnk deb" type="button" data-go="debut">📘 Débutant ? Comprends tout en 2 minutes, en images</button>
-<div class="idf"><input id="pn" maxlength="24" placeholder="Ton prénom" autocomplete="given-name"><input id="mt" maxlength="40" placeholder="Ton métier"></div>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="chg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a8"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#a5741c"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#e9c262"/><stop offset="1" stop-color="#a87a1c"/></linearGradient></defs></svg>
-<p class="ask">Choisis ta carte</p>
-<div class="cards">
-<button class="cardbtn" type="button" data-go="p1"><div class="card3d"><div class="idc pc " data-card>
-<div class="pc-top"><span class="pc-brand"><b>PDF → Skill</b><em>J'ai déjà un guide PDF</em></span><img class="pc-logo" src="logo-opi.png" alt=""></div>
+<section class="uni">
+ <div class="stars" id="stars"></div>
+ <h1>Arrête de vendre des guides.<br>Vends <span class="grad">l'outil qui travaille</span>.</h1>
+ <div class="cards one"><div class="float"><div class="card3d"><div class="idc pc " data-card>
+<div class="pc-top"><span class="pc-brand"><b>Atelier Skills</b><em>Carnet d'apprenti</em></span><img class="pc-logo" src="logo-opi.png" alt=""></div>
 <div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg) #d9a441" stroke="#8a5d12"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg>
 <svg class="pc-nfc" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19"/></svg></div>
 <span class="st" data-st>BRONZE · NON ACTIVÉE</span>
@@ -369,36 +468,56 @@ body.botopen #botb{display:none}
 </div>
 <div class="shine"></div>
 </div></div>
-<span class="cap"><b>Transformer mon PDF en skill</b><span>Touche la carte · <strong>2 000 FCFA</strong> l'active</span></span></button>
-<button class="cardbtn" type="button" data-go="p2"><div class="card3d"><div class="idc pc v2" data-card>
-<div class="pc-top"><span class="pc-brand"><b>Premier Skill</b><em>Je pars de zéro</em></span><img class="pc-logo" src="logo-opi.png" alt=""></div>
-<div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg) #d9a441" stroke="#8a5d12"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg>
-<svg class="pc-nfc" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19"/></svg></div>
-<span class="st" data-st>BRONZE · NON ACTIVÉE</span>
-<div class="pc-num" data-num>AS •••• •••• ••••</div>
-<div class="pc-prog"><div class="pc-bar"><i data-bar></i></div><span>Solde : <b data-sol>0 transformation</b></span></div>
-<div class="pc-bot">
-<div><small>Titulaire</small><b class="pc-name" data-nm>TON PRÉNOM</b><span class="pc-met" data-me>Ton métier</span></div>
-<div class="pc-r"><small>Depuis</small><b data-dt>—</b></div>
-<div class="pc-mc" aria-hidden="true"><i></i><i></i></div>
-</div>
-<div class="shine"></div>
 </div></div>
-<span class="cap"><b>Créer mon skill sans PDF</b><span>10 questions · <strong>2 000 FCFA</strong> l'active</span></span></button>
-</div>
-<p class="cardnote">Carte d'atelier One Person Intelligence : son crédit s'utilise uniquement dans l'atelier, pour transformer tes guides en skills.</p>
-<p class="ask">Ou apprends à tout faire toi-même</p>
+ <button class="lnk nmed" type="button" id="nmEd">✏️ Écrire mon prénom sur la carte</button>
+ <div class="idf" id="idf" hidden><input id="pn" maxlength="24" placeholder="Ton prénom" autocomplete="given-name"><input id="mt" maxlength="40" placeholder="Ton métier"></div>
+ <p class="sub">Ton guide devient un assistant qui <b>répond à tes clients</b>. Ta carte t'attend : tu vois ton skill <b>avant de payer</b>.</p>
+ <button class="bigbtn" type="button" id="hgo">Commencer →</button>
+ <ul class="pills2"><li>🔒 Ton PDF <b>reste sur ton téléphone</b></li><li>💬 Aide WhatsApp</li><li>📘 Guide illustré inclus</li></ul>
+</section>
+<section class="lsec rv"><span class="kick">Le skill en action</span><h2>Un client pose sa question. <span class="sf">Ton skill répond.</span></h2>
+<div class="stage">
+  <div class="mtabs" id="mtabs"><button type="button" data-i="0">🍲 Cuisine<i></i></button><button type="button" data-i="1">🧵 Couture<i></i></button><button type="button" data-i="2">🐔 Élevage<i></i></button></div>
+  <div class="scene">
+   <div class="page" id="page"><b id="pt"></b><small>GUIDE PDF</small><i></i><i style="width:80%"></i><i></i><i style="width:65%"></i><i></i><i style="width:75%"></i><i></i><i style="width:55%"></i><i></i></div>
+   <div class="phone" id="phone"><div class="sc"><span class="isl"></span>
+    <div class="sbar"><b>9:41</b><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#111"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#111"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#111"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#111"/></svg><svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 10.5 9.6 8.4a3 3 0 0 0-4.2 0zM3.3 6.3a6 6 0 0 1 8.4 0l1.4-1.4a8 8 0 0 0-11.2 0zM.5 3.5a10 10 0 0 1 14 0l1-1a11.5 11.5 0 0 0-16 0z" fill="#111"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="#111" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="#111"/><rect x="22.5" y="4" width="1.8" height="4" rx=".9" fill="#111" opacity=".45"/></svg></span></div>
+    <div class="hd"><span class="bk">‹</span><span class="av">⚡</span><div><span id="ph"></span><small>● Skill installé</small></div></div>
+    <div class="bd"><span class="day">Aujourd'hui</span><div class="q" id="qw"><span id="q"></span><span class="tm">19:02 ✓✓</span></div><div class="r" id="rw"><span id="r"></span><span class="tm" id="rt">19:02</span></div></div>
+    <div class="ibar"><span>Écris ton message…</span><i>➤</i></div><span class="hbar"></span></div></div>
+   <p class="slab">Exemples tirés de guides d'exemple, transformés avec l'outil.</p>
+  </div>
+ </div>
+</section>
+<section class="lsec rv"><span class="kick">La différence</span><h2>Fais glisser : <span class="sf">PDF ou skill ?</span></h2>
+<div class="vs" id="vs">
+  <div class="side pdf"><h3>📄 Le PDF</h3><ul><li>Lire tout le guide</li><li>Chercher la bonne</li><li>Faire tout seul</li></ul></div>
+  <div class="side skl" id="skl"><h3>Le skill ⚡</h3><ul><li>Poser sa question</li><li>Recevoir sa réponse</li><li>Avancer tout de suite</li></ul></div>
+  <div class="knob" id="knob"></div>
+  <input type="range" min="0" max="100" value="50" id="rng" aria-label="Comparer le PDF et le skill">
+ </div>
+ <p class="vhint">← Glisse le rond →</p>
+</section>
+<section class="lsec"><span class="kick">Ce qui t'attend</span><h2>4 étapes. <span class="sf">Pas une de plus.</span></h2>
+<ol class="road" id="road"><span class="fill" id="fill"></span>
+  <li><i>📄</i><b>Importe ton guide</b><span>Ou réponds à 10 questions si tu n'as pas de PDF.</span></li>
+  <li><i>👀</i><b>Vois ton skill</b><span>Ses chapitres et un exemple de réponse, avant de payer.</span></li>
+  <li><i>🔓</i><b>Active ta carte</b><span>Tu reçois ton code et tu débloques ton pack.</span></li>
+  <li><i>🚀</i><b>Télécharge et vends</b><span>Skill, guide d'installation illustré et fiche de vente.</span></li>
+ </ol>
+</section>
+<section class="lsec rv">
 <button class="crest" type="button" data-go="formation">
 <svg class="crs" viewBox="0 0 120 140" aria-hidden="true"><path d="M60 4 112 20v44c0 34-22 58-52 72C30 122 8 98 8 64V20z" fill="url(#gold)" stroke="#7a5510" stroke-width="2"/><path d="M60 14 102 27v37c0 28-18 48-42 60-24-12-42-32-42-60V27z" fill="#14204a"/><path d="M60 46 94 60 60 74 26 60z" fill="url(#gold)"/><path d="M40 66v14c0 6 9 11 20 11s20-5 20-11V66l-20 8z" fill="url(#gold)"/><path d="M90 62v20" stroke="#e9c262" stroke-width="3"/><circle cx="90" cy="85" r="4" fill="#e9c262"/></svg>
 <span class="crt"><em>FORMATION</em><b>Atelier Skills</b><span>10 leçons · 7 bonus · diplôme à la fin</span><strong>9 900 FCFA <i>›</i></strong></span>
 </button>
-<button class="lnk mid" type="button" data-go="code">🔑 J'ai déjà mon code d'activation</button>
-<button class="lnk mid" type="button" id="goF">🎓 Déjà inscrit à la formation ? Entrer avec mon code</button>
 <section class="who"><span class="wav"><img src="createur.jpg" alt="Celestin Mickael Houndjado" width="120" height="120"></span><div><b>Créé par Celestin Mickael Houndjado</b><span>Entrepreneur à Cotonou, Bénin. Une question ? <a class="wl" data-w="Bonjour Mickael, j'ai une question sur l'outil" href="#">Écris-moi sur WhatsApp</a>.</span></div></section>
 <section class="faq"><h3>Questions fréquentes</h3>
 <details><summary>C'est quoi un skill ?</summary><p>C'est ta méthode installée dans une IA (Claude ou ChatGPT). Au lieu de lire ton guide, ton client pose sa question, et l'IA applique ta méthode à sa situation, étape par étape.</p></details>
 <details><summary>Il faut savoir coder ?</summary><p>Non. Tu importes ton guide PDF, ou tu réponds à 10 questions. L'outil prépare ton skill, le guide d'installation illustré et ta fiche de vente.</p></details>
 <details><summary>Mes clients doivent avoir Claude ?</summary><p>Le skill s'installe dans Claude, y compris avec un compte gratuit. Sinon, ton client peut copier ses instructions dans un projet ChatGPT. Le guide illustré montre les deux.</p></details>
+</section>
+<div class="llinks"><button class="lnk" type="button" data-go="code">🔑 J'ai déjà mon code d'activation</button><button class="lnk" type="button" id="goF">🎓 Déjà inscrit à la formation ? Entrer avec mon code</button><button class="lnk" type="button" data-go="debut">📘 Débutant ? Le guide illustré</button></div>
 </section>
 </main>
 
@@ -479,6 +598,11 @@ body.botopen #botb{display:none}
 
 <footer>One Person Intelligence · Cotonou, Bénin</footer>
 </div>
+<div class="fab" id="fab"><button class="bigbtn" type="button" id="hgo2">Commencer →</button></div>
+<div id="sheet" hidden><div class="in"><h3>Par où commences-tu ?</h3><p>Dans les deux cas, tu vois ton skill avant de payer.</p>
+ <button class="opt" type="button" data-go="p1"><span class="e">📄</span><span><b>J'ai déjà un guide PDF</b><span>Je le transforme en skill</span></span></button>
+ <button class="opt" type="button" data-go="p2"><span class="e">✍️</span><span><b>Je pars de zéro</b><span>Je réponds à 10 questions</span></span></button>
+ <button class="sm lnk" type="button" data-go="code">J'ai déjà mon code d'activation</button></div></div>
 <button id="botb" type="button" aria-label="Ouvrir l'assistant"><span>💬</span><b>Une question ?</b></button>
 <div id="bot" hidden role="dialog" aria-label="Assistant de l'outil"><div class="bth"><span class="bav">⚡</span><div><b>Assistant de l'outil</b><small>Réponses préparées · sans IA · WhatsApp si besoin</small></div><button type="button" id="botx" aria-label="Fermer">×</button></div>
 <div class="btm" id="btm"></div><div class="btc" id="btc"></div>
@@ -519,7 +643,7 @@ function carte(first){const n=me(),m=met(),on=C.codes.length>0;
  if(!$("qa").value&&qi===0&&m){$("qa").value=m}}
 /* ---------- effets : activation et transformation ---------- */
 function fxBox(html,cls){let f=$("fx");if(!f){f=document.createElement("div");f.id="fx";document.body.appendChild(f)}f.className=cls;f.innerHTML=html;f.hidden=false;return f}
-function celebrate(){if(RM)return;const idx=S&&S.box==="o2"?1:0,src=document.querySelectorAll(".cardbtn .card3d")[idx];if(!src)return;
+function celebrate(){if(RM)return;const src=document.querySelector(".uni .card3d");if(!src)return;
  const f=fxBox(`<div class="cel"><div class="celc"></div><b>Carte activée</b><span>${C.solde} transformation${C.solde>1?"s":""} disponible${C.solde>1?"s":""}</span><button class="btn" type="button">Continuer</button></div>`,"fxc");
  const cl=src.cloneNode(true),pc=cl.querySelector(".pc");pc.classList.remove("on");pc.style.transform="";pc.querySelector("[data-st]").textContent="BRONZE · NON ACTIVÉE";f.querySelector(".celc").appendChild(cl);
  requestAnimationFrame(()=>pc.classList.add("flip"));
@@ -678,6 +802,47 @@ function guideHTML(){const nm=S?S.title:"ton skill",sl=S?S.slug:"mon-skill",cap=
 (()=>{const id=LS.g("opi-id",null);if(!qn&&id&&id.pn)$("pn").value=id.pn;if(!qm&&id&&id.mt)$("mt").value=id.mt;
  try{const s=JSON.parse(localStorage.getItem("opi-s")||"null");if(s&&s.chapters&&s.examples){S=s;render();scrollTo(0,0)}}catch(e){}})();
 
+/* ---------- accueil : univers, scène, curseur, étapes ---------- */
+(()=>{const RM2=RM;
+// étoiles
+for(let i=0;i<26;i++){const s=document.createElement("i");s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";s.style.animationDelay=(Math.random()*4)+"s";$("stars").appendChild(s)}
+// carte qui suit le doigt / la souris
+const pc=document.querySelector(".uni .pc");const tilt=(x,y)=>{pc.style.transform=`rotateX(${4-y*12}deg) rotateY(${-5+x*16}deg)`};
+if(!RM2){addEventListener("pointermove",e=>{const r=pc.getBoundingClientRect();if(e.clientY<r.bottom+200)tilt((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});
+ addEventListener("deviceorientation",e=>{if(e.gamma!=null)tilt(Math.max(-.5,Math.min(.5,e.gamma/40)),Math.max(-.5,Math.min(.5,(e.beta-40)/60)))})}
+// choix
+const open=()=>$("sheet").hidden=false;$("hgo").onclick=$("hgo2").onclick=open;$("sheet").onclick=e=>{if(e.target.id==="sheet"||e.target.closest("[data-go]"))$("sheet").hidden=true};
+const fabU=()=>{const on=!$("home").hidden&&$("hgo").getBoundingClientRect().bottom<0;$("fab").classList.toggle("on",on);document.body.classList.toggle("fabon",on)};addEventListener("scroll",fabU,{passive:true});addEventListener("popstate",()=>setTimeout(fabU,50));document.addEventListener("click",()=>setTimeout(fabU,60));
+// apparitions
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on")}),{threshold:.2});document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+// feuille de route
+const lis=[...$("road").querySelectorAll("li")];const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");const k=lis.filter(l=>l.classList.contains("on")).length;$("fill").style.height=Math.min(100,(k/lis.length)*100)+"%"}}),{threshold:.8,rootMargin:"0px 0px -20% 0px"});lis.forEach(l=>ro.observe(l));
+// curseur
+const setV=v=>{$("skl").style.clipPath=`inset(0 0 0 ${v}%)`;$("knob").style.left=v+"%"};$("rng").oninput=e=>{setV(+e.target.value);hinted=true};let hinted=false;
+const vio=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!hinted&&!RM2){hinted=true;let t0=null;const an=t=>{t0=t0||t;const p=(t-t0)/2200;if(p>1){setV(50);return}setV(50+Math.sin(p*Math.PI*2)*28);requestAnimationFrame(an)};requestAnimationFrame(an)}},{threshold:.6});vio.observe($("vs"));
+// scène : 3 métiers
+const M=[{t:"Cuisine du soir",q:"J'ai du riz, du poisson et des tomates. Je cuisine quoi ce soir ?",r:"<b>Riz au poisson sauce tomate.</b>\nPour 4 : 400 g de riz, 600 g de poisson.\n1. Prépare la sauce : oignon, tomate.\n2. Ajoute le poisson.\n3. Cuis le riz à part, goûte et ajuste le sel."},
+ {t:"Métrage & Prix Couture",q:"Une cliente veut une robe longue avec manches. Combien de tissu j'achète ?",r:"<b>D'abord, ses mesures :</b> taille, longueur voulue, doublure ou non.\n1. Calcule le tissu selon la longueur et les manches.\n2. Ajoute toujours 20 cm de marge pour les coutures.\n3. Prix = tissu + fournitures + temps de travail.\nAttention : n'oublie pas la doublure dans le prix."},
+ {t:"Poulets de chair",q:"Mes poussins se serrent sous la lampe. Je fais quoi ?",r:"<b>Ils ont froid.</b>\n1. Rapproche la source de chaleur.\n2. Garde 32 °C sous l'éleveuse la première semaine.\n3. Observe-les 4 fois par jour.\nS'ils s'écartent et halètent, ils ont trop chaud : relève la lampe."}];
+const tabs=[...$("mtabs").children];let cur=0,t0=performance.now(),manual=false;const DUR=9000;
+tabs.forEach((b,i)=>b.onclick=()=>{cur=i;t0=performance.now();manual=true});
+const cl2=(x)=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3);
+let last=-1;
+function frame(now){const el=now-t0;if(el>DUR){cur=(cur+1)%M.length;t0=now;}const t=(now-t0)/1000,m=M[cur];
+ if(last!==cur){last=cur;$("pt").textContent=m.t;$("ph").textContent=m.t;$("q").textContent=m.q;tabs.forEach((b,i)=>b.classList.toggle("on",i===cur))}
+ tabs.forEach((b,i)=>b.querySelector("i").style.width=(i===cur?cl2(t*1000/DUR)*100:0)+"%");
+ // 0-1.2 page visible ; 1.2-2 page aspirée ; phone apparait 1.6
+ const a=cl2((t-1.1)/0.8);$("page").style.opacity=1-a;$("page").style.transform=`translateY(${eo(a)*120}px) scale(${1-.7*eo(a)}) rotate(${a*12}deg)`;
+ const p=cl2((t-1.5)/0.5);$("phone").style.opacity=p;$("phone").style.transform=`translateY(${(1-eo(p))*40}px) scale(${.9+.1*eo(p)})`;
+ const qq=cl2((t-2.2)/0.3);$("qw").style.opacity=qq;$("qw").style.transform=`translateY(${(1-qq)*10}px)`;
+ const r=$("r"),rw=$("rw");$("rt").style.visibility=t>3.5?"visible":"hidden";if(t<2.8){rw.style.opacity=0}else if(t<3.5){rw.style.opacity=1;if(r.dataset.s!=="d"){r.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';r.dataset.s="d"}}
+ else{rw.style.opacity=1;const full=m.r,plain=full.replace(/<[^>]+>/g,""),n=Math.floor(cl2((t-3.5)/2.6)*plain.length);
+  if(r.dataset.s!==String(cur)+":"+n){r.dataset.s=String(cur)+":"+n;let k=0,out="";full.replace(/(<[^>]+>)|([^<]+)/g,(x,tag,txt)=>{if(tag){out+=tag}else{const take=Math.max(0,Math.min(txt.length,n-k));out+=txt.slice(0,take);k+=txt.length}});r.innerHTML=out}}
+ if(!RM2)requestAnimationFrame(frame)}
+if(RM2){$("page").style.opacity=0;$("pt").textContent=M[0].t;$("ph").textContent=M[0].t;$("q").textContent=M[0].q;$("r").innerHTML=M[0].r;tabs[0].classList.add("on");tabs.forEach((b,i)=>b.onclick=()=>{$("ph").textContent=M[i].t;$("q").textContent=M[i].q;$("r").innerHTML=M[i].r;tabs.forEach((x,j)=>x.classList.toggle("on",i===j))})}else requestAnimationFrame(frame);
+
+$("nmEd").onclick=()=>{$("idf").hidden=false;$("nmEd").hidden=true;$("pn").focus()};
+if(!me())0;})();
 /* ---------- accès formation ---------- */
 (()=>{const fc=LS.g("as-code","");if(fc){$("fopen").hidden=false;$("m5").textContent="Ta formation est déjà ouverte sur cet appareil."}
  $("fcb").onclick=()=>{const c=($("fc").value||"").trim().toUpperCase().replace(/\s+/g,"");
