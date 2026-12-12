@@ -280,6 +280,30 @@ code{font:500 .92em var(--m);color:var(--or2)}
  #guide .pan{max-width:1060px}
  .ask{font-size:24px;margin-top:30px}
 }
+.gtabs.t4{grid-template-columns:repeat(4,1fr)}.gtabs.t3{grid-template-columns:repeat(3,1fr)}
+.gtabs.t4 button,.gtabs.t3 button{font-size:14px;min-height:48px;padding:0 2px;letter-spacing:-.01em}.gtabs.t4 button{font-size:12.5px}
+.sub2{display:flex;gap:8px;justify-content:center}.sub2 button{padding:8px 18px;border-radius:30px;border:1px solid var(--line);background:none;color:var(--mut);font:700 14.5px var(--d);cursor:pointer}.sub2 .on{border-color:var(--or);color:var(--or2);background:rgba(255,122,26,.1)}
+.lnk.deb{display:block;margin:-8px 0 18px;text-align:left;font-size:16px}.lnk.deb2{display:block;margin:-6px 0 14px;text-align:left}
+#botb{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;padding:12px 18px 12px 14px;border-radius:40px;border:0;background:linear-gradient(90deg,#ff7a1a,#ff9a3d);color:#fff;font:800 15.5px var(--d);box-shadow:0 12px 30px rgba(255,122,26,.4);cursor:pointer}
+#botb span{font-size:20px}
+#bot{position:fixed;right:12px;bottom:12px;left:12px;z-index:45;max-width:440px;margin-left:auto;height:min(78vh,680px);display:flex;flex-direction:column;border-radius:24px;background:#0f1a40;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+#bot[hidden]{display:none!important}
+.bth{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:#121f4d}
+.bav{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#7a3d1b,#c4834f);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.bth b{display:block;font:800 16px var(--d)}.bth small{font-size:12.5px;color:var(--mut)}
+#botx{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}
+.btm{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.bm{max-width:88%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-line}
+.bm.b{background:#1b2a5c;border-radius:16px 16px 16px 4px}.bm.u{align-self:flex-end;background:#ff7a1a;color:#fff;border-radius:16px 16px 4px 16px}
+.bm img{display:block;width:100%;border-radius:12px;margin:8px 0 4px}
+.bm .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bm .acts button,.bm .acts a{padding:8px 13px;border-radius:12px;border:1px solid rgba(255,179,122,.45);background:rgba(255,122,26,.12);color:var(--or2);font:700 13.5px var(--d);cursor:pointer;text-decoration:none}
+.btc{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line)}
+.btc button{flex:none;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:600 13.5px var(--b);cursor:pointer}
+.bti{display:flex;gap:8px;padding:10px 12px 12px}
+.bti input{flex:1;min-height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(8,14,40,.7);color:var(--ink);font:500 15.5px var(--b);padding:0 14px;outline:none}
+.bti button{width:46px;border-radius:14px;border:0;background:#ff7a1a;color:#fff;font-size:18px;cursor:pointer}
+body.botopen #botb{display:none}
 </style>
 </head>
 <body>
@@ -291,6 +315,7 @@ code{font:500 .92em var(--m);color:var(--or2)}
 <p class="wel" id="wel"></p>
 <h1>Arrête de lire des guides.<br>Crée <span class="grad">l'outil qui travaille à ta place</span>.</h1>
 <p class="lead">Ton savoir installé dans une IA, prêt à vendre.</p>
+<button class="lnk deb" type="button" data-go="debut">📘 Débutant ? Comprends tout en 2 minutes, en images</button>
 <div class="idf"><input id="pn" maxlength="24" placeholder="Ton prénom" autocomplete="given-name"><input id="mt" maxlength="40" placeholder="Ton métier"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="chg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a8"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#a5741c"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#e9c262"/><stop offset="1" stop-color="#a87a1c"/></linearGradient></defs></svg>
@@ -342,6 +367,7 @@ code{font:500 .92em var(--m);color:var(--or2)}
 <section id="p1" class="view" hidden>
 <button class="back" type="button">← Retour</button>
 <h2>Transformer mon PDF en skill</h2>
+<button class="lnk deb2" type="button" data-go="debut">📘 Jamais créé de skill ? Le guide illustré</button>
 <div class="pan">
 <label class="drop"><input type="file" id="pdf" accept="application/pdf"><span class="dic">📄</span><b id="dropT">Choisis ton guide PDF</b><span id="dropS">Il reste sur ton téléphone : rien n'est envoyé</span></label>
 <label class="lab">Nom du skill<input id="sn" maxlength="60" placeholder="Ex. : Cuisine du soir"></label>
@@ -357,6 +383,7 @@ code{font:500 .92em var(--m);color:var(--or2)}
 <section id="p2" class="view" hidden>
 <button class="back" type="button">← Retour</button>
 <h2>Créer mon skill sans PDF</h2>
+<button class="lnk deb2" type="button" data-go="debut">📘 Jamais créé de skill ? Le guide illustré</button>
 <div class="pan">
 <div class="qhd"><span id="qn">Question 1 / 10</span><div class="qbar"><i id="qb"></i></div></div>
 <h3 id="qt"></h3><p class="mini" id="qh"></p>
@@ -400,14 +427,23 @@ code{font:500 .92em var(--m);color:var(--or2)}
 </section>
 
 <!-- GUIDE D'INSTALLATION -->
+<section id="debut" class="view" hidden>
+<button class="back" type="button">← Retour</button>
+<h2>Débutant ? Tout s'explique ici</h2>
+<div class="pan"><div class="gsb" id="dview"></div></div>
+</section>
 <section id="guide" class="view" hidden>
 <button class="back" type="button">← Retour</button>
-<h2>Installer ton skill</h2>
+<h2>Récupérer, installer, vendre</h2>
 <div class="pan"><div class="gsb" id="gview"></div></div>
 </section>
 
 <footer>One Person Intelligence · Cotonou, Bénin</footer>
 </div>
+<button id="botb" type="button" aria-label="Ouvrir l'assistant"><span>💬</span><b>Une question ?</b></button>
+<div id="bot" hidden role="dialog" aria-label="Assistant de l'outil"><div class="bth"><span class="bav">⚡</span><div><b>Assistant de l'outil</b><small>Réponses préparées · sans IA · WhatsApp si besoin</small></div><button type="button" id="botx" aria-label="Fermer">×</button></div>
+<div class="btm" id="btm"></div><div class="btc" id="btc"></div>
+<form class="bti" id="btf"><input id="btq" placeholder="Pose ta question…" autocomplete="off"><button type="submit" aria-label="Envoyer">➤</button></form></div>
 <script src="/gen.js?v=2"></script>
 <script>
 {
@@ -471,7 +507,7 @@ async function valider(inp,msg){const c=(inp.value||"").trim().toUpperCase().rep
  if(S){if(msg===$("m3"))go(S.box==="o1"?"p1":"p2");render();const nm=$(S.box).querySelector("[data-m]");if(nm)nm.textContent="Carte activée ✓ Ton pack est prêt."}}
 $("cdb").onclick=()=>valider($("cd"),$("m3"));
 /* navigation */
-const VIEWS=["home","p1","p2","formation","code","guide"];
+const VIEWS=["home","p1","p2","formation","code","guide","debut"];
 function go(v,push=true){if(!VIEWS.includes(v))v="home";VIEWS.forEach(x=>$(x).hidden=x!==v);if(push&&location.hash!=="#"+v)history.pushState(null,"",v==="home"?location.pathname+location.search:"#"+v);scrollTo(0,0)}
 addEventListener("popstate",()=>go(location.hash.slice(1)||"home",false));
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -551,24 +587,30 @@ function render(){if(!S)return;["o1","o2"].forEach(b=>{if(b!==S.box){$(b).hidden
  <h4 class="sk-h">Exemple : ton skill répond à un client</h4>
  <div class="exm"><p class="exq"><span>Le client</span>${esc(ex.q)}</p><div class="exa"><span>Ton skill</span>${esc(ex.a).replace(/\n/g,"<br>")}</div></div>
  ${paid?`<p class="mini">Le pack complet est débloqué.</p>`:`<div class="prv lk"><pre>${esc("## Avant de répondre, pose ces questions\n"+fake(5)+"\n\n## La méthode, partie par partie\n"+fake(9)+"\n\n## Exemple 2\n"+fake(6)+"\n\n## Ce que tu ne fais pas\n"+fake(3))}</pre><div class="lko"><span>🔒 Débloqué à l'activation</span></div></div>`}
- ${can?`<label class="lab">Ton numéro WhatsApp pour tes clients <small>(facultatif, pour les cas particuliers)</small><input data-wa inputmode="tel" placeholder="Ex. : +229 01 00 00 00 00" value="${esc(LS.g("opi-wa",""))}"></label><label class="lab">Ton prix de vente en FCFA <small>(facultatif, pour ta fiche de vente)</small><input data-px inputmode="numeric" placeholder="Ex. : 3 000" value="${esc(LS.g("opi-px",""))}"></label><button class="btn" type="button" data-dl>${paid?"Télécharger mon pack":"Télécharger mon pack · utilise 1 transformation"}</button>${paid?`<button class="ab" type="button" data-gd>Comment installer mon skill</button>`:""}`:`<p class="how">Après ton paiement Maketou, tu reçois un PDF avec ton code. Reviens ici, tape le code, et télécharge ton pack.</p><a class="btn" target="_blank" rel="noopener" href="${PAY}">Activer ma carte · 2 000 FCFA</a><div class="cdr"><input data-ci placeholder="J'ai mon code" autocomplete="off" autocapitalize="characters"><button class="ab" type="button" data-cv>Valider</button></div>`}
+ ${can?`<label class="lab">Ton numéro WhatsApp pour tes clients <small>(facultatif, pour les cas particuliers)</small><input data-wa inputmode="tel" placeholder="Ex. : +229 01 00 00 00 00" value="${esc(LS.g("opi-wa",""))}"></label><label class="lab">Ton prix de vente en FCFA <small>(facultatif, pour ta fiche de vente)</small><input data-px inputmode="numeric" placeholder="Ex. : 3 000" value="${esc(LS.g("opi-px",""))}"></label><button class="btn" type="button" data-dl>${paid?"Télécharger mon pack":"Télécharger mon pack · utilise 1 transformation"}</button>${paid?`<button class="ab" type="button" data-gd>Récupérer, installer, vendre : le guide</button>`:""}`:`<p class="how">Après ton paiement Maketou, tu reçois un PDF avec ton code. Reviens ici, tape le code, et télécharge ton pack.</p><a class="btn" target="_blank" rel="noopener" href="${PAY}">Activer ma carte · 2 000 FCFA</a><div class="cdr"><input data-ci placeholder="J'ai mon code" autocomplete="off" autocapitalize="characters"><button class="ab" type="button" data-cv>Valider</button></div>`}
  <p class="msg" data-m></p>
  <div class="gsb" data-gsb></div>`;
  const dl=o.querySelector("[data-dl]");if(dl)dl.onclick=()=>{LS.s("opi-wa",clean(o.querySelector("[data-wa]").value));LS.s("opi-px",clean(o.querySelector("[data-px]").value));pack(o)};
  const cv=o.querySelector("[data-cv]");if(cv)cv.onclick=()=>valider(o.querySelector("[data-ci]"),o.querySelector("[data-m]"));
- const gd=o.querySelector("[data-gd]");if(gd)gd.onclick=()=>go("guide");
+ const gd=o.querySelector("[data-gd]");if(gd)gd.onclick=()=>{story($("gview"),"r");go("guide")};
  story(o.querySelector("[data-gsb]"));
  o.scrollIntoView({behavior:"smooth",block:"start"})}
 /* ---------- guide illustré (images) ---------- */
 const GI={c:[["c1","Ouvre Claude"],["c2","Touche « Personnaliser »"],["c3","Ouvre « Skills »"],["c4","Touche le bouton « + »"],["c5","Touche « Créer un skill »"],["c6","Touche « Importer un skill »"],["c7","Choisis le fichier ZIP du skill"],["c8","C'est installé : pose ta question"]],
- g:[["g1","Copie les instructions"],["g2","Crée un projet"],["g3","Colle et enregistre"],["g4","Pose ta première question"]]};
-function story(box,mode="c"){if(!box)return;
- box.innerHTML=`<h4 class="sk-h">Comment ton skill s'installe</h4><div class="gtabs"><button type="button" data-g="c" class="${mode==="c"?"on":""}">Claude</button><button type="button" data-g="g" class="${mode==="g"?"on":""}">ChatGPT</button></div>
- <p class="mini">${mode==="c"?"Avant : active l'exécution de code (« Créer et modifier des fichiers ») dans les paramètres de Claude. Les noms des menus peuvent changer selon la version.":"Dans ChatGPT, on n'importe pas le ZIP : on copie les instructions du skill dans un projet ou un GPT personnalisé."}</p>
+ g:[["g1","Copie les instructions"],["g2","Crée un projet"],["g3","Colle et enregistre"],["g4","Pose ta première question"]],
+ b:[["b1","Un PDF, il faut le lire"],["b2","Un skill, il répond"],["b3","Ici, tu crées ton skill"],["b4","Tu reçois un pack prêt à vendre"]],
+ r:[["r1","Télécharge ton pack"],["r2","Ouvre tes Téléchargements"],["r3","Extrais le pack"]],
+ s:[["s1","Ouvre ta fiche de vente"],["s2","Crée ton produit"],["s3","Ajoute les fichiers et publie"],["s4","Fais-le connaître"]]};
+const NOTE={b:"Un skill, c'est ta méthode installée dans une IA : ton client lui parle, et elle travaille avec lui.",r:"Le pack arrive en un seul fichier ZIP dans tes téléchargements.",c:"Avant : active l'exécution de code (« Créer et modifier des fichiers ») dans les paramètres de Claude. Les noms des menus peuvent changer selon la version.",g:"Dans ChatGPT, on n'importe pas le ZIP : on copie les instructions du skill dans un projet ou un GPT personnalisé.",s:"Ton skill se vend comme un produit digital : dans ta boutique en ligne, avec ta fiche de vente."};
+function story(box,mode,full){if(!box)return;mode=mode||(full?"b":"r");full=!!full;const inst=mode==="c"||mode==="g";
+ const T=[...(full?[["b","Bases"]]:[]),["r","Récupérer"],["c","Installer"],["s","Vendre"]];
+ box.innerHTML=`<h4 class="sk-h">${full?"Le guide du débutant":"Et après ? Tes 3 étapes"}</h4><div class="gtabs t${T.length}">${T.map(([k,l],i)=>`<button type="button" data-g="${k}" class="${(k===mode||(k==="c"&&inst))?"on":""}">${full?"":i+1+". "}${l}</button>`).join("")}</div>
+ ${inst?`<div class="sub2"><button type="button" data-g="c" class="${mode==="c"?"on":""}">Claude</button><button type="button" data-g="g" class="${mode==="g"?"on":""}">ChatGPT</button></div>`:""}
+ <p class="mini">${NOTE[mode]}</p>
  <div class="strip">${GI[mode].map(([f,t],i)=>`<figure><img loading="lazy" src="/guide-installation/${f}.jpg" alt="${esc(t)}" width="800" height="1000"><figcaption><b>${i+1}. ${esc(t)}</b>${esc(CAPT(S?S.slug:"mon-skill")[f])}</figcaption></figure>`).join("")}</div>
  <p class="mini c">Fais glisser pour voir les ${GI[mode].length} étapes. Illustrations fidèles des écrans, pas des captures.</p>
- <a class="ab" href="/guide-installation/guide-installation.pdf" target="_blank" rel="noopener">Télécharger le guide illustré en PDF</a>`;
- box.querySelectorAll(".gtabs button").forEach(b=>b.onclick=()=>story(box,b.dataset.g))}
+ <a class="ab" href="/guide-installation/${full||mode!=="c"&&mode!=="g"?"guide-debutant":"guide-installation"}.pdf" target="_blank" rel="noopener">${full||!inst?"Télécharger le guide du débutant en PDF":"Télécharger le guide d'installation en PDF"}</a>`;
+ box.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>story(box,b.dataset.g,full))}
 /* ---------- pack ---------- */
 async function pack(o){if(!C.paid.includes(S.id)){if(C.solde<1){render();return}C.solde--;C.paid.push(S.id);LS.s("opi-carte",C);carte()}
  const m=o.querySelector("[data-m]"),b=o.querySelector("[data-dl]");if(b)b.textContent="Préparation du pack…";
@@ -581,15 +623,15 @@ async function pack(o){if(!C.paid.includes(S.id)){if(C.solde<1){render();return}
   p.file("INSTRUCTIONS-CHATGPT.txt",md.replace(/^---[\s\S]*?---\n+/,"").replace("et de references/guide.md","et du fichier GUIDE-COMPLET.txt").replace("- Pour les détails, cherche dans references/guide.md (le guide complet).","- Pour les détails, cherche dans le fichier GUIDE-COMPLET.txt ajouté au projet."));
   if(S.raw)p.file("GUIDE-COMPLET.txt",S.raw);
   const imgs=p.folder("guide-installation");const files=[...GI.c,...GI.g].map(x=>x[0]);
-  await Promise.all([...files.map(async f=>{const r=await fetch(`/guide-installation/${f}.jpg`);if(r.ok)imgs.file(f+".jpg",await r.blob())}),(async()=>{const r=await fetch("/guide-installation/guide-installation.pdf");if(r.ok)p.file("GUIDE-INSTALLATION.pdf",await r.blob())})()]);
+  await Promise.all([...files.map(async f=>{const r=await fetch(`/guide-installation/${f}.jpg`);if(r.ok)imgs.file(f+".jpg",await r.blob())}),(async()=>{const r=await fetch("/guide-installation/guide-installation.pdf");if(r.ok)p.file("GUIDE-INSTALLATION.pdf",await r.blob())})(),(async()=>{const r=await fetch("/guide-installation/guide-debutant.pdf");if(r.ok)p.file("GUIDE-DEBUTANT-VENDEUR.pdf",await r.blob())})()]);
   p.file("GUIDE-INSTALLATION.html",guideHTML());
   const chs=S.chapters.map(c=>"- "+c.title).join("\n");
   p.file("FICHE-DE-VENTE.txt",`FICHE DE VENTE · ${S.title}\n\nTITRE\n${S.title} : ton assistant IA qui applique la méthode pour toi\n\nPROMESSE\n${S.promise}\n(Aucun résultat n'est garanti : le skill applique la méthode, les résultats dépendent de chacun.)\n\nCE QUE LE SKILL FAIT\n- Il pose les bonnes questions avant de répondre.\n- Il applique la méthode à la situation précise de ton client, étape par étape.\n- Il reprend les quantités, délais et repères exacts de la méthode.\nIl couvre :\n${chs}\n\nCE QUE TON CLIENT REÇOIT\n- Le skill (fichier ZIP) à installer dans Claude.\n- La version à copier dans ChatGPT.\n- Le guide d'installation illustré (PDF).\n\nPRIX\n${px?px+" FCFA":"À fixer par toi (tu peux le noter ici)."}\n\nMESSAGE WHATSAPP DE PRÉSENTATION\nBonjour 👋\nJ'ai transformé ma méthode « ${S.title} » en assistant IA (un skill). Tu lui poses ta question, il applique la méthode à ta situation, étape par étape.\nIl s'installe dans Claude en quelques minutes (ou se copie dans ChatGPT), avec un guide illustré.${px?"\nPrix : "+px+" FCFA.":""}\nTu veux que je te montre un exemple de réponse ?\n\nEXEMPLE DE RÉPONSE À MONTRER\n${G.exampleText(S.examples[0])}\n`);
-  p.file("LIS-MOI.txt",`Pack « ${S.title} »\nOne Person Intelligence · onepersonintelligence.com\n\nDANS L'ORDRE :\n1. Relis l'exemple de réponse dans FICHE-DE-VENTE.txt : c'est ce que tes clients vont recevoir.\n2. Teste ton skill toi-même : installe ${S.slug}.zip dans Claude en suivant GUIDE-INSTALLATION.pdf.\n3. Prépare ta vente avec FICHE-DE-VENTE.txt (titre, promesse, message WhatsApp).\n4. Livre à chaque acheteur : ${S.slug}.zip + INSTRUCTIONS-CHATGPT.txt${S.raw?" + GUIDE-COMPLET.txt":""} + GUIDE-INSTALLATION.pdf.\n\nLES FICHIERS :\n- ${S.slug}.zip : le skill pour Claude (dossier ${S.slug}/ avec SKILL.md${S.raw?" et references/guide.md":""}). Ne pas le décompresser.\n- INSTRUCTIONS-CHATGPT.txt : à copier dans un projet ou un GPT personnalisé.\n${S.raw?"- GUIDE-COMPLET.txt : le texte complet du guide, à ajouter aux fichiers du projet ChatGPT.\n":""}- GUIDE-INSTALLATION.pdf et GUIDE-INSTALLATION.html (+ dossier guide-installation) : le guide illustré pour tes acheteurs.\n- FICHE-DE-VENTE.txt : ta fiche prête à copier.\n${waN?"":"\nASTUCE : tu n'as pas indiqué ton numéro WhatsApp. Dans le skill, il est remplacé par [ton numéro WhatsApp]. Pour l'ajouter, refais le téléchargement après l'avoir saisi (ton pack déjà payé se retélécharge sans frais sur cet appareil).\n"}\nBesoin d'aide ? WhatsApp : +229 01 52 02 44 86\n`);
+  p.file("LIS-MOI.txt",`Pack « ${S.title} »\nOne Person Intelligence · onepersonintelligence.com\n\nDANS L'ORDRE :\n1. Relis l'exemple de réponse dans FICHE-DE-VENTE.txt : c'est ce que tes clients vont recevoir.\n2. Teste ton skill toi-même : installe ${S.slug}.zip dans Claude en suivant GUIDE-INSTALLATION.pdf.\n3. Prépare ta vente avec FICHE-DE-VENTE.txt (titre, promesse, message WhatsApp).\n4. Livre à chaque acheteur : ${S.slug}.zip + INSTRUCTIONS-CHATGPT.txt${S.raw?" + GUIDE-COMPLET.txt":""} + GUIDE-INSTALLATION.pdf.\n\nLES FICHIERS :\n- ${S.slug}.zip : le skill pour Claude (dossier ${S.slug}/ avec SKILL.md${S.raw?" et references/guide.md":""}). Ne pas le décompresser.\n- INSTRUCTIONS-CHATGPT.txt : à copier dans un projet ou un GPT personnalisé.\n${S.raw?"- GUIDE-COMPLET.txt : le texte complet du guide, à ajouter aux fichiers du projet ChatGPT.\n":""}- GUIDE-INSTALLATION.pdf et GUIDE-INSTALLATION.html (+ dossier guide-installation) : le guide illustré pour tes acheteurs.\n- FICHE-DE-VENTE.txt : ta fiche prête à copier.\n- GUIDE-DEBUTANT-VENDEUR.pdf : pour toi, récupérer, installer et vendre ton skill, en images.\n${waN?"":"\nASTUCE : tu n'as pas indiqué ton numéro WhatsApp. Dans le skill, il est remplacé par [ton numéro WhatsApp]. Pour l'ajouter, refais le téléchargement après l'avoir saisi (ton pack déjà payé se retélécharge sans frais sur cet appareil).\n"}\nBesoin d'aide ? WhatsApp : +229 01 52 02 44 86\n`);
   const blob=await p.generateAsync({type:"blob"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=`pack-${S.slug}.zip`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
   render();const nm=o.querySelector("[data-m]");if(nm)nm.textContent="Pack téléchargé ✓ Regarde dans tes téléchargements.";}
  catch(e){if(b)b.textContent="Réessayer le téléchargement";if(m)m.textContent="Le téléchargement a échoué. Vérifie ta connexion et réessaie."}}
-const CAPT=sl=>({c1:"Dans l'application ou sur claude.ai, connecte-toi puis touche le menu ☰.",c2:"Dans le menu, choisis Personnaliser (en anglais : Customize).",c3:"Touche Skills.",c4:"En haut de la page Skills, touche +.",c5:"Choisis Créer un skill (Create skill).",c6:"Choisis Importer un skill (Upload a skill).",c7:`Sélectionne ${sl}.zip, tel quel, sans le décompresser.`,c8:"Vérifie que le skill est activé, puis pose ta première question dans une nouvelle conversation.",g1:"Ouvre INSTRUCTIONS-CHATGPT.txt, sélectionne tout le texte et copie-le.",g2:"Dans ChatGPT, crée un nouveau projet (ou un GPT personnalisé).",g3:"Colle le texte dans les instructions du projet, puis enregistre.",g4:"Pose ta première question dans ce projet."});
+const CAPT=sl=>({b1:"Ton client doit lire, chercher la bonne page, puis tout faire seul.",b2:"Ton client pose sa question : l'IA applique ta méthode à sa situation.",b3:"Importe ton guide PDF, ou réponds à 10 questions sur ton métier.",b4:"Le skill, le guide d'installation et ta fiche de vente.",r1:"Après l'activation, touche « Télécharger mon pack ». Un seul fichier ZIP arrive.",r2:"Dans l'application Fichiers du téléphone (ou sur l'ordinateur), ouvre Téléchargements.",r3:"Touche le pack puis « Extraire ». Garde le .zip du skill fermé : c'est lui qu'on installe et qu'on vend.",s1:"Tout est prêt : titre, promesse, message. Copie et adapte avec tes mots.",s2:"Dans ta boutique (Maketou, Chariow, Gumroad…), crée un produit digital avec ta fiche.",s3:"Livre le .zip du skill, le guide d'installation et la version ChatGPT.",s4:"Partage ton message de présentation et un exemple de réponse sur WhatsApp et TikTok.",c1:"Dans l'application ou sur claude.ai, connecte-toi puis touche le menu ☰.",c2:"Dans le menu, choisis Personnaliser (en anglais : Customize).",c3:"Touche Skills.",c4:"En haut de la page Skills, touche +.",c5:"Choisis Créer un skill (Create skill).",c6:"Choisis Importer un skill (Upload a skill).",c7:`Sélectionne ${sl}.zip, tel quel, sans le décompresser.`,c8:"Vérifie que le skill est activé, puis pose ta première question dans une nouvelle conversation.",g1:"Ouvre INSTRUCTIONS-CHATGPT.txt, sélectionne tout le texte et copie-le.",g2:"Dans ChatGPT, crée un nouveau projet (ou un GPT personnalisé).",g3:"Colle le texte dans les instructions du projet, puis enregistre.",g4:"Pose ta première question dans ce projet."});
 function guideHTML(){const nm=S?S.title:"ton skill",sl=S?S.slug:"mon-skill",cap=CAPT(sl);
  const blk=(t,A)=>`<h2>${t}</h2>`+A.map(([f,ti],i)=>`<div class="s"><img src="guide-installation/${f}.jpg" alt=""><div><b>${i+1}. ${esc(ti)}</b><p>${esc(cap[f])}</p></div></div>`).join("");
  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Installer ${esc(nm)}</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:auto;padding:24px;color:#1c1c22;line-height:1.55}h1{font-size:26px}h2{margin-top:30px;color:#d4621a}.s{display:flex;gap:16px;align-items:center;border:1px solid #eee;border-radius:14px;padding:12px;margin:12px 0;page-break-inside:avoid}.s img{width:44%;border-radius:10px}.n{background:#fff6ee;border:1px solid #ffb37a;border-radius:12px;padding:12px;font-size:14px}p{margin:4px 0 0;color:#444}</style></head><body><h1>Installer « ${esc(nm)} »</h1><p class="n"><b>Claude :</b> active d'abord l'exécution de code (« Créer et modifier des fichiers ») dans les paramètres. Les noms des menus peuvent changer selon la version. Les images sont des illustrations fidèles des écrans, pas des captures.</p>${blk("Dans Claude (recommandé)",GI.c)}${blk("Dans ChatGPT",GI.g)}<p style="margin-top:28px;color:#888;font-size:13px">One Person Intelligence · onepersonintelligence.com</p></body></html>`}
@@ -605,7 +647,41 @@ function guideHTML(){const nm=S?S.title:"ton skill",sl=S?S.slug:"mon-skill",cap=
   location.href="/atelier-skills/?code="+encodeURIComponent(c)};
  $("fc").addEventListener("keydown",e=>{if(e.key==="Enter")$("fcb").click()});
  $("goF").onclick=()=>{go("formation");setTimeout(()=>{$("fcode").scrollIntoView({block:"center"});$("fc").focus()},60)}})();
-story($("gview"));
+
+/* ---------- assistant guidé ---------- */
+(()=>{const box=$("btm"),N=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");let seq=null;
+ const say=(txt,acts=[],img=null,who="b")=>{const d=document.createElement("div");d.className="bm "+who;d.textContent=txt;
+  if(img){const i=document.createElement("img");i.src="/guide-installation/"+img+".jpg";i.alt="";i.loading="lazy";d.appendChild(i)}
+  if(acts.length){const a=document.createElement("div");a.className="acts";acts.forEach(([l,f])=>{const b=document.createElement(typeof f==="string"?"a":"button");b.textContent=l;if(typeof f==="string"){b.href=f;b.target="_blank";b.rel="noopener"}else{b.type="button";b.onclick=f}a.appendChild(b)});d.appendChild(a)}
+  box.appendChild(d);setTimeout(()=>box.scrollTop=box.scrollHeight,30);return d};
+ const close=()=>{$("bot").hidden=true;document.body.classList.remove("botopen")};
+ const goV=v=>()=>{close();go(v)};
+ const steps=(g,intro)=>{const sq={g,i:0};seq=sq;say(intro);next(sq)};
+ const next=sq=>{if(!sq||sq.i>=GI[sq.g].length)return;const L=GI[sq.g],[f,t]=L[sq.i],c=CAPT(S?S.slug:"mon-skill")[f];const last=sq.i===L.length-1;
+  say(`Étape ${sq.i+1} sur ${L.length} : ${t}\n${c}`,last?[["C'est bon ✓",()=>{seq=null;say("Parfait ! Autre chose ?",[],null);chips()}],["Écrire sur WhatsApp",wa("Bonjour, je bloque à l'étape « "+t+" ».")]]:[["Étape suivante ›",function(){if(this.disabled)return;this.disabled=true;sq.i++;next(sq)}],["Je bloque ici",()=>{say("Pas de souci : écris-nous en précisant l'étape, on t'explique.",[["Écrire sur WhatsApp",wa("Bonjour, je bloque à l'étape « "+t+" ».")]])}]],f)};
+ const I=[
+  {k:["bonjour","salut","bonsoir","hello","coucou"],f:()=>say("Bonjour 👋 Je réponds à tes questions sur l'outil : créer ton skill, activer ta carte, récupérer ton pack, l'installer et le vendre. Choisis un sujet ou écris ta question.")},
+  {k:["quoi un skill","c'est quoi","cest quoi","comprendre","difference","skill c","explique","debutant","jamais"],f:()=>{say("Un skill, c'est ta méthode installée dans une IA (Claude ou ChatGPT). Au lieu de lire ton guide, ton client pose sa question, et l'IA applique ta méthode à sa situation, étape par étape.");steps("b","Je te montre en 4 images :")}},
+  {k:["scan","ne lit pas","illisible","pas de texte","erreur pdf","pdf marche","pdf ne","lire mon pdf","pdf refuse"],f:()=>say("Si ton PDF est refusé, c'est souvent un PDF scanné (des photos de pages, sans texte). Exporte ton guide en PDF depuis Word, Canva ou Google Docs, puis réimporte-le. Sinon, utilise « Créer mon skill sans PDF » avec les 10 questions.",[["Transformer mon PDF",goV("p1")],["10 questions",goV("p2")]])},
+  {k:["code","activer","activation","payer","paiement","maketou","combien","prix","tarif","2000","2 000","cout","debloquer"],f:()=>say("La carte s'active pour 2 000 FCFA sur Maketou (1 transformation). Après le paiement, tu reçois un PDF avec ton code. Reviens ici, tape le code sous l'aperçu de ton skill (ou dans « J'ai mon code »), puis télécharge ton pack.\nLe code de la formation (ATELIER-…) est différent : il se tape sur l'écran Formation.",[["Activer ma carte",PAY],["J'ai mon code",goV("code")],["Code de formation",goV("formation")]])},
+  {k:["telecharg","recuper","pack","zip","ou est","trouve pas","fichier","extraire","dezip"],f:()=>steps("r","Voici comment récupérer ton pack :")},
+  {k:["chatgpt","gpt","openai"],f:()=>steps("g","Dans ChatGPT, on copie les instructions du skill dans un projet. Je te montre :")},
+  {k:["install","claude","ajouter le skill","importer le skill","mettre le skill","utiliser le skill","utiliser mon skill"],f:()=>{say("Avant de commencer : dans les paramètres de Claude, active l'exécution de code (« Créer et modifier des fichiers »). Les noms des menus peuvent changer selon la version.");steps("c","Ensuite, suis ces 8 étapes :")}},
+  {k:["vend","boutique","chariow","gumroad","client","marketing","publier","fiche de vente","prix de vente"],f:()=>steps("s","Ton skill se vend comme un produit digital. Voici comment :")},
+  {k:["creer","commencer","transformer","importer","10 questions","dix questions","sans pdf","nouveau skill","faire un skill","creation"],f:()=>say("Deux façons de créer ton skill :\n1. Tu as un guide PDF : « Transformer mon PDF », tu l'importes, tu donnes un nom, tu touches « Transformer en skill ».\n2. Tu n'as pas de PDF : « Créer mon skill sans PDF », tu réponds à 10 questions simples sur ton métier.\nDans les deux cas, tu vois l'aperçu avant de payer.",[["Transformer mon PDF",goV("p1")],["10 questions",goV("p2")]])},
+  {k:["formation","atelier","lecon","cours","apprendre","diplome","certificat"],f:()=>say("La formation Atelier Skills (9 900 FCFA) t'apprend à créer toi-même tes skills : 10 leçons de 3 à 5 minutes, 1 exercice par leçon, 7 bonus et ton diplôme à la fin. La leçon 1 est gratuite sur WhatsApp. Si tu as déjà ton code ATELIER-…, entre-le sur l'écran Formation.",[["Voir la formation",goV("formation")]])},
+  {k:["parrain","filleul","lien perso","offert","gratuit"],f:()=>say("Parrainage : copie ton lien personnel (écran « J'ai mon code ») et partage-le. Quand un filleul active sa carte, il te signale sur WhatsApp et nous tenons le compte. À 5 activations payées, la formation t'est offerte.",[["Mon lien de parrainage",goV("code")]])},
+  {k:["securi","donnees","envoye","confidentiel","prive"],f:()=>say("Ton PDF reste sur ton appareil : la transformation se fait dans ton navigateur, rien n'est envoyé à un serveur.")},
+  {k:["whatsapp","humain","parler","contact","appeler","numero","aide"],f:()=>say("Tu peux écrire à l'équipe sur WhatsApp, on te répond :",[["Écrire sur WhatsApp",wa("Bonjour, j'ai une question sur l'outil One Person Intelligence.")]])}];
+ const CH=[["C'est quoi un skill ?","c'est quoi un skill"],["Créer mon skill","creer"],["Activer ma carte","activer"],["Récupérer mon pack","telecharger"],["Installer dans Claude","installer claude"],["Installer dans ChatGPT","chatgpt"],["Vendre mon skill","vendre"],["Mon PDF ne marche pas","pdf ne marche"],["La formation","formation"],["Parler à un humain","whatsapp"]];
+ function chips(){$("btc").innerHTML="";CH.forEach(([l,q])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.onclick=()=>ask(l,q);$("btc").appendChild(b)})}
+ function ask(txt,q){say(txt,[],null,"u");seq=null;const n=N(q||txt);const it=I.find(x=>x.k.some(k=>n.includes(N(k))));
+  setTimeout(()=>{if(it)it.f();else say("Je ne suis pas sûr d'avoir compris. Je réponds sur : créer ton skill, activer ta carte, récupérer ton pack, l'installer, le vendre, la formation. Choisis un sujet ci-dessous, ou écris-nous :",[["Écrire sur WhatsApp",wa("Bonjour, j'ai une question : "+txt)]])},250)}
+ $("botb").onclick=()=>{$("bot").hidden=false;document.body.classList.add("botopen");if(!box.children.length){say(`Bonjour${me()?" "+me():""} 👋 Je suis l'assistant de l'outil. Je t'explique tout, du début à la fin, avec des images. Que veux-tu savoir ?`);chips()}setTimeout(()=>$("btq").focus(),50)};
+ $("botx").onclick=close;
+ $("btf").onsubmit=e=>{e.preventDefault();const v=clean($("btq").value);if(!v)return;$("btq").value="";ask(v)};
+})();
+story($("gview"),"c");story($("dview"),"b",true);
 $("pn").addEventListener("change",save);
 carte(true);$("mt").addEventListener("change",save);
 /* ---------- formation, WhatsApp, parrainage ---------- */
