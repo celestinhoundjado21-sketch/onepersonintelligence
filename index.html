@@ -190,6 +190,18 @@ footer{display:flex;flex-direction:column;gap:6px;padding:26px 0 40px;margin-top
 .out{border-radius:24px;background:var(--pan);border:1px solid var(--line);padding:22px;min-height:0}
 .out .cdr{margin:0}
 footer{text-align:center;display:block;padding:30px 0 34px;margin-top:30px}
+.cards{display:flex;flex-direction:column;gap:22px}
+.cardbtn{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;background:none;border:0;padding:0;color:inherit;cursor:pointer;font-family:var(--b);text-align:center}
+.cardbtn .card3d{margin:0 auto}.cardbtn .pc{text-align:left}.cardbtn .pc-bot{text-align:left}
+.cardbtn:active .pc{transform:scale(.98)}
+.pc.v2{background:radial-gradient(130% 110% at 0% 0%,rgba(255,206,150,.5),rgba(255,206,150,0) 55%),radial-gradient(90% 90% at 100% 100%,rgba(40,14,4,.75),transparent 60%),linear-gradient(225deg,#3e1a08,#7d3f1c 40%,#a9673a 62%,#5e2a10)}
+.pc.v2.on{background:radial-gradient(130% 110% at 0% 0%,rgba(255,226,180,.7),rgba(255,226,180,0) 55%),linear-gradient(225deg,#6b3416,#b06a35 40%,#e0a26a 62%,#8a4a22)}
+.cap{display:flex;flex-direction:column;gap:2px}.cap b{font:800 19px var(--d)}.cap>span{color:var(--mut);font-size:15px}.cap strong{color:var(--or2)}
+.cardbtn .cap:after{content:"Commencer →";display:inline-block;margin:10px auto 0;padding:12px 26px;border-radius:14px;background:linear-gradient(90deg,#ff7a1a,#ff9a3d);color:#fff;font:800 16px var(--d);box-shadow:0 10px 26px rgba(255,122,26,.25)}
+.crest{display:flex;align-items:center;gap:18px;width:100%;padding:20px;border-radius:24px;border:1.5px solid rgba(240,197,92,.45);background:radial-gradient(120% 120% at 0% 0%,rgba(240,197,92,.16),transparent 60%),linear-gradient(160deg,#16224f,#0c1538);color:var(--ink);text-align:left;cursor:pointer;font-family:var(--b)}
+.crs{flex:none;width:88px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.crt{display:flex;flex-direction:column;gap:2px}.crt em{font:700 12.5px var(--m);font-style:normal;letter-spacing:.2em;color:var(--gold)}.crt b{font:800 23px/1.1 var(--d);font-family:"Cormorant",Georgia,serif;font-size:27px}.crt span{color:var(--mut);font-size:14.5px}.crt strong{margin-top:6px;color:var(--gold);font:800 20px var(--d)}.crt strong i{font-style:normal}
+.lnk.mid{display:block;margin:20px auto 0;font-size:16px}
 </style>
 </head>
 <body>
@@ -203,28 +215,46 @@ footer{text-align:center;display:block;padding:30px 0 34px;margin-top:30px}
 <p class="lead">Ton savoir installé dans une IA, prêt à vendre.</p>
 <div class="idf"><input id="pn" maxlength="24" placeholder="Ton prénom" autocomplete="given-name"><input id="mt" maxlength="40" placeholder="Ton métier"></div>
 
-<div class="cardw"><div class="card3d"><div class="idc pc" id="bc">
-<div class="pc-top"><span class="pc-brand"><b>Atelier Skills</b><em>Carnet d'apprenti</em></span><img class="pc-logo" src="logo-opi.png" alt="One Person Intelligence"></div>
-<div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><defs><linearGradient id="chg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a8"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#a5741c"/></linearGradient></defs><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg)" stroke="#8a5d12"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="chg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a8"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#a5741c"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#e9c262"/><stop offset="1" stop-color="#a87a1c"/></linearGradient></defs></svg>
+<p class="ask">Choisis ta carte</p>
+<div class="cards">
+<button class="cardbtn" type="button" data-go="p1"><div class="card3d"><div class="idc pc " data-card>
+<div class="pc-top"><span class="pc-brand"><b>PDF → Skill</b><em>J'ai déjà un guide PDF</em></span><img class="pc-logo" src="logo-opi.png" alt=""></div>
+<div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg)" stroke="#8a5d12"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg>
 <svg class="pc-nfc" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19"/></svg></div>
-<span class="st" id="st">BRONZE · NON ACTIVÉE</span>
-<div class="pc-num" id="num">AS •••• •••• ••••</div>
-<div class="pc-prog"><div class="pc-bar"><i id="bar"></i></div><span>Solde : <b id="sol">0 transformation</b></span></div>
+<span class="st" data-st>BRONZE · NON ACTIVÉE</span>
+<div class="pc-num" data-num>AS •••• •••• ••••</div>
+<div class="pc-prog"><div class="pc-bar"><i data-bar></i></div><span>Solde : <b data-sol>0 transformation</b></span></div>
 <div class="pc-bot">
-<div><small>Titulaire</small><b class="pc-name" id="nm">TON PRÉNOM</b><span class="pc-met" id="me">Ton métier</span></div>
-<div class="pc-r"><small>Depuis</small><b id="dt">—</b></div>
+<div><small>Titulaire</small><b class="pc-name" data-nm>TON PRÉNOM</b><span class="pc-met" data-me>Ton métier</span></div>
+<div class="pc-r"><small>Depuis</small><b data-dt>—</b></div>
 <div class="pc-mc" aria-hidden="true"><i></i><i></i></div>
 </div>
 <div class="shine"></div>
-</div></div></div>
-
-<p class="ask">Que veux-tu faire ?</p>
-<nav class="choices">
-<button class="ch" type="button" data-go="p1"><span class="chi">📄</span><span class="cht"><b>Transformer mon PDF en skill</b><small>J'ai déjà un guide · 2 000 FCFA</small></span><i>›</i></button>
-<button class="ch" type="button" data-go="p2"><span class="chi">✍️</span><span class="cht"><b>Créer mon skill sans PDF</b><small>10 questions simples · 2 000 FCFA</small></span><i>›</i></button>
-<button class="ch gold" type="button" data-go="formation"><span class="chi">🎓</span><span class="cht"><b>Apprendre à créer mes skills</b><small>Formation complète · 9 900 FCFA</small></span><i>›</i></button>
-<button class="ch ghost" type="button" data-go="code"><span class="chi">🔑</span><span class="cht"><b>J'ai mon code d'activation</b><small>Activer ma carte</small></span><i>›</i></button>
-</nav>
+</div></div>
+<span class="cap"><b>Transformer mon PDF en skill</b><span>Touche la carte · <strong>2 000 FCFA</strong> l'active</span></span></button>
+<button class="cardbtn" type="button" data-go="p2"><div class="card3d"><div class="idc pc v2" data-card>
+<div class="pc-top"><span class="pc-brand"><b>Premier Skill</b><em>Je pars de zéro</em></span><img class="pc-logo" src="logo-opi.png" alt=""></div>
+<div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg)" stroke="#8a5d12"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg>
+<svg class="pc-nfc" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19"/></svg></div>
+<span class="st" data-st>BRONZE · NON ACTIVÉE</span>
+<div class="pc-num" data-num>AS •••• •••• ••••</div>
+<div class="pc-prog"><div class="pc-bar"><i data-bar></i></div><span>Solde : <b data-sol>0 transformation</b></span></div>
+<div class="pc-bot">
+<div><small>Titulaire</small><b class="pc-name" data-nm>TON PRÉNOM</b><span class="pc-met" data-me>Ton métier</span></div>
+<div class="pc-r"><small>Depuis</small><b data-dt>—</b></div>
+<div class="pc-mc" aria-hidden="true"><i></i><i></i></div>
+</div>
+<div class="shine"></div>
+</div></div>
+<span class="cap"><b>Créer mon skill sans PDF</b><span>10 questions · <strong>2 000 FCFA</strong> l'active</span></span></button>
+</div>
+<p class="ask">Ou apprends à tout faire toi-même</p>
+<button class="crest" type="button" data-go="formation">
+<svg class="crs" viewBox="0 0 120 140" aria-hidden="true"><path d="M60 4 112 20v44c0 34-22 58-52 72C30 122 8 98 8 64V20z" fill="url(#gold)" stroke="#7a5510" stroke-width="2"/><path d="M60 14 102 27v37c0 28-18 48-42 60-24-12-42-32-42-60V27z" fill="#14204a"/><path d="M60 46 94 60 60 74 26 60z" fill="url(#gold)"/><path d="M40 66v14c0 6 9 11 20 11s20-5 20-11V66l-20 8z" fill="url(#gold)"/><path d="M90 62v20" stroke="#e9c262" stroke-width="3"/><circle cx="90" cy="85" r="4" fill="#e9c262"/></svg>
+<span class="crt"><em>FORMATION</em><b>Atelier Skills</b><span>10 leçons · 7 bonus · diplôme à la fin</span><strong>9 900 FCFA <i>›</i></strong></span>
+</button>
+<button class="lnk mid" type="button" data-go="code">🔑 J'ai déjà mon code d'activation</button>
 <p class="help1">Besoin d'aide ? <a class="wl" data-w="Bonjour, j'ai besoin d'aide sur onepersonintelligence.com" href="#">Écris-nous sur WhatsApp</a></p>
 </main>
 
@@ -321,12 +351,13 @@ const wa=t=>`https://wa.me/${WA}?text=`+encodeURIComponent(t+(PARRAIN?` (Parrain
 /* ---------- carte ---------- */
 const hash=t=>{let h=2166136261;for(const c of t.toLowerCase())h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
 const D=new Date(),DT=String(D.getMonth()+1).padStart(2,"0")+"/"+String(D.getFullYear()).slice(2);
-function carte(){const n=me(),m=met();$("nm").textContent=n||"TON PRÉNOM";$("me").textContent=m||"Ton métier";$("dt").textContent=DT;$("bar").style.width=Math.min(100,C.solde*25)+"%";
- if(n){const v=hash(n);$("num").textContent=`AS ${new Date().getFullYear()} ${1000+v%9000} ${1000+Math.floor(v/9000)%9000}`}else $("num").textContent=`AS ${new Date().getFullYear()} •••• ••••`;
- const on=C.codes.length>0;$("st").textContent=on?"✓ BRONZE · ACTIVÉE":"BRONZE · NON ACTIVÉE";$("bc").classList.toggle("on",on);
- $("sol").textContent=`${C.solde} transformation${C.solde>1?"s":""}`;
+const Q$=(sel,f)=>document.querySelectorAll(sel).forEach(f);
+function carte(){const n=me(),m=met(),on=C.codes.length>0;Q$("[data-nm]",e=>e.textContent=n||"TON PRÉNOM");Q$("[data-me]",e=>e.textContent=m||"Ton métier");Q$("[data-dt]",e=>e.textContent=DT);Q$("[data-bar]",e=>e.style.width=Math.min(100,C.solde*25)+"%");
+ Q$("[data-num]",(e,i)=>{if(n){const v=hash(n+(i?"#2":""));e.textContent=`AS ${D.getFullYear()} ${1000+v%9000} ${1000+Math.floor(v/9000)%9000}`}else e.textContent=`AS ${D.getFullYear()} •••• ••••`});
+ Q$("[data-st]",e=>e.textContent=on?"✓ BRONZE · ACTIVÉE":"BRONZE · NON ACTIVÉE");Q$("[data-card]",e=>e.classList.toggle("on",on));
+ Q$("[data-sol]",e=>e.textContent=`${C.solde} transformation${C.solde>1?"s":""}`);
  if(!$("qa").value&&qi===0&&m){$("qa").value=m}}
-const wr=$("bc").parentElement;if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&matchMedia("(hover:hover)").matches){wr.addEventListener("mousemove",e=>{const r=wr.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;$("bc").style.transform=`rotateY(${px*16}deg) rotateX(${-py*12}deg)`});wr.addEventListener("mouseleave",()=>{$("bc").style.transform=""})}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&matchMedia("(hover:hover)").matches)Q$(".cardbtn",wr=>{const cd=wr.querySelector(".pc");wr.addEventListener("mousemove",e=>{const r=wr.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;cd.style.transform=`rotateY(${px*14}deg) rotateX(${-py*10}deg)`});wr.addEventListener("mouseleave",()=>{cd.style.transform=""})});
 const qn=clean(Q.get("prenom")||Q.get("p")).slice(0,24),qm=clean(Q.get("metier")||Q.get("m")).slice(0,40);
 if(qn){$("pn").value=qn.charAt(0).toUpperCase()+qn.slice(1);$("wel").textContent=`Bienvenue, ${$("pn").value} : ta carte t'attend.`;$("wel").classList.add("on");document.title=`${$("pn").value}, ta carte t'attend · Atelier Skills`}
 if(qm)$("mt").value=qm;
