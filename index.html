@@ -262,6 +262,24 @@ code{font:500 .92em var(--m);color:var(--or2)}
 .trl{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:8px}
 .trl li{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);font:600 15px var(--b);animation:rise .35s var(--d) both;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(prefers-reduced-motion:reduce){.cards:before,.crest:before{animation:none}}
+.fcode{display:flex;flex-direction:column;gap:10px;margin-top:8px;padding:18px;border-radius:18px;border:1px solid rgba(240,197,92,.35);background:rgba(240,197,92,.05)}
+.fcode b{font:700 18px var(--d)}.fcode .cdr{margin:0}
+@media(min-width:1000px){
+ .w{max-width:1180px}
+ #home h1{font-size:66px;max-width:920px}#home .lead{max-width:760px}#home .idf{max-width:760px}
+ .cards{flex-direction:row;align-items:flex-start;gap:44px}.cardbtn{flex:1}.cardbtn .card3d{width:min(100%,520px)}
+ .crest{max-width:780px;margin:0 auto}.cardnote{max-width:760px;margin-left:auto;margin-right:auto}
+ #p1,#p2{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:28px;align-items:start}
+ #p1>.back,#p1>h2,#p2>.back,#p2>h2{grid-column:1/-1;justify-self:start}
+ #p1>.pan,#p2>.pan{position:sticky;top:20px;margin:0}
+ #p1:not(:has(.out:not([hidden])))>.pan,#p2:not(:has(.out:not([hidden])))>.pan{grid-column:1/-1;max-width:640px;position:static}
+ .strip figure{flex-basis:31%}
+ #formation .pan{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;align-items:start;max-width:1060px}
+ #formation .pan>*{grid-column:1}#formation .cert{grid-column:2;grid-row:1/span 6}
+ #code .pan,#code h2{max-width:640px}
+ #guide .pan{max-width:1060px}
+ .ask{font-size:24px;margin-top:30px}
+}
 </style>
 </head>
 <body>
@@ -316,6 +334,7 @@ code{font:500 .92em var(--m);color:var(--or2)}
 <span class="crt"><em>FORMATION</em><b>Atelier Skills</b><span>10 leçons · 7 bonus · diplôme à la fin</span><strong>9 900 FCFA <i>›</i></strong></span>
 </button>
 <button class="lnk mid" type="button" data-go="code">🔑 J'ai déjà mon code d'activation</button>
+<button class="lnk mid" type="button" id="goF">🎓 Déjà inscrit à la formation ? Entrer avec mon code</button>
 <p class="help1">Besoin d'aide ? <a class="wl" data-w="Bonjour, j'ai besoin d'aide sur onepersonintelligence.com" href="#">Écris-nous sur WhatsApp</a></p>
 </main>
 
@@ -360,6 +379,7 @@ code{font:500 .92em var(--m);color:var(--or2)}
 <figure class="cert"><img src="certificat-apercu.jpg" alt="Aperçu flouté du diplôme"><span>🔒 Débloqué à la fin des 10 leçons</span></figure>
 <a class="btn wab" id="l1" target="_blank" rel="noopener" href="#">💬 Recevoir la leçon 1 gratuite</a>
 <a class="btn by" target="_blank" rel="noopener" href="https://skillpub.mymaketou.shop/products/atelier-skills-cree-et-vends-tes-skills-claude">Rejoindre la formation · 9 900 FCFA</a>
+<div class="fcode" id="fcode"><b>🎓 Tu as déjà ton code d'accès ?</b><span class="mini">Tu l'as reçu dans le PDF Maketou après ton paiement (il commence par ATELIER-).</span><div class="cdr"><input id="fc" placeholder="ATELIER-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="ab" type="button" id="fcb">Entrer</button></div><a class="btn" id="fopen" href="/atelier-skills/" hidden>Ouvrir ma formation →</a><p class="msg" id="m5"></p></div>
 </div>
 </section>
 
@@ -576,6 +596,15 @@ function guideHTML(){const nm=S?S.title:"ton skill",sl=S?S.slug:"mon-skill",cap=
 /* ---------- restauration ---------- */
 (()=>{const id=LS.g("opi-id",null);if(!qn&&id&&id.pn)$("pn").value=id.pn;if(!qm&&id&&id.mt)$("mt").value=id.mt;
  try{const s=JSON.parse(localStorage.getItem("opi-s")||"null");if(s&&s.chapters&&s.examples){S=s;render();scrollTo(0,0)}}catch(e){}})();
+
+/* ---------- accès formation ---------- */
+(()=>{const fc=LS.g("as-code","");if(fc){$("fopen").hidden=false;$("m5").textContent="Ta formation est déjà ouverte sur cet appareil."}
+ $("fcb").onclick=()=>{const c=($("fc").value||"").trim().toUpperCase().replace(/\s+/g,"");
+  if(!c){$("m5").textContent="Entre ton code d'accès.";return}
+  if(!/^ATELIER-[A-Z0-9]{4,}$/.test(c)){$("m5").textContent="Ce code ne ressemble pas à un code de formation (ATELIER-…). Le code de ta carte (OPI-…) se tape dans « J'ai mon code d'activation ».";return}
+  location.href="/atelier-skills/?code="+encodeURIComponent(c)};
+ $("fc").addEventListener("keydown",e=>{if(e.key==="Enter")$("fcb").click()});
+ $("goF").onclick=()=>{go("formation");setTimeout(()=>{$("fcode").scrollIntoView({block:"center"});$("fc").focus()},60)}})();
 story($("gview"));
 $("pn").addEventListener("change",save);
 carte(true);$("mt").addEventListener("change",save);
