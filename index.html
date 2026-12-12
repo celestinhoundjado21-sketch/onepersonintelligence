@@ -112,7 +112,7 @@ h1{font:800 clamp(36px,7vw,54px)/1.04 var(--d);letter-spacing:-.02em;margin:6px 
 .qhd{display:flex;align-items:center;gap:12px;font:600 14px var(--m);color:var(--or)}
 .qbar{flex:1;height:9px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.qbar i{display:block;height:100%;width:10%;background:linear-gradient(90deg,#ff7a1a,#ffb37a);transition:width .25s}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{padding:9px 16px;border-radius:30px;border:1px solid rgba(255,179,122,.25);background:rgba(255,122,26,.08);color:var(--or2);font:600 14.5px var(--d);cursor:pointer}
-.qnav{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}.qnav>*{white-space:nowrap;padding:0 10px}
+.qnav{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
 .gpan{align-items:stretch}
 .gbar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.gbar i{height:6px;border-radius:6px;background:rgba(255,255,255,.12)}.gbar i.on{background:var(--or)}
 .ph{width:min(76%,300px);margin:8px auto;border-radius:44px;background:#05060a;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
@@ -131,7 +131,7 @@ h1{font:800 clamp(36px,7vw,54px)/1.04 var(--d);letter-spacing:-.02em;margin:6px 
 .gtabs button{min-height:54px;border-radius:30px;border:0;background:none;color:var(--mut);font:700 16px var(--d);cursor:pointer}.gtabs .on{background:linear-gradient(90deg,#ff7a1a,#ff9a3d);color:#fff}
 .gk{font:600 14px var(--m);font-style:normal;letter-spacing:.12em;color:var(--or)}
 #gt{font-size:21px;margin:0}
-.gnav{display:flex;gap:8px}.gnav>*{width:auto;flex:1;min-height:52px;padding:0 8px;font-size:15px;white-space:nowrap;box-shadow:none}
+.gnav{display:flex;gap:10px}.gnav>*{width:auto;flex:1}
 .gl{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
 .gl li{display:flex;align-items:center;gap:14px;border-radius:16px;border:1px solid var(--line);padding:14px 16px;font:600 16px var(--d);color:var(--mut);cursor:pointer}
 .gl li i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-style:normal;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
@@ -149,169 +149,158 @@ h1{font:800 clamp(36px,7vw,54px)/1.04 var(--d);letter-spacing:-.02em;margin:6px 
 footer{display:flex;flex-direction:column;gap:6px;padding:26px 0 40px;margin-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 @media(max-width:520px){.g4{grid-template-columns:1fr 1fr}.sc b{font-size:16.5px}.sc span{font-size:14px}.row2{grid-template-columns:1fr 1fr}.les{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.top{padding:22px 0 4px}
+#home h1{margin-top:14px}
+.lead{margin-bottom:18px}
+.cardw{display:flex;justify-content:center;margin:22px 0 8px}
+.card3d{width:min(100%,460px);perspective:1000px;container-type:inline-size}
+.idc{position:relative;overflow:hidden;border-radius:22px;color:#fff}
+.pc{aspect-ratio:1.586;display:flex;flex-direction:column;gap:2.6cqw;container-type:inline-size;padding:5.5cqw 6cqw;border:1px solid rgba(255,220,180,.28);
+ background:radial-gradient(130% 110% at 100% 0%,rgba(255,206,150,.55),rgba(255,206,150,0) 55%),radial-gradient(90% 90% at 0% 100%,rgba(40,14,4,.7),transparent 60%),linear-gradient(135deg,#4a220c,#8a4a22 40%,#b8743f 62%,#6e3415);
+ box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.3);transform-style:preserve-3d;transition:transform .15s ease-out}
+.pc.on{background:radial-gradient(130% 110% at 100% 0%,rgba(255,226,180,.7),rgba(255,226,180,0) 55%),radial-gradient(90% 90% at 0% 100%,rgba(60,22,6,.55),transparent 60%),linear-gradient(135deg,#6b3416,#b06a35 40%,#e0a26a 62%,#8a4a22)}
+.pc:before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 9px);pointer-events:none}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start}
+.pc-brand b{display:block;font:700 5.2cqw/1 var(--d);letter-spacing:-.01em;text-shadow:0 1px 0 rgba(0,0,0,.35)}.pc-brand em{font:600 2.6cqw var(--m);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.pc-logo{width:11cqw;height:11cqw;border-radius:2.6cqw;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.pc-mid{display:flex;align-items:center;gap:3cqw;margin-top:1cqw}.pc-chip{width:13cqw}.pc-nfc{width:6.5cqw}
+.pc-num{font:600 5.4cqw/1 var(--m);letter-spacing:.12em;color:#fff6ec;text-shadow:0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(255,255,255,.2)}
+.pc-prog{display:flex;align-items:center;gap:3cqw;font:500 2.8cqw var(--b);color:rgba(255,255,255,.85)}.pc-prog b{color:#ffe2b8}
+.pc-bar{flex:1;height:1.4cqw;border-radius:1cqw;background:rgba(40,14,4,.4);overflow:hidden}.pc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0c55c,#fff0c8)}
+.pc-bot{margin-top:auto;display:grid;grid-template-columns:1fr auto auto;gap:4cqw;align-items:end}
+.pc-bot small{display:block;font:600 2.3cqw var(--m);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.pc-name{display:block;font:600 4.6cqw/1.1 var(--m);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(255,255,255,.2)}
+.pc-met{font:600 2.9cqw var(--b);color:#ffe2b8}.pc-r b{font:600 3cqw var(--m)}
+.pc-mc{display:flex}.pc-mc i{width:9cqw;height:9cqw;border-radius:50%;background:#e8a35f;opacity:.95}.pc-mc i+i{margin-left:-3.6cqw;background:#f6d98a;mix-blend-mode:screen}
+.st{position:absolute;right:6cqw;top:19cqw;font:700 2.5cqw var(--m);letter-spacing:.14em;padding:1.2cqw 2.4cqw;border-radius:9cqw;background:rgba(36,14,4,.78);color:#ffe2b8;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pc.on .st{background:#1f8a4a;color:#fff}
+.shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.2) 45%,transparent 60%);transform:translateX(-100%);animation:sh 5s ease-in-out 1s infinite;pointer-events:none}
+.ask{font:700 20px var(--d);margin:22px 0 12px}
+.choices{display:flex;flex-direction:column;gap:12px}
+.ch{display:flex;align-items:center;gap:14px;width:100%;min-height:78px;padding:14px 16px;border-radius:20px;border:0;background:linear-gradient(90deg,#ff7a1a,#ff9a3d);color:#fff;text-align:left;cursor:pointer;box-shadow:0 12px 30px rgba(255,122,26,.25);font-family:var(--b)}
+.ch .chi{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:24px}
+.ch .cht{flex:1;display:flex;flex-direction:column}.ch b{font:800 17.5px/1.2 var(--d)}.ch small{font-size:14px;opacity:.9;margin-top:2px}
+.ch>i{font-style:normal;font-size:30px;line-height:1;opacity:.85}
+.ch.gold{background:var(--gold);color:#241a02;box-shadow:0 10px 26px rgba(240,197,92,.2)}.ch.gold .chi{background:rgba(0,0,0,.08)}
+.ch.ghost{background:rgba(255,255,255,.04);border:1px solid var(--line);box-shadow:none}.ch.ghost .chi{background:rgba(255,122,26,.15)}
+.help1{text-align:center;color:var(--mut);font-size:15px;margin:20px 0 0}
+.view{padding:4px 0 10px}.view h2{font:800 clamp(26px,6vw,34px)/1.15 var(--d);margin:10px 0 16px}
+.back{background:none;border:0;color:var(--or2);font:700 16px var(--d);padding:10px 0;cursor:pointer}
+.lnk{background:none;border:0;color:var(--or2);font:600 15px var(--b);padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.out{border-radius:24px;background:var(--pan);border:1px solid var(--line);padding:22px;min-height:0}
+.out .cdr{margin:0}
+footer{text-align:center;display:block;padding:30px 0 34px;margin-top:30px}
 </style>
 </head>
 <body>
 <div class="w">
-<header class="top">
-<a class="brand" href="/"><i></i>ONE PERSON INTELLIGENCE</a>
-<nav class="nv"><a href="#carte">Ma carte</a><a href="#p1">Transformer un PDF</a><a href="#p2">Partir de zéro</a><a href="#guide">Guide illustré</a><a href="#formation">Formation</a><a href="#parrainage">Parrainage</a><a href="/atelier-skills/" class="nvc">J'ai mon code</a></nav>
-</header>
+<header class="top"><a class="brand" href="/"><i></i>ONE PERSON INTELLIGENCE</a></header>
 
-<section class="hero">
+<!-- ACCUEIL -->
+<main id="home" class="view">
 <p class="wel" id="wel"></p>
 <h1>Arrête de lire des guides.<br>Crée <span class="grad">l'outil qui travaille à ta place</span>.</h1>
-<p class="lead">Un skill, c'est ton savoir installé dans une IA : ton client pose sa question, l'outil exécute ta méthode pour lui. <b>Tu peux le vendre, au lieu de vendre un fichier que personne ne lit.</b></p>
-<div class="idf"><input id="pn" maxlength="24" placeholder="Ton prénom" autocomplete="given-name"><input id="mt" maxlength="40" placeholder="Ton métier (ex. : couturière)"></div>
-<p class="note">Ton prénom et ton métier apparaissent sur ta carte d'apprenti, juste en dessous.</p>
-<div class="g4">
-<div class="sc"><i>1</i><b>Choisis ton parcours</b><span>Tu as un guide PDF, ou tu pars de zéro avec 10 questions simples.</span></div>
-<div class="sc"><i>2</i><b>Vois ton aperçu</b><span>Ton skill se génère devant toi, en aperçu verrouillé, avant tout paiement.</span></div>
-<div class="sc"><i>3</i><b>Active ta carte</b><span>2 000 FCFA sur Maketou, dans un nouvel onglet, en toute sécurité.</span></div>
-<div class="sc"><i>4</i><b>Télécharge ton pack</b><span>Retourne dans l'outil et télécharge ton pack complet, en toute autonomie, ici même.</span></div>
+<p class="lead">Ton savoir installé dans une IA, prêt à vendre.</p>
+<div class="idf"><input id="pn" maxlength="24" placeholder="Ton prénom" autocomplete="given-name"><input id="mt" maxlength="40" placeholder="Ton métier"></div>
+
+<div class="cardw"><div class="card3d"><div class="idc pc" id="bc">
+<div class="pc-top"><span class="pc-brand"><b>Atelier Skills</b><em>Carnet d'apprenti</em></span><img class="pc-logo" src="logo-opi.png" alt="One Person Intelligence"></div>
+<div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><defs><linearGradient id="chg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a8"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#a5741c"/></linearGradient></defs><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg)" stroke="#8a5d12"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg>
+<svg class="pc-nfc" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19"/></svg></div>
+<span class="st" id="st">BRONZE · NON ACTIVÉE</span>
+<div class="pc-num" id="num">AS •••• •••• ••••</div>
+<div class="pc-prog"><div class="pc-bar"><i id="bar"></i></div><span>Solde : <b id="sol">0 transformation</b></span></div>
+<div class="pc-bot">
+<div><small>Titulaire</small><b class="pc-name" id="nm">TON PRÉNOM</b><span class="pc-met" id="me">Ton métier</span></div>
+<div class="pc-r"><small>Depuis</small><b id="dt">—</b></div>
+<div class="pc-mc" aria-hidden="true"><i></i><i></i></div>
 </div>
-<p class="note">Tu avances en autonomie du début à la fin. <a href="#" class="wl" data-w="J'ai besoin d'aide avec l'outil">Besoin d'aide ? Écris-nous sur WhatsApp</a> : on te débloque.</p>
-</section>
+<div class="shine"></div>
+</div></div></div>
 
-<section class="sec" id="choix">
-<h2>Tu as déjà un guide PDF, ou tu pars de zéro ?</h2>
-<p class="lead2">Choisis ton parcours. Dans les deux cas, tu obtiens un skill prêt à vendre, avec le guide d'installation illustré pour tes acheteurs et l'assistance WhatsApp si tu bloques.</p>
-<div class="offer hot"><span class="rib">★ LE PLUS RAPIDE</span><em>PARCOURS 1 · J'AI DÉJÀ UN GUIDE</em><h3>Transformer mon guide PDF en skill</h3><p>Tu importes ton guide PDF, il se transforme en skill prêt à vendre. Ton savoir travaille, tes clients n'ont plus rien à lire.</p><div class="px">2 000 FCFA <small>/ guide</small></div><p class="mini">Ces 2 000 FCFA activent ta carte d'apprenti et débloquent 1 transformation complète.</p><a class="btn" href="#p1">Transformer mon PDF ↓</a></div>
-<div class="offer"><em>PARCOURS 2 · JE PARS DE ZÉRO</em><h3>Créer mon premier skill, sans guide</h3><p>Pas de PDF ? Réponds à 10 questions simples sur ton métier ou ton idée. L'outil génère ton premier skill à partir de tes réponses.</p><div class="px">2 000 FCFA <small>/ premier skill</small></div><p class="mini">Même carte, même prix : tu vois ton skill avant de payer, tu l'actives pour le récupérer et le vendre.</p><a class="btn" href="#p2">Répondre aux 10 questions ↓</a></div>
-<div class="offer gold"><h3>Tu veux apprendre à créer tous tes skills toi-même ?</h3><p>Atelier Skills, la formation complète : 10 leçons vidéo de 3 à 5 minutes, 1 exercice par leçon, 7 bonus dans le coffret d'atelier, et ton diplôme débloqué à la fin. Leçon 1 gratuite sur WhatsApp.</p><div class="px gd">9 900 FCFA</div><a class="btn by" href="#formation">Voir la formation ↓</a></div>
-</section>
+<p class="ask">Que veux-tu faire ?</p>
+<nav class="choices">
+<button class="ch" type="button" data-go="p1"><span class="chi">📄</span><span class="cht"><b>Transformer mon PDF en skill</b><small>J'ai déjà un guide · 2 000 FCFA</small></span><i>›</i></button>
+<button class="ch" type="button" data-go="p2"><span class="chi">✍️</span><span class="cht"><b>Créer mon skill sans PDF</b><small>10 questions simples · 2 000 FCFA</small></span><i>›</i></button>
+<button class="ch gold" type="button" data-go="formation"><span class="chi">🎓</span><span class="cht"><b>Apprendre à créer mes skills</b><small>Formation complète · 9 900 FCFA</small></span><i>›</i></button>
+<button class="ch ghost" type="button" data-go="code"><span class="chi">🔑</span><span class="cht"><b>J'ai mon code d'activation</b><small>Activer ma carte</small></span><i>›</i></button>
+</nav>
+<p class="help1">Besoin d'aide ? <a class="wl" data-w="Bonjour, j'ai besoin d'aide sur onepersonintelligence.com" href="#">Écris-nous sur WhatsApp</a></p>
+</main>
 
-<section class="sec" id="carte">
-<div class="cbox">
-<div class="cw"><div class="bc" id="bc">
-<div class="bc-t"><div><b>Atelier Skills</b><em>CARNET D'APPRENTI</em></div><span class="bc-st" id="st">🔒 BRONZE · NON ACTIVÉE</span></div>
-<div class="bc-chip"></div>
-<div class="bc-num" id="num">AS 2026 •••• ••••</div>
-<div class="bc-b"><div><b class="bc-nm" id="nm">TON PRÉNOM</b><span class="bc-me" id="me">Ton métier</span></div><img src="logo-opi.png" alt="One Person Intelligence"></div>
-<div class="bc-l"><span><i class="d1"></i>BRONZE → <i class="d2"></i>ARGENT → <i class="d3"></i>OR + certificat</span><span>Solde <b id="sol">0 transformation</b></span></div>
-<div class="bc-sh"></div>
-</div></div>
-<a class="btn act" id="act" target="_blank" rel="noopener" href="https://skillpub.mymaketou.shop/products/activation-de-ta-carte-dapprenti-1-transformation-pdf-en-skill/checkout">Activer ma carte · 2 000 FCFA</a>
-<div class="cdr"><input id="cd" placeholder="Mon code" autocomplete="off" autocapitalize="characters"><button class="ab" type="button" id="cdb">Valider</button></div>
-<p class="msg" id="m3"></p>
-<p class="mini">Le paiement se fait sur Maketou, dans un nouvel onglet : tu reçois ton code, tu l'entres ici et ta carte s'active. Retourne ensuite dans l'outil pour télécharger ton pack. Le crédit de ta carte s'utilise dans l'atelier One Person Intelligence.</p>
-<h2>Ta carte existe déjà.<br>Elle attend d'être activée.</h2>
-<p class="lead2">Elle porte ton prénom et ton numéro de carte, mais tant qu'elle est verrouillée, elle ne donne rien. <b>Tu l'actives, elle s'ouvre. C'est comme ça qu'on entre dans le business des skills.</b></p>
-<ol class="num3">
-<li><b>Activation : 2 000 FCFA</b>Ta carte passe <strong>ACTIVÉE</strong> et débloque <strong>1 transformation PDF en skill</strong>, le pack prêt à vendre, le guide d'installation illustré et l'assistance WhatsApp si tu bloques.</li>
-<li><b>Recharge quand tu veux vendre plus</b>Chaque nouveau guide se recharge sur ta carte : <strong>2 000 FCFA par guide</strong>. Ton solde de transformations reste visible sur ta carte.</li>
-<li><b>Parrainage : 5 activations = formation offerte</b>Tu invites quelqu'un : il reçoit sa propre carte, et tu avances d'un pas <strong>quand il paie son activation</strong>. À 5 filleuls activés, la formation à 9 900 FCFA t'est offerte.</li>
-</ol>
-<div class="pills"><span class="pb">Bronze · Apprenti</span><i>→</i><span class="ps">Argent · Compagnon</span><i>→</i><span class="po">Or · Maître artisan</span></div>
-<p class="mini">Apprenti quand ta carte s'active, Compagnon pendant la formation, Maître artisan quand ton diplôme se débloque à la fin. Les premiers membres gardent le statut de fondateur sur leur carte.</p>
-</div>
-</section>
-
-<section class="sec" id="p1">
-<span class="tag">PARCOURS 1 · J'AI UN PDF</span>
-<h2 class="hl">Transformer mon guide PDF en skill</h2>
-<p class="lead2"><b>2 000 FCFA activent ta carte et débloquent 1 transformation.</b> Tu importes ton PDF, la transformation se fait automatiquement, tu récupères ton skill prêt à vendre avec le guide d'installation illustré et l'assistance WhatsApp si tu es bloqué. Ensuite, chaque guide supplémentaire se recharge sur ta carte.</p>
-<h2>Importe ton PDF</h2>
-<p class="lead2">Dépose ton guide, donne un nom à ton skill, appuie sur Transformer. C'est tout.</p>
+<!-- PARCOURS 1 -->
+<section id="p1" class="view" hidden>
+<button class="back" type="button">← Retour</button>
+<h2>Transformer mon PDF en skill</h2>
 <div class="pan">
-<h3>1 · Ton guide PDF</h3>
-<p class="mini">PDF texte de préférence (exporté depuis Word, Canva, Google Docs…). Les PDF scannés en image ne contiennent pas de texte à extraire.</p>
-<label class="drop"><input type="file" id="pdf" accept="application/pdf"><span class="dic">📄</span><b id="dropT">Glisse ton PDF ici</b><span id="dropS">ou touche pour le choisir sur ton appareil</span></label>
-<div class="sep"><span>pas de PDF sous la main ?</span></div>
-<button class="ab" type="button" id="ex1">Essayer avec un guide d'exemple (recettes)</button>
-<label class="lab">Nom du skill <small>· celui que tes acheteurs verront</small><input id="sn" maxlength="60" placeholder="Ex. : Cuisine du soir"></label>
-<div class="row2"><label class="lab">Secteur<select id="sec"><option>Cuisine &amp; restauration</option><option>Couture &amp; mode</option><option>Élevage &amp; agriculture</option><option>Beauté &amp; coiffure</option><option>Commerce &amp; vente</option><option>Éducation</option><option>Sport &amp; bien-être</option><option>Marketing digital</option><option>Autre</option></select></label>
-<label class="lab">Prix de vente (FCFA)<input id="pxv" inputmode="numeric" value="4900"></label></div>
-<label class="lab">La promesse <small>· le résultat concret pour l'acheteur</small><textarea id="pr" rows="3" maxlength="160" placeholder="Ex. : Trouver en quelques secondes quoi cuisiner avec les ingrédients que tu as déjà, sans relire 100 pages."></textarea></label>
+<label class="drop"><input type="file" id="pdf" accept="application/pdf"><span class="dic">📄</span><b id="dropT">Choisis ton guide PDF</b><span id="dropS">Il reste sur ton téléphone</span></label>
+<label class="lab">Nom du skill<input id="sn" maxlength="60" placeholder="Ex. : Cuisine du soir"></label>
+<label class="lab">Ce qu'il apporte à ton client <small>(facultatif)</small><textarea id="pr" rows="2" maxlength="160" placeholder="Ex. : Trouver quoi cuisiner ce soir avec ce qu'on a déjà"></textarea></label>
 <button class="btn" type="button" id="go1">⚡ Transformer en skill</button>
+<button class="lnk" type="button" id="ex1">Pas de PDF sous la main ? Essayer avec un exemple</button>
 <p class="msg" id="m1"></p>
 </div>
-<div class="pan">
-<h3>2 · Ton skill prêt à vendre</h3>
-<p class="mini">Aperçu en direct du pack généré. Tu pourras tout relire et ajuster avant de le mettre en vente.</p>
-<div class="out" id="o1"><div class="empty"><span>🛠️</span><b>Ton skill apparaîtra ici.</b>Importe un PDF ou lance l'exemple pour voir la transformation en action.</div></div>
-</div>
+<div class="out" id="o1" hidden></div>
 </section>
 
-<section class="sec" id="p2">
-<span class="tag">PARCOURS 2 · JE PARS DE ZÉRO</span>
-<h2 class="hl">Créer mon premier skill en 10 questions</h2>
-<p class="lead2">Pas de guide PDF ? Pas de problème. Réponds simplement, avec tes mots de tous les jours : <b>l'outil génère ton premier skill à partir de tes réponses</b>. Tu le vois en aperçu, puis <b>2 000 FCFA activent ta carte et débloquent le pack complet prêt à vendre</b>, avec le guide illustré et l'assistance WhatsApp.</p>
+<!-- PARCOURS 2 -->
+<section id="p2" class="view" hidden>
+<button class="back" type="button">← Retour</button>
+<h2>Créer mon skill sans PDF</h2>
 <div class="pan">
-<h3>Tes 10 réponses</h3>
-<p class="mini">Une question à la fois. Des phrases courtes suffisent : c'est ton savoir, pas un examen.</p>
 <div class="qhd"><span id="qn">Question 1 / 10</span><div class="qbar"><i id="qb"></i></div></div>
 <h3 id="qt"></h3><p class="mini" id="qh"></p>
 <textarea id="qa" rows="3" maxlength="400"></textarea>
 <div class="chips" id="chips"></div>
-<div class="qnav"><button class="ab" type="button" id="qp">← Précédent</button><button class="btn" type="button" id="qx">Continuer →</button></div>
-<div class="sep"><span>tu veux d'abord voir ce que ça donne ?</span></div>
-<button class="ab" type="button" id="ex2">Voir un exemple rempli (couturière)</button>
+<div class="qnav"><button class="ab" type="button" id="qp">← Retour</button><button class="btn" type="button" id="qx">Continuer →</button></div>
+<button class="lnk" type="button" id="ex2">Voir un exemple rempli (couturière)</button>
 <p class="msg" id="m2"></p>
 </div>
-<div class="pan">
-<h3>Ton premier skill</h3>
-<p class="mini">L'aperçu apparaît ici dès que tu as répondu aux 10 questions.</p>
-<div class="out" id="o2"><div class="empty"><span>🧭</span><b>Ton skill apparaîtra ici.</b>Commence par la question 1 : ton métier ou ton idée.</div></div>
-</div>
+<div class="out" id="o2" hidden></div>
 </section>
 
-<section class="sec" id="guide">
-<h2>Le guide d'installation illustré</h2>
-<p class="lead2">Inclus dans les deux parcours : tes acheteurs suivent les images, écran par écran, dans Claude ou ChatGPT. Téléchargeable en PDF, au nom de ton skill.</p>
-<div class="pan gpan">
-<div class="gbar" id="gbar"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="ph"><div class="phs"><div class="phh"><span>9:41</span><span>●●●○</span></div><div class="pha" id="pha"><b class="ava" id="ava">C</b><span id="app">Claude</span></div><div class="phb" id="phb"></div></div></div>
-<div class="gtabs"><button class="on" type="button" data-g="c">Installer dans Claude</button><button type="button" data-g="g">Installer dans ChatGPT</button></div>
-<em class="gk" id="gk"></em><h3 id="gt"></h3><p class="lead2" id="gd"></p>
-<div class="gnav"><button class="ab" type="button" id="gp">← Précédent</button><button class="ab" type="button" id="gpa">⏸ Pause</button><button class="btn" type="button" id="gn">Suivant →</button></div>
-<ol class="gl" id="gl"></ol>
-<div class="row2"><button class="btn by" type="button" id="gpdf">↓ Guide illustré en PDF</button><button class="ab" type="button" id="gweb">Guide illustré en page web</button></div>
-<p class="mini">Le guide contient les 10 écrans (5 pour Claude, 5 pour ChatGPT) au nom de ton skill : envoie-le à chaque acheteur avec le pack, ou vends le skill + guide comme un seul produit. Les écrans sont des illustrations fidèles des applications, pour que l'acheteur reconnaisse chaque bouton.</p>
-</div>
-<div class="help"><h3>Besoin d'aide ? Écris-nous sur WhatsApp</h3><p>Tu télécharges ton pack en toute autonomie, dans l'outil : personne n'a besoin d'intervenir. WhatsApp sert si tu es bloqué, par exemple pour installer ton skill : dis-nous à quelle étape tu coinces, on t'explique simplement et tu le fais tout de suite. Le bouton prépare ton message, avec le nom de ton skill et l'étape où tu es.</p><a class="btn wab wl" href="#" data-w="Je suis bloqué pour installer mon skill">Besoin d'aide ? Écris-nous sur WhatsApp</a></div>
-</section>
-
-<section class="sec" id="formation">
-<span class="tag ty">FORMATION</span>
-<h2 class="hl">Suivre la formation complète</h2>
-<p class="lead2">Atelier Skills : tu apprends à créer toi-même tes propres skills, même en partant de zéro, puis à les vendre dans n'importe quel secteur.</p>
+<!-- FORMATION -->
+<section id="formation" class="view" hidden>
+<button class="back" type="button">← Retour</button>
+<h2>Apprendre à créer mes skills</h2>
 <div class="pan">
-<h3>Arrête de lire des guides. Crée l'outil qui travaille à ta place.</h3>
-<p class="mini">10 leçons vidéo courtes, 1 exercice par leçon : tu avances en pratiquant, pas en regardant.</p>
-<div class="les" id="les"></div>
-<div class="cof"><b>Le coffret d'atelier · 7 bonus offerts</b><span>Sept bonus livrés avec la formation pour t'aider à créer, présenter et vendre tes skills sans partir d'une page blanche.</span></div>
-<div class="pills"><span class="pb">Bronze · Apprenti</span><i>→</i><span class="ps">Argent · Compagnon</span><i>→</i><span class="po">Or · Maître artisan</span></div>
-<p class="mini">Ta carte monte de grade au fil de la formation : apprenti au départ, compagnon en route, maître artisan à la fin.</p>
-<div class="cert"><img src="certificat-apercu.jpg" alt="Certificat de fin de formation Atelier Skills"><span>🔒 Débloqué à la fin des 10 leçons</span></div>
-<div class="lockb">🔒 Télécharger mon diplôme · débloqué à la fin des 10 leçons</div>
-<p class="mini c">C'est ton vrai diplôme, avec ton prénom et ton métier : il reste flouté tant qu'il n'est pas débloqué. Termine les 10 leçons et il devient net, prêt à télécharger.</p>
-</div>
-<div class="pan">
-<h3>Atelier Skills</h3><p class="mini">La formation complète, paiement unique, accès immédiat.</p>
 <div class="px gd">9 900 FCFA</div>
-<ul class="ck"><li>10 leçons vidéo de 3 à 5 minutes</li><li>1 exercice pratique par leçon</li><li>7 bonus dans le coffret d'atelier</li><li>Carte bronze → argent → or</li><li>Diplôme débloqué à la fin</li></ul>
-<p class="mini">Commence par la leçon 1 gratuite sur WhatsApp, puis rejoins l'Atelier quand tu es prêt. La formation t'apprend à créer et vendre tes outils : tes résultats dépendent de ton travail.</p>
-<a class="btn wab" id="l1" href="#" target="_blank" rel="noopener">💬 Recevoir la leçon 1 gratuite</a>
-<a class="btn by" href="https://skillpub.mymaketou.shop/products/atelier-skills-cree-et-vends-tes-skills-claude" target="_blank" rel="noopener">Rejoindre la formation · 9 900 FCFA ↗</a>
+<ul class="ck"><li>10 leçons de 3 à 5 minutes</li><li>1 exercice par leçon</li><li>7 bonus offerts</li><li>Ton diplôme à la fin</li></ul>
+<a class="btn wab" id="l1" target="_blank" rel="noopener" href="#">💬 Recevoir la leçon 1 gratuite</a>
+<a class="btn by" target="_blank" rel="noopener" href="https://skillpub.mymaketou.shop/products/atelier-skills-cree-et-vends-tes-skills-claude">Rejoindre la formation · 9 900 FCFA</a>
 </div>
 </section>
 
-<section class="sec" id="parrainage">
+<!-- CODE -->
+<section id="code" class="view" hidden>
+<button class="back" type="button">← Retour</button>
+<h2>Activer ma carte</h2>
 <div class="pan">
-<h2>Parraine, et la formation t'est offerte.</h2>
-<p class="lead2">Chaque personne que tu invites reçoit <b>sa propre carte d'apprenti à son nom</b>. Quand elle paie son activation de 2 000 FCFA, tu avances d'un pas. À 5 filleuls activés, la formation Atelier Skills à 9 900 FCFA t'est offerte.</p>
-<div class="sc"><i>1</i><b>Tu invites</b><span>Tu partages ton lien personnel : ton filleul voit sa carte bronze à son prénom, verrouillée, comme la tienne au départ.</span></div>
-<div class="sc"><i>2</i><b>Il active sa carte</b><span>Il transforme son PDF ou crée son premier skill depuis zéro, et paie ses 2 000 FCFA pour débloquer son pack prêt à vendre.</span></div>
-<div class="sc"><i>3</i><b>Tu avances d'un pas</b><span>Chaque activation payée compte. À 5 pas, la formation est à toi.</span></div>
-<div class="dots5"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
-<p class="lead2"><b>5 activations parrainées = formation offerte (9 900 FCFA).</b> Ton filleul peut ensuite parrainer à son tour, avec sa propre carte.</p>
-<button class="btn" type="button" id="cpl">Copier mon lien de parrainage</button>
+<p class="mini">Entre le code reçu après ton paiement.</p>
+<div class="cdr"><input id="cd" placeholder="Mon code" autocomplete="off" autocapitalize="characters"><button class="ab" type="button" id="cdb">Valider</button></div>
+<p class="msg" id="m3"></p>
+<a class="btn" id="act" target="_blank" rel="noopener" href="https://skillpub.mymaketou.shop/products/activation-de-ta-carte-dapprenti-1-transformation-pdf-en-skill/checkout">Pas encore de code ? Activer · 2 000 FCFA</a>
+<button class="lnk" type="button" id="cpl">Copier mon lien de parrainage · 5 activations = formation offerte</button>
 <p class="msg" id="m4"></p>
 </div>
 </section>
 
-<footer><span>One Person Intelligence · Transformateur PDF en Skill · Cotonou, Bénin</span><span>Ton PDF ne quitte jamais ton appareil : la transformation se fait dans ton navigateur.</span><span>Formation indépendante · Tes résultats dépendent de ton travail.</span></footer>
+<!-- GUIDE D'INSTALLATION -->
+<section id="guide" class="view" hidden>
+<button class="back" type="button">← Retour</button>
+<h2>Installer ton skill</h2>
+<div class="pan gpan">
+<div class="gtabs"><button type="button" class="on" data-g="c">Claude</button><button type="button" data-g="g">ChatGPT</button></div>
+<div class="gbar" id="gbar"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="ph"><div class="phs"><div class="phh"><span>9:41</span><span>●●●</span></div><div class="pha" id="pha"><span class="ava" id="ava">C</span><span id="app">Claude</span></div><div class="phb" id="phb"></div></div></div>
+<em class="gk" id="gk"></em><h3 id="gt"></h3><p class="mini" id="gd"></p>
+<div class="gnav"><button class="ab" type="button" id="gp">←</button><button class="ab" type="button" id="gpa">⏸ Pause</button><button class="btn" type="button" id="gn">Suivant →</button></div>
+<ul class="gl" id="gl" hidden></ul>
+<button class="lnk" type="button" id="gpdf">Télécharger ce guide en PDF</button><button class="lnk" type="button" id="gweb" hidden>web</button>
+</div>
+</section>
+
+<footer>One Person Intelligence · Cotonou, Bénin</footer>
 </div>
 <script>
 {
@@ -331,24 +320,34 @@ const me=()=>clean($("pn").value),met=()=>clean($("mt").value);
 const wa=t=>`https://wa.me/${WA}?text=`+encodeURIComponent(t+(PARRAIN?` (Parrain : ${PARRAIN})`:""));
 /* ---------- carte ---------- */
 const hash=t=>{let h=2166136261;for(const c of t.toLowerCase())h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
-function carte(){const n=me(),m=met();$("nm").textContent=n||"TON PRÉNOM";$("me").textContent=m||"Ton métier";
+const D=new Date(),DT=String(D.getMonth()+1).padStart(2,"0")+"/"+String(D.getFullYear()).slice(2);
+function carte(){const n=me(),m=met();$("nm").textContent=n||"TON PRÉNOM";$("me").textContent=m||"Ton métier";$("dt").textContent=DT;$("bar").style.width=Math.min(100,C.solde*25)+"%";
  if(n){const v=hash(n);$("num").textContent=`AS ${new Date().getFullYear()} ${1000+v%9000} ${1000+Math.floor(v/9000)%9000}`}else $("num").textContent=`AS ${new Date().getFullYear()} •••• ••••`;
- const on=C.codes.length>0;$("st").textContent=on?"✓ BRONZE · ACTIVÉE":"🔒 BRONZE · NON ACTIVÉE";$("bc").classList.toggle("on",on);
+ const on=C.codes.length>0;$("st").textContent=on?"✓ BRONZE · ACTIVÉE":"BRONZE · NON ACTIVÉE";$("bc").classList.toggle("on",on);
  $("sol").textContent=`${C.solde} transformation${C.solde>1?"s":""}`;
  if(!$("qa").value&&qi===0&&m){$("qa").value=m}}
+const wr=$("bc").parentElement;if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&matchMedia("(hover:hover)").matches){wr.addEventListener("mousemove",e=>{const r=wr.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;$("bc").style.transform=`rotateY(${px*16}deg) rotateX(${-py*12}deg)`});wr.addEventListener("mouseleave",()=>{$("bc").style.transform=""})}
 const qn=clean(Q.get("prenom")||Q.get("p")).slice(0,24),qm=clean(Q.get("metier")||Q.get("m")).slice(0,40);
 if(qn){$("pn").value=qn.charAt(0).toUpperCase()+qn.slice(1);$("wel").textContent=`Bienvenue, ${$("pn").value} : ta carte t'attend.`;$("wel").classList.add("on");document.title=`${$("pn").value}, ta carte t'attend · Atelier Skills`}
 if(qm)$("mt").value=qm;
 $("pn").addEventListener("input",carte);$("mt").addEventListener("input",carte);
 /* ---------- activation par code ---------- */
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-$("cdb").onclick=async()=>{const c=($("cd").value||"").trim().toUpperCase().replace(/\s+/g,"");if(!c)return;
- if(!HASHES.includes(await sha(c))){$("m3").textContent="Code non reconnu. Vérifie le code reçu après ton paiement Maketou.";return}
- const h=await sha(c);if(C.codes.includes(h)){$("m3").textContent="Ce code est déjà utilisé sur cet appareil. Pour une nouvelle transformation, recharge ta carte.";return}
- C.codes.push(h);C.solde++;LS.s("opi-carte",C);$("cd").value="";carte();
- $("m3").textContent=S?"Carte activée ✓ Ton pack est prêt à télécharger, juste en dessous de ton skill.":"Carte activée ✓ Crée ton skill (parcours 1 ou 2) pour télécharger ton pack.";
- if(PARRAIN){const a=document.createElement("a");a.className="wl";a.target="_blank";a.textContent=" Prévenir sur WhatsApp (parrain : "+PARRAIN+")";a.href=wa(`Bonjour, je suis ${me()||"…"}, je viens d'activer ma carte d'apprenti.`);$("m3").appendChild(a)}
- if(S)render()};
+async function valider(inp,msg){const c=(inp.value||"").trim().toUpperCase().replace(/\s+/g,"");if(!c)return;
+ const h=await sha(c);if(!HASHES.includes(h)){msg.textContent="Code non reconnu. Vérifie le code reçu après ton paiement Maketou.";return}
+ if(C.codes.includes(h)){msg.textContent="Ce code est déjà utilisé sur cet appareil. Pour une nouvelle transformation, recharge ta carte.";return}
+ C.codes.push(h);C.solde++;LS.s("opi-carte",C);inp.value="";carte();
+ msg.textContent=S?"Carte activée ✓ Ton pack est prêt.":"Carte activée ✓ Choisis maintenant « Transformer mon PDF » ou « Créer mon skill sans PDF ».";
+ if(PARRAIN){const a=document.createElement("a");a.className="wl";a.target="_blank";a.textContent=" Prévenir sur WhatsApp (parrain : "+PARRAIN+")";a.href=wa(`Bonjour, je suis ${me()||"…"}, je viens d'activer ma carte d'apprenti.`);msg.appendChild(a)}
+ if(S){if(msg===$("m3"))go(S.box==="o1"?"p1":"p2");render();const nm=$(S.box).querySelector("[data-m]");if(nm)nm.textContent="Carte activée ✓ Ton pack est prêt."}}
+$("cdb").onclick=()=>valider($("cd"),$("m3"));
+/* navigation */
+const VIEWS=["home","p1","p2","formation","code","guide"];
+function go(v,push=true){if(!VIEWS.includes(v))v="home";VIEWS.forEach(x=>$(x).hidden=x!==v);if(push&&location.hash!=="#"+v)history.pushState(null,"",v==="home"?location.pathname+location.search:"#"+v);scrollTo(0,0)}
+addEventListener("popstate",()=>go(location.hash.slice(1)||"home",false));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll(".back").forEach(b=>b.onclick=()=>go("home"));
+if(location.hash)go(location.hash.slice(1),false);
 /* ---------- outils skill ---------- */
 const load=src=>new Promise((r,j)=>{const s=document.createElement("script");s.src=src;s.onload=r;s.onerror=j;document.head.appendChild(s)});
 const slug=t=>(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40).replace(/-+$/,"")||"mon-skill";
@@ -379,10 +378,10 @@ Chapitre 4 : Les étapes
 1. Préparer la sauce : oignon, tomate, épices. 2. Ajouter la protéine. 3. Cuire la base à part. 4. Goûter et ajuster le sel.
 Chapitre 5 : Les erreurs à éviter
 Ne pas saler la sauce trop tôt avec un poisson déjà salé. Ne pas couvrir le gombo pendant la cuisson.`;
-$("ex1").onclick=()=>{PDFTXT=EX1;$("dropT").textContent="Guide d'exemple : Cuisine du soir";$("dropS").textContent="chargé · prêt à transformer";$("sn").value="Cuisine du soir";$("sec").value="Cuisine & restauration";$("pr").value="Trouver quoi cuisiner ce soir avec ce qu'on a déjà, avec les quantités et les étapes.";$("m1").textContent=""};
+$("ex1").onclick=()=>{PDFTXT=EX1;$("dropT").textContent="Guide d'exemple : Cuisine du soir";$("dropS").textContent="chargé · prêt à transformer";$("sn").value="Cuisine du soir";$("pr").value="Trouver quoi cuisiner ce soir avec ce qu'on a déjà, avec les quantités et les étapes.";$("m1").textContent=""};
 const heads=t=>[...new Set(t.split("\n").map(l=>l.trim()).filter(l=>l.length>3&&l.length<70&&!/[.,;:]$/.test(l)&&(/^(chapitre|partie|étape|module|section|\d+[\.\)-])/i.test(l)||/^[A-ZÀ-Ý]/.test(l)&&l.split(" ").length<=8)))].slice(0,15);
 $("go1").onclick=()=>{if(!PDFTXT){$("m1").textContent="Choisis d'abord ton PDF, ou lance l'exemple.";return}
- const title=clean($("sn").value)||"Mon skill",sec=$("sec").value,pr=clean($("pr").value)||`Appliquer la méthode « ${title} » à la situation de l'utilisateur.`,sl=slug(title),px=clean($("pxv").value);
+ const title=clean($("sn").value)||"Mon skill",sec=met()||"ton métier",pr=clean($("pr").value)||`Appliquer la méthode « ${title} » à la situation de l'utilisateur.`,sl=slug(title),px="";
  const desc=cut(`${pr.replace(/\.$/,"")}. Utilise ce skill pour toute demande liée à « ${title} ».`,200),hs=heads(PDFTXT);
  const md=`---\nname: ${sl}\ndescription: ${yq(desc)}\n---\n\n# ${title}\n\nTu es l'assistant de la méthode « ${title} » (${sec}). Ton rôle : faire le travail avec l'utilisateur, pas lui résumer un guide.\n\n## Ce que l'utilisateur obtient\n${pr}\n\n## Comment tu travailles\n1. Si la situation de l'utilisateur n'est pas claire, pose-lui 1 à 3 questions courtes avant de répondre.\n2. Cherche dans references/guide.md la partie de la méthode qui correspond à sa demande.\n3. Applique cette méthode à SA situation : donne un résultat concret et prêt à utiliser.\n4. Réponds en français simple, par étapes numérotées, avec les quantités, prix ou exemples quand le guide en donne.\n5. Si le guide ne couvre pas la question, dis-le honnêtement au lieu d'inventer.\n${hs.length?"\n## Sommaire de la méthode\n"+hs.map(h=>"- "+h).join("\n")+"\n":""}`;
  S={id:"p1-"+sl+"-"+PDFTXT.length,title,slug:sl,md,ref:`# ${title} — le guide complet\n\n${PDFTXT}\n`,px,box:"o1"};render()};
@@ -410,15 +409,16 @@ function gen2(){const [m,qui,pb,res,et,inf,reg,err,ton,nom]=QA,title=nom||"Mon p
  const md=`---\nname: ${sl}\ndescription: ${yq(desc)}\n---\n\n# ${title}\n\nTu es l'assistant de ${m} qui aide ${qui}. Tu fais le travail avec l'utilisateur, étape par étape.\n\n## Le problème que tu règles\n${pb}\n\n## Le résultat à donner\n${res}\n\n## Avant de répondre, demande\n${inf}\n(Pose seulement les questions dont la réponse manque, en une fois et en peu de mots.)\n\n## La méthode à appliquer\n${et}\n\n## Règles de pro\n${reg}\n\n## Erreurs à éviter (et à signaler à l'utilisateur)\n${err}\n\n## Ton\n${ton}. Réponds en français simple, par étapes numérotées. Si la demande sort de ce métier, dis-le honnêtement au lieu d'inventer.\n`;
  S={id:"p2-"+sl+"-"+md.length,title,slug:sl,md,ref:"",px:"",box:"o2"};render()}
 /* ---------- aperçu ---------- */
-function render(){["o1","o2"].forEach(b=>{if(b!==S.box&&$(b).dataset.f){$(b).innerHTML=$(b).dataset.f;delete $(b).dataset.f}});
- const o=$(S.box);if(!o.dataset.f)o.dataset.f=o.innerHTML;
+function render(){["o1","o2"].forEach(b=>{if(b!==S.box){$(b).hidden=true;$(b).innerHTML=""}});
+ const o=$(S.box);o.hidden=false;
  const L=S.md.split("\n"),k=Math.min(14,L.length),paid=C.paid.includes(S.id),can=paid||C.solde>0;
  o.innerHTML=`<b style="font:700 19px var(--d)">${esc(S.title)}</b><span class="mini" style="margin:0">Dossier du skill : ${esc(S.slug)}/ · SKILL.md${S.ref?" + references/guide.md":""}</span>
  <div class="prv"><pre>${esc(L.slice(0,k).join("\n"))}</pre>${paid?`<pre>${esc(L.slice(k).join("\n"))}</pre>`:`<div class="lk"><pre>${esc(L.slice(k).join("\n")+(S.ref?"\n\nreferences/guide.md\n"+S.ref.slice(0,500):""))}</pre><div class="lko"><span>🔒 Débloqué à l'activation</span></div></div>`}</div>
- ${can?`<button class="btn" type="button" data-dl>${paid?"Télécharger mon pack":"Télécharger mon pack · utilise 1 transformation"}</button>`:`<a class="btn" target="_blank" rel="noopener" href="${PAY}">Activer ma carte · 2 000 FCFA ↗</a><button class="ab" type="button" data-code>J'ai déjà mon code d'activation</button>`}
+ ${can?`<button class="btn" type="button" data-dl>${paid?"Télécharger mon pack":"Télécharger mon pack · utilise 1 transformation"}</button>${paid?`<button class="ab" type="button" data-gd>Comment installer mon skill</button>`:""}`:`<a class="btn" target="_blank" rel="noopener" href="${PAY}">Activer ma carte · 2 000 FCFA</a><div class="cdr"><input data-ci placeholder="J'ai mon code" autocomplete="off" autocapitalize="characters"><button class="ab" type="button" data-cv>Valider</button></div>`}
  <p class="msg" data-m></p>`;
  const dl=o.querySelector("[data-dl]");if(dl)dl.onclick=()=>pack(o);
- const cb=o.querySelector("[data-code]");if(cb)cb.onclick=()=>{$("carte").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("cd").focus(),600)};
+ const cv=o.querySelector("[data-cv]");if(cv)cv.onclick=()=>valider(o.querySelector("[data-ci]"),o.querySelector("[data-m]"));
+ const gd=o.querySelector("[data-gd]");if(gd)gd.onclick=()=>{gi=0;gshow();go("guide")};
  o.scrollIntoView({behavior:"smooth",block:"start"})}
 /* ---------- guide illustré ---------- */
 const GC=[["Télécharge le pack reçu","L'acheteur télécharge le fichier .zip du skill après paiement. Il le garde sur son téléphone, tel quel : pas besoin de l'ouvrir.","dl"],
@@ -463,7 +463,6 @@ async function pack(o){if(!C.paid.includes(S.id)){if(C.solde<1){render();return}
   render()}
  catch(e){if(b)b.textContent="Réessayer le téléchargement";if(m)m.textContent="Le téléchargement a échoué. Vérifie ta connexion et réessaie."}}
 /* ---------- formation, WhatsApp, parrainage ---------- */
-$("les").innerHTML=Array.from({length:10},(_,i)=>`<div class="le"><i class="${i?"":"f"}">${i+1}</i><div><b>Leçon ${i+1}${i?"":" · gratuite"}</b><span>${i?"3 à 5 min · 1 exercice":"3 à 5 min · reçue sur WhatsApp"}</span></div></div>`).join("");
 $("l1").onclick=e=>{e.currentTarget.href=wa(`Bonjour, je suis ${me()||"…"}${met()?" ("+met()+")":""}. Je veux recevoir la leçon 1 gratuite de l'Atelier Skills.`)};
 document.querySelectorAll(".wl").forEach(a=>a.onclick=()=>{a.href=wa(`${a.dataset.w}${S?" (skill : "+S.title+", étape "+(gi+1)+")":""}. Je suis ${me()||"…"}.`);a.target="_blank"});
 $("cpl").onclick=async()=>{const n=me();if(!n){$("m4").textContent="Écris d'abord ton prénom tout en haut.";$("pn").focus();return}
