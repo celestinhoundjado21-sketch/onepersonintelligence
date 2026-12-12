@@ -229,6 +229,39 @@ footer{text-align:center;display:block;padding:30px 0 34px;margin-top:30px}
 .par{margin-top:10px;padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:10px}
 .par b{font:700 17px var(--d)}.par ol{margin:0;padding-left:20px;color:var(--mut);font-size:15px;display:flex;flex-direction:column;gap:6px}
 code{font:500 .92em var(--m);color:var(--or2)}
+.gch{font-style:normal;display:inline-block;white-space:pre;animation:carve .55s both}
+@keyframes carve{0%{opacity:0;transform:translateY(-.35em) scale(1.5);color:#fff3c4;text-shadow:0 0 14px #ffd27a,0 0 4px #fff}60%{opacity:1;color:#fff3c4;text-shadow:0 0 10px #ffd27a}100%{opacity:1;transform:none}}
+.cards,.crest{position:relative;isolation:isolate}
+.cards:before,.crest:before{content:"";position:absolute;z-index:-1;pointer-events:none;filter:blur(18px);animation:glow 10s ease-in-out infinite alternate}
+.cards:before{inset:-30px -10px;background:radial-gradient(38% 22% at 30% 22%,rgba(255,122,26,.32),transparent 70%),radial-gradient(34% 20% at 72% 68%,rgba(255,176,96,.24),transparent 70%)}
+.crest:before{inset:-14px;background:radial-gradient(45% 60% at 20% 50%,rgba(240,197,92,.3),transparent 70%),radial-gradient(40% 50% at 85% 40%,rgba(255,122,26,.16),transparent 70%)}
+@keyframes glow{0%{transform:translate(-4%,-3%) scale(1)}50%{transform:translate(5%,3%) scale(1.07)}100%{transform:translate(-2%,5%) scale(.97)}}
+#fx{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(6,10,30,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fxin .25s both;padding:20px}
+#fx.fxt{pointer-events:none}#fx.out{animation:fxout .35s both}
+@keyframes fxin{from{opacity:0}}@keyframes fxout{to{opacity:0}}
+.cel{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(100%,420px);text-align:center}
+.cel>b{font:800 28px var(--d);margin-top:16px;animation:rise .5s 1.1s both}.cel>span{color:var(--or2);font:600 16px var(--b);animation:rise .5s 1.25s both}.cel>.btn{margin-top:14px;animation:rise .5s 1.4s both}
+.celc{width:100%;perspective:1200px;text-align:left}.celc .card3d{width:100%}
+.pc.flip{animation:flip 1.15s cubic-bezier(.3,.7,.2,1) both}
+@keyframes flip{0%{transform:scale(.8) rotateY(0)}55%{transform:scale(1.04) rotateY(200deg)}100%{transform:scale(1) rotateY(360deg)}}
+.pc.flip:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,236,170,.75) 48%,transparent 62%);transform:translateX(-120%);animation:gold 1s .7s ease-out both;pointer-events:none}
+@keyframes gold{to{transform:translateX(120%)}}
+.pop{animation:pop .5s both}@keyframes pop{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.tr{width:min(100%,380px);display:flex;flex-direction:column;align-items:center;gap:16px}
+.trk{margin:0;font:800 22px var(--d);text-align:center}
+.trs{position:relative;width:100%;height:170px}
+.pg{position:absolute;left:4%;top:20px;width:74px;height:96px;border-radius:8px;background:#f6f3ee;padding:14px 10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 24px rgba(0,0,0,.4);transform:rotate(calc(var(--i)*8deg - 8deg));animation:fly .9s calc(.15s + var(--i)*.22s) cubic-bezier(.5,0,.75,0) forwards}
+.pg i{display:block;height:5px;border-radius:3px;background:#cfc6b8}.pg i:nth-child(2n){width:70%}
+.pg.q{width:60px;height:60px;align-items:center;justify-content:center;font:800 18px var(--d);color:#7a3d1b;top:40px}
+@keyframes fly{to{transform:translate(190px,20px) scale(.2) rotate(30deg);opacity:0}}
+.trc{position:absolute;right:2%;top:30px;width:150px;aspect-ratio:1.586;border-radius:14px;background:linear-gradient(135deg,#6b3416,#b06a35 40%,#e0a26a 62%,#8a4a22);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 rgba(255,200,120,0);display:flex;align-items:flex-end;justify-content:space-between;padding:12px;animation:charge 1.2s .4s ease-in-out both}
+.trc span{font:800 13px var(--m);letter-spacing:.2em;color:#fff3e0}
+.trchip{position:absolute;left:12px;top:14px;width:30px;height:22px;border-radius:5px;background:linear-gradient(135deg,#ffe6a8,#d9a441 50%,#a5741c)}
+@keyframes charge{50%{box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 40px rgba(255,190,110,.8);transform:scale(1.06)}100%{box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 18px rgba(255,190,110,.4)}}
+.trl{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:8px}
+.trl li{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);font:600 15px var(--b);animation:rise .35s var(--d) both;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){.cards:before,.crest:before{animation:none}}
 </style>
 </head>
 <body>
@@ -247,7 +280,7 @@ code{font:500 .92em var(--m);color:var(--or2)}
 <div class="cards">
 <button class="cardbtn" type="button" data-go="p1"><div class="card3d"><div class="idc pc " data-card>
 <div class="pc-top"><span class="pc-brand"><b>PDF → Skill</b><em>J'ai déjà un guide PDF</em></span><img class="pc-logo" src="logo-opi.png" alt=""></div>
-<div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg)" stroke="#8a5d12"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg>
+<div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg) #d9a441" stroke="#8a5d12"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg>
 <svg class="pc-nfc" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19"/></svg></div>
 <span class="st" data-st>BRONZE · NON ACTIVÉE</span>
 <div class="pc-num" data-num>AS •••• •••• ••••</div>
@@ -262,7 +295,7 @@ code{font:500 .92em var(--m);color:var(--or2)}
 <span class="cap"><b>Transformer mon PDF en skill</b><span>Touche la carte · <strong>2 000 FCFA</strong> l'active</span></span></button>
 <button class="cardbtn" type="button" data-go="p2"><div class="card3d"><div class="idc pc v2" data-card>
 <div class="pc-top"><span class="pc-brand"><b>Premier Skill</b><em>Je pars de zéro</em></span><img class="pc-logo" src="logo-opi.png" alt=""></div>
-<div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg)" stroke="#8a5d12"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg>
+<div class="pc-mid"><svg class="pc-chip" viewBox="0 0 60 46" aria-hidden="true"><rect x="1" y="1" width="58" height="44" rx="8" fill="url(#chg) #d9a441" stroke="#8a5d12"/><path d="M1 16h18M1 30h18M41 16h18M41 30h18M19 1v44M41 1v44M19 23h22" stroke="#8a5d12" stroke-width="1.2" fill="none" opacity=".7"/></svg>
 <svg class="pc-nfc" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19"/></svg></div>
 <span class="st" data-st>BRONZE · NON ACTIVÉE</span>
 <div class="pc-num" data-num>AS •••• •••• ••••</div>
@@ -376,11 +409,32 @@ const wa=t=>`https://wa.me/${WA}?text=`+encodeURIComponent(t+(PARRAIN?` (Parrain
 const hash=t=>{let h=2166136261;for(const c of t.toLowerCase())h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
 const D=new Date(),DT=String(D.getMonth()+1).padStart(2,"0")+"/"+String(D.getFullYear()).slice(2);
 const Q$=(sel,f)=>document.querySelectorAll(sel).forEach(f);
-function carte(){const n=me(),m=met(),on=C.codes.length>0;Q$("[data-nm]",e=>e.textContent=n||"TON PRÉNOM");Q$("[data-me]",e=>e.textContent=m||"Ton métier");Q$("[data-dt]",e=>e.textContent=DT);Q$("[data-bar]",e=>e.style.width=Math.min(100,C.solde*25)+"%");
- Q$("[data-num]",(e,i)=>{if(n){const v=hash(n+(i?"#2":""));e.textContent=`AS ${D.getFullYear()} ${1000+v%9000} ${1000+Math.floor(v/9000)%9000}`}else e.textContent=`AS ${D.getFullYear()} •••• ••••`});
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function eng(el,txt,plain,step=55,delay=0){if(el.dataset.v===txt&&!el.dataset.force)return;const old=el.dataset.v||"";el.dataset.v=txt;delete el.dataset.force;clearTimeout(el._t);
+ if(plain||RM){el.textContent=txt;return}
+ let from=0;if(old&&txt.startsWith(old)&&el.querySelector(".gch")){from=old.length}else el.textContent="";
+ const run=i=>{if(i>=txt.length)return;const c=document.createElement("i");c.className="gch";c.textContent=txt[i];el.appendChild(c);el._t=setTimeout(()=>run(i+1),step)};
+ el._t=setTimeout(()=>run(from),delay)}
+let numT=null;
+function carte(first){const n=me(),m=met(),on=C.codes.length>0;
+ Q$(".cards [data-nm]",e=>eng(e,n?n.toUpperCase():"TON PRÉNOM",!n,first?70:40,first?350:0));Q$("[data-me]",e=>e.textContent=m||"Ton métier");Q$("[data-dt]",e=>e.textContent=DT);Q$("[data-bar]",e=>e.style.width=Math.min(100,C.solde*25)+"%");
+ clearTimeout(numT);numT=setTimeout(()=>Q$(".cards [data-num]",(e,i)=>{if(n){const v=hash(n+(i?"#2":""));eng(e,`AS ${D.getFullYear()} ${1000+v%9000} ${1000+Math.floor(v/9000)%9000}`,false,32,first?250+i*150:0)}else eng(e,`AS ${D.getFullYear()} •••• ••••`,true)}),first?0:450);
  Q$("[data-st]",e=>e.textContent=on?"✓ BRONZE · ACTIVÉE":"BRONZE · NON ACTIVÉE");Q$("[data-card]",e=>e.classList.toggle("on",on));
  Q$("[data-sol]",e=>e.textContent=`${C.solde} transformation${C.solde>1?"s":""}`);
  if(!$("qa").value&&qi===0&&m){$("qa").value=m}}
+/* ---------- effets : activation et transformation ---------- */
+function fxBox(html,cls){let f=$("fx");if(!f){f=document.createElement("div");f.id="fx";document.body.appendChild(f)}f.className=cls;f.innerHTML=html;f.hidden=false;return f}
+function celebrate(){if(RM)return;const idx=S&&S.box==="o2"?1:0,src=document.querySelectorAll(".cardbtn .card3d")[idx];if(!src)return;
+ const f=fxBox(`<div class="cel"><div class="celc"></div><b>Carte activée</b><span>${C.solde} transformation${C.solde>1?"s":""} disponible${C.solde>1?"s":""}</span><button class="btn" type="button">Continuer</button></div>`,"fxc");
+ const cl=src.cloneNode(true),pc=cl.querySelector(".pc");pc.classList.remove("on");pc.style.transform="";pc.querySelector("[data-st]").textContent="BRONZE · NON ACTIVÉE";f.querySelector(".celc").appendChild(cl);
+ requestAnimationFrame(()=>pc.classList.add("flip"));
+ setTimeout(()=>{pc.classList.add("on");const st=pc.querySelector("[data-st]");st.textContent="✓ BRONZE · ACTIVÉE";st.classList.add("pop")},650);
+ const close=()=>{f.hidden=true;f.innerHTML=""};f.querySelector("button").onclick=close;f.onclick=e=>{if(e.target===f)close()};clearTimeout(f._t);f._t=setTimeout(close,3600)}
+function transformFX(kind,titles,done){if(RM){done();return}
+ const pages=kind==="p1"?[0,1,2].map(i=>`<div class="pg" style="--i:${i}"><i></i><i></i><i></i><i></i></div>`).join(""):["Q1","Q4","Q7","Q10"].map((q,i)=>`<div class="pg q" style="--i:${i}">${q}</div>`).join("");
+ const T=titles.slice(0,6);
+ const f=fxBox(`<div class="tr"><p class="trk">${kind==="p1"?"Ton guide devient un outil":"Tes réponses deviennent un outil"}</p><div class="trs">${pages}<div class="trc"><div class="trchip"></div><span>SKILL</span></div></div><ul class="trl">${T.map((t,i)=>`<li style="--d:${1.25+i*.28}s">✓ ${esc(t)}</li>`).join("")}</ul></div>`,"fxt");
+ setTimeout(()=>{f.classList.add("out");setTimeout(()=>{f.hidden=true;f.innerHTML="";f.classList.remove("out");done()},350)},1500+T.length*280+500)}
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&matchMedia("(hover:hover)").matches)Q$(".cardbtn",wr=>{const cd=wr.querySelector(".pc");wr.addEventListener("mousemove",e=>{const r=wr.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;cd.style.transform=`rotateY(${px*14}deg) rotateX(${-py*10}deg)`});wr.addEventListener("mouseleave",()=>{cd.style.transform=""})});
 const qn=clean(Q.get("prenom")||Q.get("p")).slice(0,24),qm=clean(Q.get("metier")||Q.get("m")).slice(0,40);
 if(qn){$("pn").value=qn.charAt(0).toUpperCase()+qn.slice(1);$("wel").textContent=`Bienvenue, ${$("pn").value} : ta carte t'attend.`;$("wel").classList.add("on");document.title=`${$("pn").value}, ta carte t'attend · One Person Intelligence`}
@@ -391,7 +445,7 @@ async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncod
 async function valider(inp,msg){const c=(inp.value||"").trim().toUpperCase().replace(/\s+/g,"");if(!c)return;
  const h=await sha(c);if(!HASHES.includes(h)){msg.textContent="Code non reconnu. Vérifie le code reçu après ton paiement Maketou.";return}
  if(C.codes.includes(h)){msg.textContent="Ce code est déjà utilisé sur cet appareil. Pour une nouvelle transformation, recharge ta carte.";return}
- C.codes.push(h);C.solde++;LS.s("opi-carte",C);inp.value="";carte();
+ C.codes.push(h);C.solde++;LS.s("opi-carte",C);inp.value="";carte();celebrate();
  msg.textContent=S?"Carte activée ✓ Ton pack est prêt.":"Carte activée ✓ Choisis maintenant « Transformer mon PDF » ou « Créer mon skill sans PDF ».";
  if(PARRAIN){const a=document.createElement("a");a.className="wl";a.target="_blank";a.textContent=" Prévenir sur WhatsApp (parrain : "+PARRAIN+")";a.href=wa(`Bonjour, je suis ${me()||"…"}, je viens d'activer ma carte d'apprenti.`);msg.appendChild(a)}
  if(S){if(msg===$("m3"))go(S.box==="o1"?"p1":"p2");render();const nm=$(S.box).querySelector("[data-m]");if(nm)nm.textContent="Carte activée ✓ Ton pack est prêt."}}
@@ -446,7 +500,7 @@ $("ex1").onclick=()=>{PDF={lines:EX1,raw:EX1,name:"exemple",pages:1};$("dropT").
 $("go1").onclick=()=>{if(!PDF){$("m1").textContent="Choisis d'abord ton PDF, ou lance l'exemple.";return}
  const M=G.fromPDF(PDF.lines,{title:$("sn").value,promise:$("pr").value,metier:met(),raw:PDF.raw});
  if(!M.chapters.length){$("m1").textContent="Je n'ai pas trouvé assez de texte structuré dans ce PDF. Essaie avec un autre export.";return}
- S={...M,id:"p1-"+M.slug+"-"+PDF.raw.length,box:"o1"};save();render()};
+ S={...M,id:"p1-"+M.slug+"-"+PDF.raw.length,box:"o1"};save();transformFX("p1",M.chapters.map(c=>c.title),render)};
 /* ---------- parcours 2 ---------- */
 const QS=[["Ton métier, ou ton idée ?","Même si tu débutes : le domaine dans lequel tu as un savoir à transmettre.","Ex. : couturière, éleveur de poulets, vendeuse de savon…",["Couture","Cuisine","Élevage","Commerce","Beauté"]],
 ["Pour qui est ton skill ?","La personne qui va l'acheter et l'utiliser.","Ex. : les couturières qui débutent",["Les débutants","Les commerçants","Les mamans","Les étudiants"]],
@@ -466,7 +520,7 @@ qshow();
 $("qp").onclick=()=>{QA[qi]=clean($("qa").value);if(qi>0){qi--;qshow()}};
 $("qx").onclick=()=>{QA[qi]=clean($("qa").value);if(!QA[qi]){$("m2").textContent="Écris au moins quelques mots : c'est ton savoir, pas un examen.";return}$("m2").textContent="";if(qi<9){qi++;qshow()}else gen2()};
 $("ex2").onclick=()=>{QA=["Couturière","Les couturières qui débutent","Elles ne savent pas combien de tissu acheter ni quel prix annoncer à la cliente","Le métrage exact, la liste des fournitures et un prix calculé avec une méthode fixe","1. Noter les mesures de la cliente 2. Identifier le modèle 3. Calculer le tissu selon la longueur et les manches 4. Lister les fournitures 5. Calculer le prix : tissu + fournitures + temps de travail","La taille, le modèle, la longueur voulue, avec ou sans manches, avec ou sans doublure","Toujours ajouter 20 cm de marge pour les coutures. Compter le temps de travail en heures, pas au hasard","Oublier la doublure et les fournitures dans le prix. Annoncer un prix sans avoir calculé le tissu","Simple, chaleureux, avec des exemples de calcul","Métrage & Prix Couture"];qi=9;qshow();$("m2").textContent="Exemple rempli : appuie sur « Générer mon skill ⚡ »."};
-function gen2(){const M=G.fromAnswers(QA,{});S={...M,id:"p2-"+M.slug+"-"+QA.join("").length,box:"o2"};save();render()}
+function gen2(){const M=G.fromAnswers(QA,{});S={...M,id:"p2-"+M.slug+"-"+QA.join("").length,box:"o2"};save();transformFX("p2",["Ta méthode",...M.chapters[0].steps.slice(0,3).map(t=>G.cut(t,46))],render)}
 /* ---------- aperçu ---------- */
 const fake=n=>Array.from({length:n},(_,i)=>{const w=[5,8,3,6,9,4,7,5,6,3,8];return w.slice(0,5+(i*7)%6).map(k=>"▆".repeat(k)).join(" ")}).join("\n");
 function render(){if(!S)return;["o1","o2"].forEach(b=>{if(b!==S.box){$(b).hidden=true;$(b).innerHTML=""}});
@@ -523,13 +577,13 @@ function guideHTML(){const nm=S?S.title:"ton skill",sl=S?S.slug:"mon-skill",cap=
 (()=>{const id=LS.g("opi-id",null);if(!qn&&id&&id.pn)$("pn").value=id.pn;if(!qm&&id&&id.mt)$("mt").value=id.mt;
  try{const s=JSON.parse(localStorage.getItem("opi-s")||"null");if(s&&s.chapters&&s.examples){S=s;render();scrollTo(0,0)}}catch(e){}})();
 story($("gview"));
-$("pn").addEventListener("change",save);$("mt").addEventListener("change",save);
+$("pn").addEventListener("change",save);
+carte(true);$("mt").addEventListener("change",save);
 /* ---------- formation, WhatsApp, parrainage ---------- */
 $("l1").onclick=e=>{e.currentTarget.href=wa(`Bonjour, je suis ${me()||"…"}${met()?" ("+met()+")":""}. Je veux recevoir la leçon 1 gratuite de l'Atelier Skills.`)};
 document.querySelectorAll(".wl").forEach(a=>a.onclick=()=>{a.href=wa(`${a.dataset.w}${S?" (skill : "+S.title+")":""}. Je suis ${me()||"…"}.`);a.target="_blank"});
 $("cpl").onclick=async()=>{const n=me();if(!n){$("m4").textContent="Écris d'abord ton prénom tout en haut.";$("pn").focus();return}
  const link=`https://onepersonintelligence.com/?parrain=${encodeURIComponent(n)}`;try{await navigator.clipboard.writeText(link);$("m4").textContent="Lien copié ✓ "+link}catch(e){$("m4").textContent="Ton lien : "+link}};
-carte();
 }
 </script>
 </body>
