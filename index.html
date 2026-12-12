@@ -304,6 +304,34 @@ code{font:500 .92em var(--m);color:var(--or2)}
 .bti input{flex:1;min-height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(8,14,40,.7);color:var(--ink);font:500 15.5px var(--b);padding:0 14px;outline:none}
 .bti button{width:46px;border-radius:14px;border:0;background:#ff7a1a;color:#fff;font-size:18px;cursor:pointer}
 body.botopen #botb{display:none}
+.demo{position:relative;margin:4px 0 14px;padding:16px;border-radius:22px;background:linear-gradient(160deg,#16245a,#0d1638);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.dm-f{display:flex;align-items:center;gap:10px;font:700 14px var(--b)}
+.dm-pdf{padding:6px 10px;border-radius:10px;background:#f6f3ee;color:#7a3d1b;animation:dmp 9s infinite}
+.dm-ar{color:var(--or);font-weight:800;animation:dma 9s infinite}
+.dm-sk{padding:6px 10px;border-radius:10px;background:linear-gradient(135deg,#7a3d1b,#c4834f);color:#fff;animation:dms 9s infinite}
+.dm-q{align-self:flex-end;max-width:88%;margin:0;padding:10px 13px;border-radius:14px 14px 4px 14px;background:#26335f;font-size:14.5px;line-height:1.45;animation:dmq 9s infinite}
+.dm-a{max-width:92%;padding:10px 13px;border-radius:14px 14px 14px 4px;background:#f6f3ee;color:#1c1c22;font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;animation:dmr 9s infinite}
+.dm-a span{animation:dml 9s infinite}.dm-a span+span{animation-name:dml2}
+@keyframes dmp{0%,4%{opacity:0;transform:translateX(-10px)}10%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes dma{0%,12%{opacity:0}18%,92%{opacity:1}100%{opacity:0}}
+@keyframes dms{0%,18%{opacity:0;transform:scale(.7)}25%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes dmq{0%,30%{opacity:0;transform:translateY(8px)}36%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes dmr{0%,46%{opacity:0;transform:translateY(8px)}52%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes dml{0%,56%{opacity:0}62%,92%{opacity:1}100%{opacity:0}}
+@keyframes dml2{0%,64%{opacity:0}70%,92%{opacity:1}100%{opacity:0}}
+.lead b{color:var(--ink)}
+.trust2{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.trust2 li{padding:8px 12px;border-radius:30px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;color:var(--mut)}.trust2 b{color:var(--ink);font-weight:600}
+.who{display:flex;align-items:center;gap:14px;margin:34px 0 0;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.wav{width:56px;height:56px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff7a1a,#ffb37a);color:#fff;font:800 24px var(--d);overflow:hidden}.wav img{width:100%;height:100%;object-fit:cover}
+.who b{display:block;font:700 16px var(--d)}.who span{font-size:14.5px;color:var(--mut)}
+.faq{margin-top:22px}.faq h3{font:700 19px var(--d);margin:0 0 10px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;padding:12px 0;font:600 16px var(--b);list-style:none;display:flex;justify-content:space-between}
+.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:var(--or);font-weight:800}.faq details[open] summary:after{content:"–"}
+.faq p{margin:0 0 12px;color:var(--mut);font-size:15px}
+@media(prefers-reduced-motion:reduce){.demo *{animation:none!important}}
+@media(min-width:1000px){.demo{max-width:620px}.trust2{max-width:760px}.who,.faq{max-width:780px;margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
@@ -314,7 +342,13 @@ body.botopen #botb{display:none}
 <main id="home" class="view">
 <p class="wel" id="wel"></p>
 <h1>Arrête de lire des guides.<br>Crée <span class="grad">l'outil qui travaille à ta place</span>.</h1>
-<p class="lead">Ton savoir installé dans une IA, prêt à vendre.</p>
+<div class="demo" aria-label="Exemple : un guide PDF devient un skill qui répond">
+ <div class="dm-f"><span class="dm-pdf">📄 guide-cuisine.pdf</span><span class="dm-ar">→</span><span class="dm-sk">⚡ Skill</span></div>
+ <p class="dm-q">J'ai du riz, du poisson et des tomates. Je cuisine quoi ce soir ?</p>
+ <div class="dm-a"><b>Riz au poisson sauce tomate.</b><span>Pour 4 : 400 g de riz, 600 g de poisson.</span><span>1. Prépare la sauce : oignon, tomate…</span></div>
+</div>
+<p class="lead">Ton guide devient un assistant qui <b>répond à tes clients</b>. Prêt à vendre.</p>
+<ul class="trust2"><li>👀 Tu vois ton skill <b>avant de payer</b></li><li>🔒 Ton PDF <b>reste sur ton téléphone</b></li><li>💬 Aide WhatsApp si tu bloques</li></ul>
 <button class="lnk deb" type="button" data-go="debut">📘 Débutant ? Comprends tout en 2 minutes, en images</button>
 <div class="idf"><input id="pn" maxlength="24" placeholder="Ton prénom" autocomplete="given-name"><input id="mt" maxlength="40" placeholder="Ton métier"></div>
 
@@ -360,7 +394,12 @@ body.botopen #botb{display:none}
 </button>
 <button class="lnk mid" type="button" data-go="code">🔑 J'ai déjà mon code d'activation</button>
 <button class="lnk mid" type="button" id="goF">🎓 Déjà inscrit à la formation ? Entrer avec mon code</button>
-<p class="help1">Besoin d'aide ? <a class="wl" data-w="Bonjour, j'ai besoin d'aide sur onepersonintelligence.com" href="#">Écris-nous sur WhatsApp</a></p>
+<section class="who"><span class="wav">M</span><div><b>Créé par Celestin Mickael Houndjado</b><span>Entrepreneur à Cotonou, Bénin. Une question ? <a class="wl" data-w="Bonjour Mickael, j'ai une question sur l'outil" href="#">Écris-moi sur WhatsApp</a>.</span></div></section>
+<section class="faq"><h3>Questions fréquentes</h3>
+<details><summary>C'est quoi un skill ?</summary><p>C'est ta méthode installée dans une IA (Claude ou ChatGPT). Au lieu de lire ton guide, ton client pose sa question, et l'IA applique ta méthode à sa situation, étape par étape.</p></details>
+<details><summary>Il faut savoir coder ?</summary><p>Non. Tu importes ton guide PDF, ou tu réponds à 10 questions. L'outil prépare ton skill, le guide d'installation illustré et ta fiche de vente.</p></details>
+<details><summary>Mes clients doivent avoir Claude ?</summary><p>Le skill s'installe dans Claude, y compris avec un compte gratuit. Sinon, ton client peut copier ses instructions dans un projet ChatGPT. Le guide illustré montre les deux.</p></details>
+</section>
 </main>
 
 <!-- PARCOURS 1 -->
