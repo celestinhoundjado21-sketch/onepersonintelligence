@@ -66,19 +66,36 @@ h2 .sf{font-family:"Cormorant",Georgia,serif;font-style:italic;font-weight:700;c
 .mtabs button{flex:1;padding:10px 6px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mut);font:700 14px var(--d);cursor:pointer;position:relative;overflow:hidden}
 .mtabs button.on{color:#fff;border-color:rgba(255,122,26,.6)}
 .mtabs button i{position:absolute;left:0;bottom:0;height:3px;background:var(--or);width:0}
-.scene{position:relative;height:500px}
+.scene{position:relative;height:520px}
 .page{position:absolute;left:50%;top:10px;width:220px;height:290px;margin-left:-110px;border-radius:14px;background:#f6f3ee;color:#3b322a;padding:18px 16px;box-shadow:0 20px 40px rgba(0,0,0,.4);transform-origin:50% 50%}
 .page b{display:block;font:800 16px var(--d);margin-bottom:6px}.page small{display:block;font:700 11px var(--m);color:#c0392b;letter-spacing:.1em;margin-bottom:12px}
 .page i{display:block;height:8px;border-radius:4px;background:#d9cfc1;margin-bottom:11px}
-.phone{position:absolute;left:50%;top:0;width:300px;height:460px;margin-left:-150px;border-radius:40px;background:#05060a;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 2px #2a2f3a}
-.phone .sc{height:100%;border-radius:31px;background:#f6f3ee;color:#1c1c22;overflow:hidden;display:flex;flex-direction:column}
-.phone .hd{display:flex;align-items:center;gap:10px;padding:26px 16px 10px;border-bottom:1px solid #e7e1d8;font:700 15px var(--b)}
-.phone .av{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#7a3d1b,#c4834f);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
-.phone .hd small{display:block;font:600 11px var(--b);color:#2ea65a}
-.phone .bd{padding:14px 12px;display:flex;flex-direction:column;gap:10px}
-.q{align-self:flex-end;max-width:85%;background:#17130f;color:#fff;border-radius:16px 16px 4px 16px;padding:10px 12px;font:500 14px/1.4 var(--b)}
-.r{max-width:94%;background:#fff;border:1px solid #f0dcc8;border-radius:16px 16px 16px 4px;padding:10px 12px;font:500 13.5px/1.5 var(--b);white-space:pre-line;min-height:40px}
+.phone{position:absolute;left:50%;top:0;width:290px;height:480px;margin-left:-145px;border-radius:48px;padding:11px;
+ background:linear-gradient(145deg,#5b5f68 0%,#2a2d33 18%,#15171b 50%,#2e3138 82%,#6a6e77 100%);
+ box-shadow:0 40px 70px rgba(0,0,0,.6),0 0 0 1px #0c0d10,inset 0 0 0 2px rgba(255,255,255,.08),inset 0 0 0 5px #0b0c0f}
+.phone:before,.phone:after{content:"";position:absolute;width:4px;border-radius:2px;background:linear-gradient(#5b5f68,#2a2d33)}
+.phone:before{left:-4px;top:96px;height:56px;box-shadow:0 70px 0 #3a3d44}
+.phone:after{right:-4px;top:120px;height:84px}
+.phone .sc{position:relative;height:100%;border-radius:38px;background:#efe9e1;color:#1c1c22;overflow:hidden;display:flex;flex-direction:column}
+.phone .sc:after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 28%);pointer-events:none}
+.isl{position:absolute;left:50%;top:9px;width:86px;height:25px;margin-left:-43px;border-radius:14px;background:#000;z-index:3}
+.isl:after{content:"";position:absolute;right:11px;top:8px;width:9px;height:9px;border-radius:50%;background:radial-gradient(#1d3a5c,#05070a 70%)}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 0 26px;height:38px;font:600 13px -apple-system,"Inter",sans-serif;color:#111}
+.sbar .ic{display:flex;gap:5px;align-items:center}
+.phone .hd{display:flex;align-items:center;gap:9px;padding:6px 12px 9px;background:#f7f3ee;border-bottom:1px solid #e2dbd1;font:600 14px var(--b)}
+.phone .hd .bk{color:#c4551a;font-size:22px;line-height:1;margin-right:-2px}
+.phone .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#7a3d1b,#c4834f);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.phone .hd small{display:block;font:500 11px var(--b);color:#2ea65a}
+.phone .bd{flex:1;padding:12px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden;background:#efe9e1}
+.day{align-self:center;font:600 10.5px var(--b);color:#8a7f72;background:#e4ddd3;padding:3px 9px;border-radius:8px}
+.q{align-self:flex-end;max-width:84%;background:#d9f2c9;color:#1c1c22;border-radius:14px 14px 4px 14px;padding:8px 10px 6px;font:500 13.5px/1.4 var(--b);box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.r{max-width:92%;background:#fff;border-radius:14px 14px 14px 4px;padding:8px 10px 6px;font:500 13px/1.48 var(--b);white-space:pre-line;min-height:34px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
 .r b{font-weight:700}
+.tm{display:block;text-align:right;font:500 10px var(--b);color:#8a8f8a;margin-top:2px}
+.ibar{display:flex;align-items:center;gap:8px;padding:8px 10px 20px;background:#f7f3ee;border-top:1px solid #e2dbd1}
+.ibar span{flex:1;background:#fff;border:1px solid #e2dbd1;border-radius:18px;padding:7px 12px;font:500 12.5px var(--b);color:#9a9389}
+.ibar i{width:32px;height:32px;border-radius:50%;background:#c4551a;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+.home{position:absolute;left:50%;bottom:7px;width:104px;height:4px;margin-left:-52px;border-radius:3px;background:#1c1c22;opacity:.85}
 .dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:#c4834f;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes dt{50%{opacity:.3;transform:translateY(-3px)}}
 .lab{position:absolute;left:0;right:0;bottom:-6px;margin:0;text-align:center;font-size:12.5px;color:var(--mut)}
@@ -158,7 +175,11 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:34px 0 120px}
   <div class="mtabs" id="mtabs"><button type="button" data-i="0">🍲 Cuisine<i></i></button><button type="button" data-i="1">🧵 Couture<i></i></button><button type="button" data-i="2">🐔 Élevage<i></i></button></div>
   <div class="scene">
    <div class="page" id="page"><b id="pt"></b><small>GUIDE PDF</small><i></i><i style="width:80%"></i><i></i><i style="width:65%"></i><i></i><i style="width:75%"></i><i></i><i style="width:55%"></i><i></i></div>
-   <div class="phone" id="phone"><div class="sc"><div class="hd"><span class="av">⚡</span><div><span id="ph"></span><small>● Skill installé</small></div></div><div class="bd"><div class="q" id="q"></div><div class="r" id="r"></div></div></div></div>
+   <div class="phone" id="phone"><div class="sc"><span class="isl"></span>
+    <div class="sbar"><b>9:41</b><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#111"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#111"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#111"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#111"/></svg><svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 10.5 9.6 8.4a3 3 0 0 0-4.2 0zM3.3 6.3a6 6 0 0 1 8.4 0l1.4-1.4a8 8 0 0 0-11.2 0zM.5 3.5a10 10 0 0 1 14 0l1-1a11.5 11.5 0 0 0-16 0z" fill="#111"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="#111" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="#111"/><rect x="22.5" y="4" width="1.8" height="4" rx=".9" fill="#111" opacity=".45"/></svg></span></div>
+    <div class="hd"><span class="bk">‹</span><span class="av">⚡</span><div><span id="ph"></span><small>● Skill installé</small></div></div>
+    <div class="bd"><span class="day">Aujourd'hui</span><div class="q" id="qw"><span id="q"></span><span class="tm">19:02 ✓✓</span></div><div class="r" id="rw"><span id="r"></span><span class="tm" id="rt">19:02</span></div></div>
+    <div class="ibar"><span>Écris ton message…</span><i>➤</i></div><span class="home"></span></div></div>
    <p class="lab">Exemples tirés de guides d'exemple, transformés avec l'outil.</p>
   </div>
  </div>
@@ -250,9 +271,9 @@ function frame(now){const el=now-t0;if(el>DUR){cur=(cur+1)%M.length;t0=now;}cons
  // 0-1.2 page visible ; 1.2-2 page aspirée ; phone apparait 1.6
  const a=cl((t-1.1)/0.8);$("page").style.opacity=1-a;$("page").style.transform=`translateY(${eo(a)*120}px) scale(${1-.7*eo(a)}) rotate(${a*12}deg)`;
  const p=cl((t-1.5)/0.5);$("phone").style.opacity=p;$("phone").style.transform=`translateY(${(1-eo(p))*40}px) scale(${.9+.1*eo(p)})`;
- const qq=cl((t-2.2)/0.3);$("q").style.opacity=qq;$("q").style.transform=`translateY(${(1-qq)*10}px)`;
- const r=$("r");if(t<2.8){r.style.opacity=0}else if(t<3.5){r.style.opacity=1;if(r.dataset.s!=="d"){r.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';r.dataset.s="d"}}
- else{r.style.opacity=1;const full=m.r,plain=full.replace(/<[^>]+>/g,""),n=Math.floor(cl((t-3.5)/2.6)*plain.length);
+ const qq=cl((t-2.2)/0.3);$("qw").style.opacity=qq;$("qw").style.transform=`translateY(${(1-qq)*10}px)`;
+ const r=$("r"),rw=$("rw");$("rt").style.visibility=t>3.5?"visible":"hidden";if(t<2.8){rw.style.opacity=0}else if(t<3.5){rw.style.opacity=1;if(r.dataset.s!=="d"){r.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';r.dataset.s="d"}}
+ else{rw.style.opacity=1;const full=m.r,plain=full.replace(/<[^>]+>/g,""),n=Math.floor(cl((t-3.5)/2.6)*plain.length);
   if(r.dataset.s!==String(cur)+":"+n){r.dataset.s=String(cur)+":"+n;let k=0,out="";full.replace(/(<[^>]+>)|([^<]+)/g,(x,tag,txt)=>{if(tag){out+=tag}else{const take=Math.max(0,Math.min(txt.length,n-k));out+=txt.slice(0,take);k+=txt.length}});r.innerHTML=out}}
  if(!RM)requestAnimationFrame(frame)}
 if(RM){$("page").style.opacity=0;$("pt").textContent=M[0].t;$("ph").textContent=M[0].t;$("q").textContent=M[0].q;$("r").innerHTML=M[0].r;tabs[0].classList.add("on");tabs.forEach((b,i)=>b.onclick=()=>{$("ph").textContent=M[i].t;$("q").textContent=M[i].q;$("r").innerHTML=M[i].r;tabs.forEach((x,j)=>x.classList.toggle("on",i===j))})}else requestAnimationFrame(frame);
