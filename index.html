@@ -124,7 +124,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;paddin
 .cert span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;background:rgba(15,27,61,.95);border:1px solid rgba(255,179,122,.45);color:var(--or2);font:600 14px var(--b);padding:10px 16px;border-radius:30px}
 .acts2{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.acts2 .ab,.acts2 .btn{flex:1 1 230px}
 .wl{color:var(--or2)}
-.legal{font-size:13px;color:var(--mut);margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:30px 0 6px;padding-top:24px;border-top:1px solid var(--line)}.trust div{border-radius:16px;border:1px solid var(--line);background:rgba(15,27,61,.7);padding:14px 16px;display:flex;flex-direction:column;gap:4px}.trust b{font:700 15px var(--d)}.trust span{font-size:13.5px;color:var(--mut)}
 .solde{font:600 2.6cqw var(--m);color:rgba(255,255,255,.8)}
 </style>
 </head>
@@ -165,7 +165,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;paddin
 <div class="shine"></div>
 </div></div>
 <div class="grades"><span class="g1">BRONZE</span><i>→</i><span class="g2">ARGENT</span><i>→</i><span class="g3">OR</span><i>+ certificat</i></div>
-<p class="hint" id="hint">Ta carte est en bronze, pas encore activée. Active-la pour ta première transformation, puis fais-la monter en argent et en or avec la formation, jusqu'au certificat. Ce n'est pas une carte bancaire.</p>
+<p class="hint" id="hint">Ta carte d'apprenti, c'est ton badge de membre de l'atelier. Active-la pour ta première transformation, puis fais-la monter en argent et en or avec la formation, jusqu'au certificat.</p>
 <div class="acts"><button class="ab" id="dlc" type="button">Télécharger ma carte</button><a class="ab wa" id="wa" href="#">Leçon 1 gratuite sur WhatsApp</a></div>
 </div>
 </div>
@@ -221,7 +221,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;paddin
 <div class="gtabs"><button class="ab on" type="button" data-g="gc">Dans Claude</button><button class="ab" type="button" data-g="gg">Dans ChatGPT</button></div>
 <ol class="steps" id="gc"><li><b>Active les fichiers</b>Paramètres → Capacités → active « Créer et modifier des fichiers » (exécution de code).</li><li><b>Ouvre les skills</b>Va dans Personnaliser → Skills.</li><li><b>Ajoute le skill</b>Appuie sur « + », puis « Créer un skill », puis « Importer un skill ».</li><li><b>Importe le .zip</b>Choisis le fichier .zip du skill, tel quel, sans l'ouvrir.</li><li><b>Pose ta première question</b>Le skill est activé : écris ta demande, Claude applique la méthode.</li></ol>
 <ol class="steps" id="gg" hidden><li><b>Crée un projet ou un GPT</b>Dans ChatGPT, ouvre un nouveau projet (ou crée un GPT personnalisé).</li><li><b>Ouvre le fichier ChatGPT du pack</b>INSTRUCTIONS-CHATGPT.txt contient toute la méthode.</li><li><b>Colle les instructions</b>Copie tout le texte dans les instructions du projet ou du GPT.</li><li><b>Pose ta première question</b>ChatGPT suit la méthode. L'installation la plus complète reste dans Claude.</li></ol>
-<p class="sub2">Les menus de Claude et de ChatGPT peuvent changer de nom avec le temps. Bloqué ? <a href="#" class="wl" data-w="Je suis bloqué pour installer mon skill">Écris-nous sur WhatsApp</a>, seulement en cas de difficulté.</p>
+<p class="sub2">Bloqué à une étape ? <a href="#" class="wl" data-w="Je suis bloqué pour installer mon skill">Écris-nous sur WhatsApp</a>, on te débloque tout de suite.</p>
 </section>
 
 <section class="sec" id="diplome">
@@ -236,13 +236,13 @@ footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;paddin
 <span class="eb">// PARRAINAGE</span>
 <h2>Parraine, et la formation t'est offerte</h2>
 <ol class="steps"><li><b>Tu invites</b>Tu partages ton lien : ton filleul voit sa propre carte à son nom.</li><li><b>Il active sa carte</b>Il paie ses 2 000 FCFA, puis nous écrit sur WhatsApp avec ton prénom comme parrain.</li><li><b>Tu avances d'un pas</b>Seules les activations payées comptent. À 5 filleuls activés, la formation à 9 900 FCFA t'est offerte.</li></ol>
-<p class="sub2">Le suivi se fait à la main sur WhatsApp : écris-nous pour connaître ton nombre de filleuls.</p>
+<p class="sub2">Écris-nous sur WhatsApp à tout moment pour connaître ton nombre de filleuls.</p>
 <div class="acts2"><button class="ab" type="button" id="cpl">Copier mon lien de parrainage</button></div>
 <p class="msg" id="m4"></p>
 </section>
-<p class="legal">La carte d'apprenti n'est pas une carte bancaire : son crédit sert uniquement dans l'atelier One Person Intelligence. Aucun gain n'est garanti : un skill est un outil de travail, c'est à toi de le vendre. Atelier Skills est indépendant, ni publié ni certifié par Anthropic.</p>
+<div class="trust"><div><b>🔒 Paiement sécurisé</b><span>Via Maketou, en Mobile Money ou par carte</span></div><div><b>📄 Ton PDF reste chez toi</b><span>La transformation se fait dans ton téléphone</span></div><div><b>⚡ Pack immédiat</b><span>Tu télécharges ton skill dès l'activation</span></div><div><b>💬 On t'accompagne</b><span>Une question ? On te répond sur WhatsApp</span></div></div>
 
-<footer><span>© 2026 One Person Intelligence · Cotonou, Bénin · Aucun gain n'est garanti.</span><a href="https://wa.me/2290152024486?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20l%27Atelier%20Skills." style="color:var(--or2)">Une question ? WhatsApp</a></footer>
+<footer><span>© 2026 One Person Intelligence · Cotonou, Bénin · Formation indépendante · Tes résultats dépendent de ton travail.</span><a href="https://wa.me/2290152024486?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20l%27Atelier%20Skills." style="color:var(--or2)">Une question ? WhatsApp</a></footer>
 <div id="cvm" hidden><img id="cvBig" alt="Ta carte d'apprenti"><p>Si l'image ne s'est pas téléchargée, appuie longuement dessus pour l'enregistrer, puis partage-la en statut WhatsApp.</p><button class="ab" type="button" onclick="this.parentElement.hidden=true">Fermer</button></div>
 </div>
 <script>
@@ -392,9 +392,9 @@ $("dlp").onclick=async()=>{if(!S)return;if(!C.paid.includes(S.id)){if(C.solde<1)
   const inner=new JSZip(),d=inner.folder(S.slug);d.file("SKILL.md",S.md);if(S.ref)d.folder("references").file("guide.md",S.ref);
   const skz=await inner.generateAsync({type:"uint8array"});
   const gptTxt=S.md.replace(/^---[\s\S]*?---\n/,"")+(S.ref?"\n\n=== LE GUIDE COMPLET ===\n"+S.ref:"");
-  const guide=`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Installer ${S.title}</title><body style="font-family:system-ui,sans-serif;max-width:640px;margin:auto;padding:24px;line-height:1.55;color:#1c1c22"><h1>Installer « ${S.title} »</h1><h2>Dans Claude (recommandé)</h2><ol><li>Paramètres → Capacités : active « Créer et modifier des fichiers » (exécution de code).</li><li>Va dans Personnaliser → Skills.</li><li>Appuie sur « + », puis « Créer un skill », puis « Importer un skill ».</li><li>Choisis le fichier <b>${S.slug}.zip</b>, tel quel, sans l'ouvrir.</li><li>Pose ta première question : Claude applique la méthode.</li></ol><h2>Dans ChatGPT</h2><ol><li>Crée un projet (ou un GPT personnalisé).</li><li>Ouvre INSTRUCTIONS-CHATGPT.txt et copie tout le texte.</li><li>Colle-le dans les instructions du projet ou du GPT.</li><li>Pose ta première question.</li></ol><p style="color:#666">Les noms des menus peuvent changer avec le temps.</p></body></html>`;
+  const guide=`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Installer ${S.title}</title><body style="font-family:system-ui,sans-serif;max-width:640px;margin:auto;padding:24px;line-height:1.55;color:#1c1c22"><h1>Installer « ${S.title} »</h1><h2>Dans Claude (recommandé)</h2><ol><li>Paramètres → Capacités : active « Créer et modifier des fichiers » (exécution de code).</li><li>Va dans Personnaliser → Skills.</li><li>Appuie sur « + », puis « Créer un skill », puis « Importer un skill ».</li><li>Choisis le fichier <b>${S.slug}.zip</b>, tel quel, sans l'ouvrir.</li><li>Pose ta première question : Claude applique la méthode.</li></ol><h2>Dans ChatGPT</h2><ol><li>Crée un projet (ou un GPT personnalisé).</li><li>Ouvre INSTRUCTIONS-CHATGPT.txt et copie tout le texte.</li><li>Colle-le dans les instructions du projet ou du GPT.</li><li>Pose ta première question.</li></ol></body></html>`;
   const pack=new JSZip();pack.file(`${S.slug}.zip`,skz);pack.file("GUIDE-INSTALLATION.html",guide);pack.file("INSTRUCTIONS-CHATGPT.txt",gptTxt);
-  pack.file("LIS-MOI.txt",`Pack « ${S.title} »\n\n1. ${S.slug}.zip : le skill à installer dans Claude (ne pas l'ouvrir).\n2. GUIDE-INSTALLATION.html : les étapes pour tes acheteurs.\n3. INSTRUCTIONS-CHATGPT.txt : la version à coller dans ChatGPT.\n\nRelis et ajuste le skill avant de le vendre. Aucun gain n'est garanti.\nOne Person Intelligence · onepersonintelligence.com\n`);
+  pack.file("LIS-MOI.txt",`Pack « ${S.title} »\n\n1. ${S.slug}.zip : le skill à installer dans Claude (ne pas l'ouvrir).\n2. GUIDE-INSTALLATION.html : les étapes pour tes acheteurs.\n3. INSTRUCTIONS-CHATGPT.txt : la version à coller dans ChatGPT.\n\nRelis et ajuste le skill avant de le vendre. Bonne vente !\nOne Person Intelligence · onepersonintelligence.com\n`);
   const blob=await pack.generateAsync({type:"blob"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=`pack-${S.slug}.zip`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
   $("m3").textContent="";etat()}
  catch(err){$("dlp").textContent="Réessayer le téléchargement";$("m3").textContent="Le téléchargement a échoué. Vérifie ta connexion et réessaie. Bloqué ? Écris-nous sur WhatsApp."}};
