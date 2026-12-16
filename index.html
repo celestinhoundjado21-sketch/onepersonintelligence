@@ -436,6 +436,10 @@ body.botopen #botb{display:none}
 .llinks{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:20px}
 .lsec .crest{margin-top:0}
 .opt{width:100%;text-align:left;color:var(--ink);cursor:pointer;font-family:var(--b)}
+.opt.ghost{background:transparent;border-style:dashed;opacity:.85}.opt.ghost b em{font-style:normal;font-weight:600;color:var(--mut,#9aa3bd);font-size:.85em}
+.learn{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:18px;border:1px dashed rgba(255,255,255,.18);background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer}
+.learn>span:first-child{font-size:26px}.learn b{display:block;font-size:15px}.learn small{display:block;margin-top:3px;font-size:13px;opacity:.7}.learn i{margin-left:auto;font-style:normal;font-size:22px;opacity:.6}
+
 .sm{display:block;margin:8px auto 0}
 body.fabon #botb{bottom:88px}
 #fab{display:none}#fab.on{display:block}
@@ -507,10 +511,7 @@ body.fabon #botb{bottom:88px}
  </ol>
 </section>
 <section class="lsec rv">
-<button class="crest" type="button" data-go="formation">
-<svg class="crs" viewBox="0 0 120 140" aria-hidden="true"><path d="M60 4 112 20v44c0 34-22 58-52 72C30 122 8 98 8 64V20z" fill="url(#gold)" stroke="#7a5510" stroke-width="2"/><path d="M60 14 102 27v37c0 28-18 48-42 60-24-12-42-32-42-60V27z" fill="#14204a"/><path d="M60 46 94 60 60 74 26 60z" fill="url(#gold)"/><path d="M40 66v14c0 6 9 11 20 11s20-5 20-11V66l-20 8z" fill="url(#gold)"/><path d="M90 62v20" stroke="#e9c262" stroke-width="3"/><circle cx="90" cy="85" r="4" fill="#e9c262"/></svg>
-<span class="crt"><em>FORMATION</em><b>Atelier Skills</b><span>10 leçons · 7 bonus · diplôme à la fin</span><strong>9 900 FCFA <i>›</i></strong></span>
-</button>
+<button class="learn" type="button" data-go="formation"><span>🎓</span><span><b>Envie d'apprendre à créer tes skills toi-même ?</b><small>Formation Atelier Skills · optionnelle</small></span><i>›</i></button>
 <section class="who"><span class="wav"><img src="createur.jpg" alt="Celestin Mickael Houndjado" width="120" height="120"></span><div><b>Créé par Celestin Mickael Houndjado</b><span>Entrepreneur à Cotonou, Bénin. Une question ? <a class="wl" data-w="Bonjour Mickael, j'ai une question sur l'outil" href="#">Écris-moi sur WhatsApp</a>.</span></div></section>
 <section class="faq"><h3>Questions fréquentes</h3>
 <details><summary>C'est quoi un skill ?</summary><p>C'est ta méthode installée dans une IA (Claude ou ChatGPT). Au lieu de lire ton guide, ton client pose sa question, et l'IA applique ta méthode à sa situation, étape par étape.</p></details>
@@ -599,9 +600,10 @@ body.fabon #botb{bottom:88px}
 <footer>One Person Intelligence · Cotonou, Bénin</footer>
 </div>
 <div class="fab" id="fab"><button class="bigbtn" type="button" id="hgo2">Commencer →</button></div>
-<div id="sheet" hidden><div class="in"><h3>Par où commences-tu ?</h3><p>Dans les deux cas, tu vois ton skill avant de payer.</p>
- <button class="opt" type="button" data-go="p1"><span class="e">📄</span><span><b>J'ai déjà un guide PDF</b><span>Je le transforme en skill</span></span></button>
- <button class="opt" type="button" data-go="p2"><span class="e">✍️</span><span><b>Je pars de zéro</b><span>Je réponds à 10 questions</span></span></button>
+<div id="sheet" hidden><div class="in"><h3>Ton atelier</h3><p>Dans tous les cas, tu vois ton skill avant de payer.</p>
+ <button class="opt" type="button" data-go="p1"><span class="e">📄</span><span><b>Transformer mon PDF</b><span>J'ai déjà un guide : il devient un skill</span></span></button>
+ <button class="opt" type="button" data-go="p2"><span class="e">✍️</span><span><b>Créer mon skill</b><span>Pas de PDF : je réponds à 10 questions</span></span></button>
+ <button class="opt ghost" type="button" data-go="formation"><span class="e">🎓</span><span><b>Apprendre <em>· optionnel</em></b><span>La formation pour créer tes skills toi-même</span></span></button>
  <button class="sm lnk" type="button" data-go="code">J'ai déjà mon code d'activation</button></div></div>
 <button id="botb" type="button" aria-label="Ouvrir l'assistant"><span>💬</span><b>Une question ?</b></button>
 <div id="bot" hidden role="dialog" aria-label="Assistant de l'outil"><div class="bth"><span class="bav">⚡</span><div><b>Assistant de l'outil</b><small>Réponses préparées · sans IA · WhatsApp si besoin</small></div><button type="button" id="botx" aria-label="Fermer">×</button></div>
