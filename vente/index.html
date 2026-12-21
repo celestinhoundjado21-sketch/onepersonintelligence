@@ -602,6 +602,7 @@ setFear(0);
   var API="https://opi-agent-minimal.romancebergachie60.workers.dev";
   var KC="opi_carte", KP="opi_panier";
   var box=document.getElementById("rech"), msg=document.getElementById("rMsg"), form=document.getElementById("rechForm"), go=document.getElementById("rGo");
+  if(location.hash==="#recharge")box.hidden=false;
   function lire(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
   function ecrire(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function dire(t,cls){msg.textContent=t;msg.className="msg"+(cls?" "+cls:"")}
@@ -621,20 +622,8 @@ setFear(0);
     appel("GET","/api/recharge/solde?person_id="+encodeURIComponent(c.person_id)+"&jeton="+encodeURIComponent(c.jeton))
       .then(function(d){if(d&&d.ok)montrerSolde(d.solde);else carteSolde.textContent="Solde non vérifié pour le moment."}).catch(function(){carteSolde.textContent="Solde non vérifié pour le moment."});
   }
-  // Consomme 1 crédit côté serveur, puis ouvre l'outil existant avec le même crédit (solde local de l'outil).
-  useT.addEventListener("click",function(){
-    var c=lire(KC); if(!c)return;
-    useT.disabled=true; useMsg.textContent="Transformation en cours…";
-    appel("POST","/api/transformer",{person_id:c.person_id,jeton:c.jeton})
-      .then(function(d){
-        if(!(d&&d.ok)){useT.disabled=false;useMsg.className="msg err";useMsg.textContent=(d&&d.raison)||d&&d.erreur||"Transformation refusée. Rien n'a été consommé.";afficherSolde(c);return}
-        montrerSolde(d.solde);
-        var oc=lire("opi-carte")||{codes:[],solde:0,paid:[]};
-        oc.solde=(oc.solde||0)+1; ecrire("opi-carte",oc);
-        useMsg.className="msg ok"; useMsg.textContent="Transformation validée. Choisis ton PDF dans l'outil.";
-        window.location.href="/#p1";
-      }).catch(function(){useT.disabled=false;useMsg.className="msg err";useMsg.textContent="Transformation impossible pour le moment. Rien n'a été consommé sans confirmation."});
-  });
+  // Le débit n'a lieu qu'à la vraie transformation, dans l'outil (« Télécharger mon pack »). Ici, on ouvre l'outil.
+  useT.addEventListener("click",function(){ window.location.href="/#p1"; });
   function verifierPanier(p){
     box.hidden=false;
     dire("Vérification du paiement…");
