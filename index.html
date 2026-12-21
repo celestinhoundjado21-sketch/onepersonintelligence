@@ -445,6 +445,8 @@ body.fabon #botb{bottom:88px}
 #fab{display:none}#fab.on{display:block}
 .uni{text-align:center}.uni h1{margin:6px 0 22px}
 @media(min-width:1000px){.uni .float{width:min(100%,560px)}.stage{max-width:620px;margin:0 auto}.vs{max-width:760px;margin:0 auto}.road{max-width:760px}}
+.pv-flou{filter:blur(4px);user-select:none;color:#6b5a3e}
+.affiche{display:block;width:100%;height:auto;border-radius:18px;margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -518,7 +520,7 @@ body.fabon #botb{bottom:88px}
 <details><summary>Il faut savoir coder ?</summary><p>Non. Tu importes ton guide PDF, ou tu réponds à 10 questions. L'outil prépare ton skill, le guide d'installation illustré et ta fiche de vente.</p></details>
 <details><summary>Mes clients doivent avoir Claude ?</summary><p>Le skill s'installe dans Claude, y compris avec un compte gratuit. Sinon, ton client peut copier ses instructions dans un projet ChatGPT. Le guide illustré montre les deux.</p></details>
 </section>
-<div class="llinks"><button class="lnk" type="button" data-go="code">🔑 J'ai déjà mon code d'activation</button><button class="lnk" type="button" id="goF">🎓 Déjà inscrit à la formation ? Entrer avec mon code</button><button class="lnk" type="button" data-go="debut">📘 Débutant ? Le guide illustré</button></div>
+<div class="llinks"><button class="lnk" type="button" id="goF">🎓 Déjà inscrit à la formation ? Entrer avec mon code</button><button class="lnk" type="button" data-go="debut">📘 Débutant ? Le guide illustré</button></div>
 </section>
 </main>
 
@@ -526,6 +528,7 @@ body.fabon #botb{bottom:88px}
 <section id="p1" class="view" hidden>
 <button class="back" type="button">← Retour</button>
 <h2>Transformer mon PDF en skill</h2>
+<img class="affiche" src="affiche-pdf-skill.jpg" alt="Du PDF au skill : ton guide devient un outil qui répond à tes clients" width="1344" height="756" loading="lazy">
 <button class="lnk deb2" type="button" data-go="debut">📘 Jamais créé de skill ? Le guide illustré</button>
 <div class="pan">
 <label class="drop"><input type="file" id="pdf" accept="application/pdf"><span class="dic">📄</span><b id="dropT">Choisis ton guide PDF</b><span id="dropS">Il reste sur ton téléphone : rien n'est envoyé</span></label>
@@ -536,6 +539,7 @@ body.fabon #botb{bottom:88px}
 <p class="msg" id="m1"></p>
 </div>
 <div class="out" id="o1" hidden></div>
+<div class="out" id="pro" hidden></div>
 </section>
 
 <!-- PARCOURS 2 -->
@@ -574,14 +578,8 @@ body.fabon #botb{bottom:88px}
 <button class="back" type="button">← Retour</button>
 <h2>Activer ma carte</h2>
 <div class="pan">
-<p class="how">Recharge ta carte : le crédit s'ajoute après paiement vérifié. Les codes déjà reçus restent valables.</p>
-<div class="cdr"><input id="cd" placeholder="Mon code" autocomplete="off" autocapitalize="characters"><button class="ab" type="button" id="cdb">Valider</button></div>
-<p class="msg" id="m3"></p>
+<p class="how">Recharge ta carte : le crédit s'ajoute après paiement vérifié par le serveur.</p>
 <a class="btn" id="act" href="/vente/#recharge">Recharger ma carte · 2 000 FCFA</a>
-<div class="par"><b>Parrainage : 5 activations = la formation offerte</b>
-<ol><li>Copie ton lien personnel et partage-le.</li><li>Ton filleul ouvre le lien, crée son skill et active sa carte (2 000 FCFA).</li><li>Après son paiement, il te signale sur WhatsApp grâce au bouton prévu : nous tenons le compte.</li><li>À 5 activations payées, la formation Atelier Skills (9 900 FCFA) t'est offerte.</li></ol>
-<button class="ab" type="button" id="cpl">Copier mon lien de parrainage</button></div>
-<p class="msg" id="m4"></p>
 </div>
 </section>
 
@@ -604,7 +602,7 @@ body.fabon #botb{bottom:88px}
  <button class="opt" type="button" data-go="p1"><span class="e">📄</span><span><b>Transformer mon PDF</b><span>J'ai déjà un guide : il devient un skill</span></span></button>
  <button class="opt" type="button" data-go="p2"><span class="e">✍️</span><span><b>Créer mon skill</b><span>Pas de PDF : je réponds à 10 questions</span></span></button>
  <button class="opt ghost" type="button" data-go="formation"><span class="e">🎓</span><span><b>Apprendre <em>· optionnel</em></b><span>La formation pour créer tes skills toi-même</span></span></button>
- <button class="sm lnk" type="button" data-go="code">J'ai déjà mon code d'activation</button></div></div>
+</div></div>
 <button id="botb" type="button" aria-label="Ouvrir l'assistant"><span>💬</span><b>Une question ?</b></button>
 <div id="bot" hidden role="dialog" aria-label="Assistant de l'outil"><div class="bth"><span class="bav">⚡</span><div><b>Assistant de l'outil</b><small>Réponses préparées · sans IA · WhatsApp si besoin</small></div><button type="button" id="botx" aria-label="Fermer">×</button></div>
 <div class="btm" id="btm"></div><div class="btc" id="btc"></div>
@@ -614,7 +612,6 @@ body.fabon #botb{bottom:88px}
 {
 const $=id=>document.getElementById(id);
 const WA="2290152024486";
-const HASHES=["0c9d94c51a2ec20767dcd94a1f1afb4c6f5c50c1c039052be5f8b4dff289fdd0"];
 const LS={g(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const Q=new URLSearchParams(location.search);
@@ -623,7 +620,7 @@ const par=clean(Q.get("parrain")).slice(0,24);if(par)LS.s("opi-parrain",par);
 const PARRAIN=LS.g("opi-parrain","");
 let C=LS.g("opi-carte",{codes:[],solde:0,paid:[]});
 const API="https://opi-agent-minimal.romancebergachie60.workers.dev";
-const tot=()=>(C.solde||0)+(C.srv||0);
+const tot=()=>C.srv||0; // serveur seul fait foi : le solde local ancien n'est plus compté
 let S=null;
 const me=()=>clean($("pn").value),met=()=>clean($("mt").value);
 const wa=t=>`https://wa.me/${WA}?text=`+encodeURIComponent(t+(PARRAIN?` (Parrain : ${PARRAIN})`:""));
@@ -638,7 +635,7 @@ function eng(el,txt,plain,step=55,delay=0){if(el.dataset.v===txt&&!el.dataset.fo
  const run=i=>{if(i>=txt.length)return;const c=document.createElement("i");c.className="gch";c.textContent=txt[i];el.appendChild(c);el._t=setTimeout(()=>run(i+1),step)};
  el._t=setTimeout(()=>run(from),delay)}
 let numT=null;
-function carte(first){const n=me(),m=met(),on=C.codes.length>0;
+function carte(first){const n=me(),m=met(),on=tot()>0;
  Q$(".cards [data-nm]",e=>eng(e,n?n.toUpperCase():"TON PRÉNOM",!n,first?70:40,first?350:0));Q$("[data-me]",e=>e.textContent=m||"Ton métier");Q$("[data-dt]",e=>e.textContent=DT);Q$("[data-bar]",e=>e.style.width=Math.min(100,tot()*25)+"%");
  clearTimeout(numT);numT=setTimeout(()=>Q$(".cards [data-num]",(e,i)=>{if(n){const v=hash(n+(i?"#2":""));eng(e,`AS ${D.getFullYear()} ${1000+v%9000} ${1000+Math.floor(v/9000)%9000}`,false,32,first?250+i*150:0)}else eng(e,`AS ${D.getFullYear()} •••• ••••`,true)}),first?0:450);
  Q$("[data-st]",e=>e.textContent=on?"✓ BRONZE · ACTIVÉE":"BRONZE · NON ACTIVÉE");Q$("[data-card]",e=>e.classList.toggle("on",on));
@@ -663,15 +660,7 @@ if(qn){$("pn").value=qn.charAt(0).toUpperCase()+qn.slice(1);$("wel").textContent
 if(qm)$("mt").value=qm;
 $("pn").addEventListener("input",carte);$("mt").addEventListener("input",carte);
 /* ---------- activation par code ---------- */
-async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-async function valider(inp,msg){const c=(inp.value||"").trim().toUpperCase().replace(/\s+/g,"");if(!c)return;
- const h=await sha(c);if(!HASHES.includes(h)){msg.textContent="Code non reconnu. Vérifie le code reçu après ton paiement Maketou.";return}
- if(C.codes.includes(h)){msg.textContent="Ce code est déjà utilisé sur cet appareil. Pour une nouvelle transformation, recharge ta carte.";return}
- C.codes.push(h);C.solde++;LS.s("opi-carte",C);inp.value="";carte();celebrate();
- msg.textContent=S?"Carte activée ✓ Ton pack est prêt.":"Carte activée ✓ Choisis maintenant « Transformer mon PDF » ou « Créer mon skill sans PDF ».";
- if(PARRAIN){const a=document.createElement("a");a.className="wl";a.target="_blank";a.textContent=" Prévenir sur WhatsApp (parrain : "+PARRAIN+")";a.href=wa(`Bonjour, je suis ${me()||"…"}, je viens d'activer ma carte d'apprenti.`);msg.appendChild(a)}
- if(S){if(msg===$("m3"))go(S.box==="o1"?"p1":"p2");render();const nm=$(S.box).querySelector("[data-m]");if(nm)nm.textContent="Carte activée ✓ Ton pack est prêt."}}
-$("cdb").onclick=()=>valider($("cd"),$("m3"));
+
 /* navigation */
 const VIEWS=["home","p1","p2","formation","code","guide","debut"];
 function go(v,push=true){if(!VIEWS.includes(v))v="home";VIEWS.forEach(x=>$(x).hidden=x!==v);if(push&&location.hash!=="#"+v)history.pushState(null,"",v==="home"?location.pathname+location.search:"#"+v);scrollTo(0,0)}
@@ -732,10 +721,54 @@ Il faut toujours goûter avant de servir.
 Chapitre 5 : Les erreurs à éviter
 Ne sale pas la sauce trop tôt avec un poisson déjà salé. Ne couvre pas le gombo pendant la cuisson.`;
 $("ex1").onclick=()=>{PDF={lines:EX1,raw:EX1,name:"exemple",pages:1};$("dropT").textContent="Guide d'exemple : Cuisine du soir";$("dropS").textContent="chargé · prêt à transformer";$("sn").value="Cuisine du soir";$("pr").value="Trouver quoi cuisiner ce soir avec ce qu'on a déjà, avec les quantités et les étapes.";$("m1").textContent=""};
-$("go1").onclick=()=>{if(!PDF){$("m1").textContent="Choisis d'abord ton PDF, ou lance l'exemple.";return}
- const M=G.fromPDF(PDF.lines,{title:$("sn").value,promise:$("pr").value,metier:met(),raw:PDF.raw});
- if(!M.chapters.length){$("m1").textContent="Je n'ai pas trouvé assez de texte structuré dans ce PDF. Essaie avec un autre export.";return}
- S={...M,id:"p1-"+M.slug+"-"+PDF.raw.length,box:"o1"};save();transformFX("p1",M.chapters.map(c=>c.title),render)};
+/* ---------- transformateur pro : moteur serveur, aperçu verrouillé, débit au déblocage ---------- */
+function proAppel(m,chemin,corps){return fetch(API+chemin,{method:m,headers:corps?{"content-type":"application/json"}:{},body:corps?JSON.stringify(corps):undefined}).then(r=>r.json().catch(()=>({ok:false,erreur:"réponse invalide"})))}
+async function proCarte(){let c=LS.g("opi_carte",null);if(c&&c.person_id&&c.jeton)return c;const d=await proAppel("POST","/api/carte/creer",{});if(!(d&&d.ok&&d.person_id&&d.jeton))throw new Error(d&&d.erreur||"carte non créée");c={person_id:d.person_id,jeton:d.jeton};LS.s("opi_carte",c);return c}
+let PRO=null;
+const proMsg=t=>{$("m1").textContent=t};
+function proAfficher(a,solde){
+ const b=$("pro");b.hidden=false;
+ const ex=a.exemple||{};
+ b.innerHTML=`<h3>${esc(a.metier||"Ton skill")}</h3><p>${esc(a.promesse||"")}</p><p>${esc(a.role||"")}</p>
+ <div class="how"><b>Exemple de réponse de ton skill</b><p><i>${esc(ex.question||"")}</i></p><p>${esc(ex.reponse||"")}</p></div>
+ <div class="how"><b>Verrouillé jusqu'au déblocage</b><ul>${(a.sections_verrouillees||[]).map(x=>`<li class="pv-flou">${esc(x)}</li>`).join("")}</ul></div>
+ <div id="proAct"></div>
+ <button class="lnk" type="button" data-go="guide">📘 Voir le guide d'installation avant d'acheter</button>`;
+ const act=b.querySelector("#proAct");
+ if(solde>=1){act.innerHTML='<button class="btn" type="button" id="proDeb">Débloquer le pack · 1 transformation</button><p class="msg" id="proMsg"></p>';$("proDeb").onclick=proDebloquer}
+ else{act.innerHTML='<a class="btn" href="/vente/#recharge">Recharger 2 000 FCFA pour débloquer</a><p class="msg">Le pack se débloque après recharge. Rien n\'est débité avant.</p>'}
+ b.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>go(x.dataset.go));
+}
+async function proSolde(c){const d=await proAppel("GET",`/api/recharge/solde?person_id=${encodeURIComponent(c.person_id)}&jeton=${encodeURIComponent(c.jeton)}`);return d&&d.ok?d.solde:0}
+async function proDebloquer(){
+ const m=$("proMsg");m.textContent="Déblocage en cours…";
+ const c=LS.g("opi_carte",null);
+ const d=await proAppel("POST","/api/pro/debloquer",{person_id:c.person_id,jeton:c.jeton,id:PRO.id});
+ if(!d.ok){m.textContent=d.erreur||"Déblocage impossible, rien n'a été débité.";return}
+ m.textContent="Pack prêt ✓ Préparation du fichier…";
+ await load("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js");
+ const z=new JSZip(),dossier=PRO.slug;
+ Object.entries(d.pack).forEach(([nom,txt])=>z.folder(dossier).file(nom,txt));
+ const blob=await z.generateAsync({type:"blob"}),u=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=u;a.download=`pack-${dossier}.zip`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+ m.textContent="Pack téléchargé ✓ Regarde dans tes téléchargements.";
+}
+$("go1").onclick=async()=>{
+ if(!PDF){proMsg("Choisis d'abord ton PDF, ou lance l'exemple.");return}
+ proMsg("Le moteur lit ton guide et prépare ton aperçu… (cela peut prendre une minute)");
+ $("go1").disabled=true;
+ try{
+  const c=await proCarte();
+  const d=await proAppel("POST","/api/pro/creer",{person_id:c.person_id,jeton:c.jeton,texte:PDF.raw,nom:$("sn").value,promesse:$("pr").value});
+  if(!d.ok){proMsg(d.erreur||"Aperçu impossible, rien n'a été débité.");return}
+  const slug=($("sn").value||"skill").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"skill";
+  PRO={id:d.id,slug};
+  const solde=await proSolde(c);
+  proMsg("Aperçu prêt ✓");
+  proAfficher(d.apercu,solde);
+ }catch(e){proMsg("Impossible de préparer l'aperçu ici. Vérifie ta connexion et réessaie.")}
+ finally{$("go1").disabled=false}
+};
 /* ---------- parcours 2 ---------- */
 const QS=[["Ton métier, ou ton idée ?","Même si tu débutes : le domaine dans lequel tu as un savoir à transmettre.","Ex. : couturière, éleveur de poulets, vendeuse de savon…",["Couture","Cuisine","Élevage","Commerce","Beauté"]],
 ["Pour qui est ton skill ?","La personne qui va l'acheter et l'utiliser.","Ex. : les couturières qui débutent",["Les débutants","Les commerçants","Les mamans","Les étudiants"]],
@@ -766,12 +799,11 @@ function render(){if(!S)return;["o1","o2"].forEach(b=>{if(b!==S.box){$(b).hidden
  <h4 class="sk-h">Exemple : ton skill répond à un client</h4>
  <div class="exm"><p class="exq"><span>Le client</span>${esc(ex.q)}</p><div class="exa"><span>Ton skill</span>${esc(ex.a).replace(/\n/g,"<br>")}</div></div>
  ${paid?`<p class="mini">Le pack complet est débloqué.</p>`:`<div class="prv lk"><pre>${esc("## Avant de répondre, pose ces questions\n"+fake(5)+"\n\n## La méthode, partie par partie\n"+fake(9)+"\n\n## Exemple 2\n"+fake(6)+"\n\n## Ce que tu ne fais pas\n"+fake(3))}</pre><div class="lko"><span>🔒 Débloqué à l'activation</span></div></div>`}
- ${can?`<label class="lab">Ton numéro WhatsApp pour tes clients <small>(facultatif, pour les cas particuliers)</small><input data-wa inputmode="tel" placeholder="Ex. : +229 01 00 00 00 00" value="${esc(LS.g("opi-wa",""))}"></label><label class="lab">Ton prix de vente en FCFA <small>(facultatif, pour ta fiche de vente)</small><input data-px inputmode="numeric" placeholder="Ex. : 3 000" value="${esc(LS.g("opi-px",""))}"></label><button class="btn" type="button" data-dl>${paid?"Télécharger mon pack":"Télécharger mon pack · utilise 1 transformation"}</button>${paid?`<button class="ab" type="button" data-gd>Récupérer, installer, vendre : le guide</button>`:""}`:`<p class="how">Recharge ta carte : le crédit s'ajoute après paiement vérifié.</p><a class="btn" href="/vente/#recharge">Recharger ma carte · 2 000 FCFA</a><div class="cdr"><input data-ci placeholder="J'ai mon code" autocomplete="off" autocapitalize="characters"><button class="ab" type="button" data-cv>Valider</button></div>`}
+ ${can?`<label class="lab">Ton numéro WhatsApp pour tes clients <small>(facultatif, pour les cas particuliers)</small><input data-wa inputmode="tel" placeholder="Ex. : +229 01 00 00 00 00" value="${esc(LS.g("opi-wa",""))}"></label><label class="lab">Ton prix de vente en FCFA <small>(facultatif, pour ta fiche de vente)</small><input data-px inputmode="numeric" placeholder="Ex. : 3 000" value="${esc(LS.g("opi-px",""))}"></label><button class="btn" type="button" data-dl>${paid?"Télécharger mon pack":"Télécharger mon pack · utilise 1 transformation"}</button>${paid?`<button class="ab" type="button" data-gd>Récupérer, installer, vendre : le guide</button>`:""}`:`<p class="how">Recharge ta carte : le crédit s'ajoute après paiement vérifié.</p><a class="btn" href="/vente/#recharge">Recharger ma carte · 2 000 FCFA</a>`}
  <p class="msg" data-m></p>
  <div class="gsb" data-gsb></div>`;
  const dl=o.querySelector("[data-dl]");if(dl)dl.onclick=()=>{LS.s("opi-wa",clean(o.querySelector("[data-wa]").value));LS.s("opi-px",clean(o.querySelector("[data-px]").value));pack(o)};
- const cv=o.querySelector("[data-cv]");if(cv)cv.onclick=()=>valider(o.querySelector("[data-ci]"),o.querySelector("[data-m]"));
- const gd=o.querySelector("[data-gd]");if(gd)gd.onclick=()=>{story($("gview"),"r");go("guide")};
+  const gd=o.querySelector("[data-gd]");if(gd)gd.onclick=()=>{story($("gview"),"r");go("guide")};
  story(o.querySelector("[data-gsb]"));
  o.scrollIntoView({behavior:"smooth",block:"start"})}
 /* ---------- guide illustré (images) ---------- */
@@ -803,8 +835,7 @@ async function debiterTransformation(){
 async function pack(o){
  if(!C.paid.includes(S.id)){
   if(tot()<1){render();return}
-  if((C.solde||0)>0){C.solde--}
-  else{const r=await debiterTransformation();if(!r.ok){const mm=o.querySelector("[data-m]");if(mm)mm.textContent=r.raison;return}C.srv=r.solde}
+  const r=await debiterTransformation();if(!r.ok){const mm=o.querySelector("[data-m]");if(mm)mm.textContent=r.raison;return}C.srv=r.solde;
   C.paid.push(S.id);LS.s("opi-carte",C);carte()
  }
  const m=o.querySelector("[data-m]"),b=o.querySelector("[data-dl]");if(b)b.textContent="Préparation du pack…";
@@ -905,7 +936,7 @@ if(!me())0;})();
   {k:["vend","boutique","chariow","gumroad","client","marketing","publier","fiche de vente","prix de vente"],f:()=>steps("s","Ton skill se vend comme un produit digital. Voici comment :")},
   {k:["creer","commencer","transformer","importer","10 questions","dix questions","sans pdf","nouveau skill","faire un skill","creation"],f:()=>say("Deux façons de créer ton skill :\n1. Tu as un guide PDF : « Transformer mon PDF », tu l'importes, tu donnes un nom, tu touches « Transformer en skill ».\n2. Tu n'as pas de PDF : « Créer mon skill sans PDF », tu réponds à 10 questions simples sur ton métier.\nDans les deux cas, tu vois l'aperçu avant de payer.",[["Transformer mon PDF",goV("p1")],["10 questions",goV("p2")]])},
   {k:["formation","atelier","lecon","cours","apprendre","diplome","certificat"],f:()=>say("La formation Atelier Skills (9 900 FCFA) t'apprend à créer toi-même tes skills : 10 leçons de 3 à 5 minutes, 1 exercice par leçon, 7 bonus et ton diplôme à la fin. La leçon 1 est gratuite sur WhatsApp. Si tu as déjà ton code ATELIER-…, entre-le sur l'écran Formation.",[["Voir la formation",goV("formation")]])},
-  {k:["parrain","filleul","lien perso","offert","gratuit"],f:()=>say("Parrainage : copie ton lien personnel (écran « J'ai mon code ») et partage-le. Quand un filleul active sa carte, il te signale sur WhatsApp et nous tenons le compte. À 5 activations payées, la formation t'est offerte.",[["Mon lien de parrainage",goV("code")]])},
+  {k:["parrain","filleul","lien perso","offert","gratuit"],f:()=>say("Le parrainage n'est pas encore ouvert sur cet outil. Rien à copier pour l'instant.")},
   {k:["securi","donnees","envoye","confidentiel","prive"],f:()=>say("Ton PDF reste sur ton appareil : la transformation se fait dans ton navigateur, rien n'est envoyé à un serveur.")},
   {k:["whatsapp","humain","parler","contact","appeler","numero","aide"],f:()=>say("Tu peux écrire à l'équipe sur WhatsApp, on te répond :",[["Écrire sur WhatsApp",wa("Bonjour, j'ai une question sur l'outil One Person Intelligence.")]])}];
  const CH=[["C'est quoi un skill ?","c'est quoi un skill"],["Créer mon skill","creer"],["Activer ma carte","activer"],["Récupérer mon pack","telecharger"],["Installer dans Claude","installer claude"],["Installer dans ChatGPT","chatgpt"],["Vendre mon skill","vendre"],["Mon PDF ne marche pas","pdf ne marche"],["La formation","formation"],["Parler à un humain","whatsapp"]];
@@ -922,8 +953,6 @@ carte(true);$("mt").addEventListener("change",save);
 /* ---------- formation, WhatsApp, parrainage ---------- */
 $("l1").onclick=e=>{e.currentTarget.href=wa(`Bonjour, je suis ${me()||"…"}${met()?" ("+met()+")":""}. Je veux recevoir la leçon 1 gratuite de l'Atelier Skills.`)};
 document.querySelectorAll(".wl").forEach(a=>a.onclick=()=>{a.href=wa(`${a.dataset.w}${S?" (skill : "+S.title+")":""}. Je suis ${me()||"…"}.`);a.target="_blank"});
-$("cpl").onclick=async()=>{const n=me();if(!n){$("m4").textContent="Écris d'abord ton prénom tout en haut.";$("pn").focus();return}
- const link=`https://onepersonintelligence.com/?parrain=${encodeURIComponent(n)}`;try{await navigator.clipboard.writeText(link);$("m4").textContent="Lien copié ✓ "+link}catch(e){$("m4").textContent="Ton lien : "+link}};
 }
 </script>
 </body>
