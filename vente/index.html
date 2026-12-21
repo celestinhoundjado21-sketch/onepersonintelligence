@@ -208,7 +208,7 @@ footer b{color:var(--green-d)}
  .mini p{animation:none;opacity:1;transform:none}
 }
 .rech{margin:18px auto;max-width:420px;background:var(--paper);border:2px solid var(--green);border-radius:17px;padding:16px;text-align:left}
-.rech[hidden]{display:none}
+.rech[hidden],#useT[hidden],#needR[hidden]{display:none}
 .rech h3{margin:0 0 6px;color:var(--navy);font-size:18px}
 .rech p.intro{margin:0 0 6px;color:var(--muted);font-size:13.5px;line-height:1.45}
 .rech label{display:block;font-size:13px;font-weight:800;margin-top:10px;color:var(--navy)}
@@ -462,6 +462,13 @@ footer b{color:var(--green-d)}
  </div></div>
 </section>
 
+<div id="carteBox" class="rech" hidden>
+ <h3>Ta carte</h3>
+ <p class="intro" id="carteSolde">Solde : …</p>
+ <button class="btn navy" type="button" id="useT" hidden>Utiliser ma transformation</button>
+ <button class="btn ghost" type="button" id="needR" data-recharge hidden>Recharge 2 000 FCFA pour transformer ton guide</button>
+ <div id="useMsg" class="msg" aria-live="polite"></div>
+</div>
 <div id="rech" class="rech" hidden>
  <h3>Recharger 2 000 FCFA</h3>
  <p class="intro">Tes infos servent uniquement au paiement Mobile Money. Le crédit s'ajoute une fois le paiement confirmé.</p>
@@ -602,18 +609,39 @@ setFear(0);
     return fetch(API+chemin,{method:m,headers:corps?{"content-type":"application/json"}:{},body:corps?JSON.stringify(corps):undefined})
       .then(function(r){return r.json().catch(function(){return {ok:false,erreur:"réponse invalide"}})});
   }
+  var carteBox=document.getElementById("carteBox"), carteSolde=document.getElementById("carteSolde"), useT=document.getElementById("useT"), needR=document.getElementById("needR"), useMsg=document.getElementById("useMsg");
+  function montrerSolde(n){
+    carteBox.hidden=false;
+    carteSolde.textContent="Solde : "+n+" transformation(s).";
+    useT.hidden=!(n>=1); needR.hidden=n>=1;
+  }
   function afficherSolde(c){
     if(!c)return;
+    carteBox.hidden=false;
     appel("GET","/api/recharge/solde?person_id="+encodeURIComponent(c.person_id)+"&jeton="+encodeURIComponent(c.jeton))
-      .then(function(d){if(d&&d.ok)dire("Solde : "+d.solde+" transformation(s).","ok")}).catch(function(){});
+      .then(function(d){if(d&&d.ok)montrerSolde(d.solde);else carteSolde.textContent="Solde non vérifié pour le moment."}).catch(function(){carteSolde.textContent="Solde non vérifié pour le moment."});
   }
+  // Consomme 1 crédit côté serveur, puis ouvre l'outil existant avec le même crédit (solde local de l'outil).
+  useT.addEventListener("click",function(){
+    var c=lire(KC); if(!c)return;
+    useT.disabled=true; useMsg.textContent="Transformation en cours…";
+    appel("POST","/api/transformer",{person_id:c.person_id,jeton:c.jeton})
+      .then(function(d){
+        if(!(d&&d.ok)){useT.disabled=false;useMsg.className="msg err";useMsg.textContent=(d&&d.raison)||d&&d.erreur||"Transformation refusée. Rien n'a été consommé.";afficherSolde(c);return}
+        montrerSolde(d.solde);
+        var oc=lire("opi-carte")||{codes:[],solde:0,paid:[]};
+        oc.solde=(oc.solde||0)+1; ecrire("opi-carte",oc);
+        useMsg.className="msg ok"; useMsg.textContent="Transformation validée. Choisis ton PDF dans l'outil.";
+        window.location.href="/#p1";
+      }).catch(function(){useT.disabled=false;useMsg.className="msg err";useMsg.textContent="Transformation impossible pour le moment. Rien n'a été consommé sans confirmation."});
+  });
   function verifierPanier(p){
     box.hidden=false;
     dire("Vérification du paiement…");
     var c=lire(KC);
     appel("GET","/api/recharge/verifier?cart_id="+encodeURIComponent(p.cartId)+"&jeton="+encodeURIComponent(c.jeton))
       .then(function(d){
-        if(d&&d.credite){ecrire(KP,null);dire("Paiement vérifié : +1 crédit. Solde : "+d.solde+" transformation(s).","ok");return}
+        if(d&&d.credite){ecrire(KP,null);dire("Paiement vérifié : +1 crédit. Solde : "+d.solde+" transformation(s).","ok");montrerSolde(d.solde);return}
         if(d&&/inconnu/.test(d.raison||"")){ecrire(KP,null);dire("Ce panier n'est plus valide. Relance la recharge.","err");return}
         if(d&&d.retry_after_s){dire("Vérification trop fréquente. Réessaie dans "+d.retry_after_s+" s.","err");return}
         dire("Paiement pas encore confirmé. Reviens dans un instant : le crédit s'ajoute seulement après confirmation. Si le solde ne monte pas, écris-moi sur WhatsApp.","err");
