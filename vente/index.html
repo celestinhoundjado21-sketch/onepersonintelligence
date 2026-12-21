@@ -207,6 +207,15 @@ footer b{color:var(--green-d)}
  html{scroll-behavior:auto}.bubble{transition:none}.typing i,.live-dot,.bronze::after{animation:none}
  .mini p{animation:none;opacity:1;transform:none}
 }
+.rech{margin:18px auto;max-width:420px;background:var(--paper);border:2px solid var(--green);border-radius:17px;padding:16px;text-align:left}
+.rech[hidden]{display:none}
+.rech h3{margin:0 0 6px;color:var(--navy);font-size:18px}
+.rech p.intro{margin:0 0 6px;color:var(--muted);font-size:13.5px;line-height:1.45}
+.rech label{display:block;font-size:13px;font-weight:800;margin-top:10px;color:var(--navy)}
+.rech input{width:100%;padding:12px;border-radius:12px;border:2px solid #d9e2dc;font:inherit;font-size:16px;margin-top:4px;box-sizing:border-box;background:#fff;color:var(--navy)}
+.rech button[type=submit]{margin-top:14px}
+.rech .msg{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.rech .msg.err{color:#b42318}.rech .msg.ok{color:var(--green-d);font-weight:700}
 </style>
 </head>
 <body>
@@ -256,7 +265,7 @@ footer b{color:var(--green-d)}
   <button class="btn demo" id="btnDemo" type="button">▶&nbsp; Essayer la démo — voir le skill travailler</button>
   <div class="apercu">Tu vois ton skill AVANT de payer — aperçu gratuit, zéro risque.</div>
   <div class="stack">
-   <a class="door a" aria-disabled="true">J'ai déjà un guide PDF<small>Je le transforme en skill prêt à vendre</small><span class="pt">2 000 FCFA</span></a>
+   <a class="door a" href="#recharge" data-recharge>J'ai déjà un guide PDF<small>Je le transforme en skill prêt à vendre</small><span class="pt">Recharger 2 000 FCFA</span></a>
    <a class="door b" href="https://wa.me/2290152024486?text=Bonjour%2C%20je%20veux%20la%20le%C3%A7on%201%20gratuite%20de%20l%27Atelier%20Skills.">Je débute, je n'ai pas de guide<small>Je passe par la formation Atelier Skills</small><span class="pt">9 900 FCFA</span></a>
   </div>
   <div class="trust"><span>Aperçu gratuit avant paiement</span><span>Leçon 1 gratuite</span><span>Mobile Money à l'ouverture</span><span>Vraie personne sur WhatsApp</span></div>
@@ -399,7 +408,7 @@ footer b{color:var(--green-d)}
      <li><span class="ck">✓</span><span>Ta <b>carte d'apprenti à ton prénom</b> + lien personnel</span></li>
      <li><span class="ck">✓</span><span>Ton PDF <b>reste à toi</b> — jamais revendu</span></li>
     </ul>
-    <span class="btn" aria-disabled="true">Bientôt disponible — 2 000 FCFA</span>
+    <button class="btn" type="button" data-recharge>Recharger 2 000 FCFA</button>
     <p class="micro">Tu vois l'aperçu d'abord, gratuitement.</p>
    </article>
    <article class="offer">
@@ -446,12 +455,29 @@ footer b{color:var(--green-d)}
   <div class="final">
    <h3 class="p-title" style="font-size:23px">Arrête de vendre des fichiers.<br>Vends des <span class="g">outils.</span></h3>
    <div class="stack">
-    <span class="btn" aria-disabled="true">Bientôt disponible — 2 000 FCFA</span>
+    <button class="btn" type="button" data-recharge>Recharger 2 000 FCFA</button>
     <a class="btn ghost" href="https://wa.me/2290152024486?text=Bonjour%2C%20je%20veux%20la%20le%C3%A7on%201%20gratuite%20de%20l%27Atelier%20Skills.">Je débute sans guide — 9 900 FCFA</a>
    </div>
   </div>
  </div></div>
 </section>
+
+<div id="rech" class="rech" hidden>
+ <h3>Recharger 2 000 FCFA</h3>
+ <p class="intro">Tes infos servent uniquement au paiement Mobile Money. Le crédit s'ajoute une fois le paiement confirmé.</p>
+ <form id="rechForm" novalidate>
+  <label for="rEmail">Email</label>
+  <input id="rEmail" type="email" autocomplete="email" required>
+  <label for="rPrenom">Prénom</label>
+  <input id="rPrenom" type="text" autocomplete="given-name" required>
+  <label for="rNom">Nom</label>
+  <input id="rNom" type="text" autocomplete="family-name" required>
+  <label for="rTel">Téléphone (Mobile Money)</label>
+  <input id="rTel" type="tel" autocomplete="tel" required>
+  <button class="btn navy" type="submit" id="rGo">Continuer vers le paiement</button>
+ </form>
+ <div id="rMsg" class="msg" aria-live="polite"></div>
+</div>
 
 </main>
 
@@ -462,7 +488,7 @@ footer b{color:var(--green-d)}
 
 <div class="sticky" aria-label="Choisir une porte">
  <div class="sticky-in">
-  <a class="a" aria-disabled="true">J'ai un guide PDF<small>Transformation · bientôt · 2 000 FCFA</small></a>
+  <a class="a" href="#recharge" data-recharge>J'ai un guide PDF<small>Recharger · 2 000 FCFA</small></a>
   <a class="b" href="https://wa.me/2290152024486?text=Bonjour%2C%20je%20veux%20la%20le%C3%A7on%201%20gratuite%20de%20l%27Atelier%20Skills.">Je débute<small>Formation · 9 900 FCFA</small></a>
  </div>
 </div>
@@ -563,6 +589,66 @@ document.querySelectorAll('[data-fear]').forEach(function(b){
   b.addEventListener('click',function(){setFear(+b.dataset.fear)});
 });
 setFear(0);
+
+// ===== Recharge 2 000 FCFA : branchement au serveur (contrat du 2026-12-21) =====
+(function(){
+  var API="https://opi-agent-minimal.romancebergachie60.workers.dev";
+  var KC="opi_carte", KP="opi_panier";
+  var box=document.getElementById("rech"), msg=document.getElementById("rMsg"), form=document.getElementById("rechForm"), go=document.getElementById("rGo");
+  function lire(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+  function ecrire(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function dire(t,cls){msg.textContent=t;msg.className="msg"+(cls?" "+cls:"")}
+  function appel(m,chemin,corps){
+    return fetch(API+chemin,{method:m,headers:corps?{"content-type":"application/json"}:{},body:corps?JSON.stringify(corps):undefined})
+      .then(function(r){return r.json().catch(function(){return {ok:false,erreur:"réponse invalide"}})});
+  }
+  function afficherSolde(c){
+    if(!c)return;
+    appel("GET","/api/recharge/solde?person_id="+encodeURIComponent(c.person_id)+"&jeton="+encodeURIComponent(c.jeton))
+      .then(function(d){if(d&&d.ok)dire("Solde : "+d.solde+" transformation(s).","ok")}).catch(function(){});
+  }
+  function verifierPanier(p){
+    box.hidden=false;
+    dire("Vérification du paiement…");
+    var c=lire(KC);
+    appel("GET","/api/recharge/verifier?cart_id="+encodeURIComponent(p.cartId)+"&jeton="+encodeURIComponent(c.jeton))
+      .then(function(d){
+        if(d&&d.credite){ecrire(KP,null);dire("Paiement vérifié : +1 crédit. Solde : "+d.solde+" transformation(s).","ok");return}
+        if(d&&/inconnu/.test(d.raison||"")){ecrire(KP,null);dire("Ce panier n'est plus valide. Relance la recharge.","err");return}
+        if(d&&d.retry_after_s){dire("Vérification trop fréquente. Réessaie dans "+d.retry_after_s+" s.","err");return}
+        dire("Paiement pas encore confirmé. Reviens dans un instant : le crédit s'ajoute seulement après confirmation. Si le solde ne monte pas, écris-moi sur WhatsApp.","err");
+      }).catch(function(){dire("Vérification impossible pour le moment. Rien n'est crédité sans confirmation.","err")});
+  }
+  document.addEventListener("click",function(e){
+    var t=e.target.closest&&e.target.closest("[data-recharge]");
+    if(!t)return;
+    e.preventDefault();
+    box.hidden=false;
+    box.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var v={email:document.getElementById("rEmail").value.trim(),firstName:document.getElementById("rPrenom").value.trim(),lastName:document.getElementById("rNom").value.trim(),phone:document.getElementById("rTel").value.trim()};
+    if(!v.email||v.email.indexOf("@")<1||!v.firstName||!v.lastName||!v.phone){dire("Remplis email, prénom, nom et téléphone.","err");return}
+    go.disabled=true;dire("Préparation du paiement…");
+    var carte=lire(KC);
+    var creer=carte?Promise.resolve(carte):appel("POST","/api/carte/creer",{}).then(function(d){
+      if(d&&d.ok&&d.person_id&&d.jeton){ecrire(KC,{person_id:d.person_id,jeton:d.jeton});return {person_id:d.person_id,jeton:d.jeton}}
+      throw new Error(d&&d.erreur||"carte non créée");
+    });
+    creer.then(function(c){
+      return appel("POST","/api/recharge/demarrer",{person_id:c.person_id,jeton:c.jeton,email:v.email,firstName:v.firstName,lastName:v.lastName,phone:v.phone})
+        .then(function(d){
+          if(d&&d.ok&&d.cartId&&d.paymentUrl){ecrire(KP,{cartId:d.cartId});window.location.href=d.paymentUrl;return}
+          throw new Error(d&&d.erreur||"paiement non préparé");
+        });
+    }).catch(function(err){go.disabled=false;dire("Le paiement n'a pas pu être préparé : "+err.message+". Rien n'a été débité.","err")});
+  });
+  // Retour de paiement ou reprise : vérification serveur, jamais crédit côté navigateur.
+  var pending=lire(KP), carteDeja=lire(KC);
+  if(carteDeja)afficherSolde(carteDeja);
+  if(pending&&pending.cartId&&carteDeja){verifierPanier(pending)}
+})();
 </script>
 </body>
 </html>
