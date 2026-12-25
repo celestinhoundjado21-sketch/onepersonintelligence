@@ -757,17 +757,20 @@ $("go1").onclick=async()=>{
  if(!PDF){proMsg("Choisis d'abord ton PDF, ou lance l'exemple.");return}
  proMsg("Le moteur lit ton guide et prépare ton aperçu… (cela peut prendre une minute)");
  $("go1").disabled=true;
+ const anim=window.OPIMoteur?OPIMoteur.start():null;
  try{
   const c=await proCarte();
-  const d=await proAppel("POST","/api/pro/creer",{person_id:c.person_id,jeton:c.jeton,texte:PDF.raw,nom:$("sn").value,promesse:$("pr").value});
+  const d=await Promise.race([proAppel("POST","/api/pro/creer",{person_id:c.person_id,jeton:c.jeton,texte:PDF.raw,nom:$("sn").value,promesse:$("pr").value}),new Promise((_,non)=>setTimeout(()=>non(new Error("délai dépassé")),120000))]);
   if(!d.ok){proMsg(d.erreur||"Aperçu impossible, rien n'a été débité.");return}
   const slug=($("sn").value||"skill").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"skill";
   PRO={id:d.id,slug};
   const solde=await proSolde(c);
+  if(anim)await anim.finish();
   proMsg("Aperçu prêt ✓");
   proAfficher(d.apercu,solde);
+  $("pro").scrollIntoView({behavior:"smooth",block:"start"});
  }catch(e){proMsg("Impossible de préparer l'aperçu ici. Vérifie ta connexion et réessaie.")}
- finally{$("go1").disabled=false}
+ finally{if(anim)anim.stop();$("go1").disabled=false}
 };
 /* ---------- parcours 2 ---------- */
 const QS=[["Ton métier, ou ton idée ?","Même si tu débutes : le domaine dans lequel tu as un savoir à transmettre.","Ex. : couturière, éleveur de poulets, vendeuse de savon…",["Couture","Cuisine","Élevage","Commerce","Beauté"]],
@@ -955,5 +958,6 @@ $("l1").onclick=e=>{e.currentTarget.href=wa(`Bonjour, je suis ${me()||"…"}${me
 document.querySelectorAll(".wl").forEach(a=>a.onclick=()=>{a.href=wa(`${a.dataset.w}${S?" (skill : "+S.title+")":""}. Je suis ${me()||"…"}.`);a.target="_blank"});
 }
 </script>
+<script src="moteur/moteur.js"></script>
 </body>
 </html>
