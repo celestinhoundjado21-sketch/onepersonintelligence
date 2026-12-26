@@ -175,3 +175,76 @@ debloquer.onclick=async function(){
     if(d&&d.ok){montrerApercu(d.apercu);boutonDeblocage()}else if(d&&/introuvable|non reconnue/.test(d.erreur||"")){PRO=null;LS.s("opi_pro",null);boutonDeblocage()}}
 })();
 })();
+
+/* Données en direct : Agent, bilan, compteurs et code de récupération. */
+(function(){
+"use strict";
+var API="https://opi-agent-minimal.romancebergachie60.workers.dev";
+var lire=function(c){return fetch(API+c,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
+var envoyer=function(c,corps){return fetch(API+c,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(corps)}).then(function(r){return r.json()}).catch(function(){return null})};
+var LS={g:function(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},s:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function el(t,txt,c){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e}
+var n=function(x){return Number(x||0).toLocaleString("fr-FR")};
+function panneau(id,titre,lignes){
+  var p=el("div",null,"panel");p.id=id;p.style.marginTop="24px";p.append(el("h2",titre));
+  var l=el("div",null,"ledger");lignes.forEach(function(x){var r=el("div",null,"row"),d=el("div");d.append(el("b",x[0]),el("span",x[1]));r.append(d);l.append(r)});p.append(l);return p;
+}
+function poser(vue,p){var z=document.querySelector("#"+vue+" .page-body");if(!z)return;var v=document.getElementById(p.id);if(v)v.replaceWith(p);else z.append(p)}
+
+var agentLu=false;
+async function direct(){
+  if(agentLu||!/^#(agent|bilan)$/.test(location.hash))return;agentLu=true;
+  var r=await Promise.all([lire("/api/etat"),lire("/api/bilan")]),e=r[0],b=r[1]&&r[1].bilan;
+  if(!e){agentLu=false;poser("view-agent",panneau("opi-direct","En direct",[["Lecture indisponible","Réessaie dans un instant."]]));return}
+  poser("view-agent",panneau("opi-direct","En direct du serveur",[
+    ["Campagnes actives",n(e.campagnes_actives)],["Dépensé",n(e.depense_fcfa)+" FCFA"],
+    ["Lancement automatique",e.meta&&e.meta.ecriture_automatique?"Actif":"Désactivé"],
+    ["Validation avant dépense",e.validation_humaine_obligatoire?"Obligatoire":"Non confirmée par le serveur"]]));
+  if(b&&b.donnees_reelles)poser("view-bilan",panneau("opi-chiffres","Chiffres enregistrés",[
+    ["Revenus",n(b.revenu_fcfa)+" FCFA"],["Dépenses publicité",n(b.depense_fcfa)+" FCFA"],["Bénéfice",n(b.benefice_fcfa)+" FCFA"],
+    ["Conversations",n(b.conversations)],["Ventes",n(b.ventes)]]));
+}
+addEventListener("hashchange",direct);document.addEventListener("click",function(ev){if(ev.target.closest("[data-go]"))setTimeout(direct,0)});direct();
+
+function compteurs(d){
+  if(!(d.transformations>0))return;
+  var z=document.getElementById("proof-live");if(!z)return;
+  z.hidden=false;var inv=document.getElementById("first-invite");if(inv)inv.hidden=true;
+  document.querySelectorAll("[data-count-key]").forEach(function(e){
+    var but=Number(d[e.getAttribute("data-count-key")]||0),i=0,pas=Math.max(1,Math.ceil(but/40));
+    (function monte(){e.textContent=n(i);if(i<but){i=Math.min(but,i+pas);setTimeout(monte,60)}})();
+  });
+  var f=document.getElementById("palier-fill"),but=f&&(parseInt(f.getAttribute("data-goal"),10)||10);
+  if(f){f.style.width=Math.min(100,d.transformations/but*100)+"%";var c=document.getElementById("palier-count");if(c)c.textContent=n(d.transformations)+" / "+n(but)}
+  poser("view-bilan",panneau("opi-transfos","Activité confirmée",[["Transformations PDF → skill",n(d.transformations)],["Cartes rechargées",n(d.cartes)],["Skills débloqués",n(d.skills)]]));
+}
+
+async function recuperation(){
+  var zone=document.querySelector("#view-carte .balance");if(!zone)return;
+  var boite=el("div",null,"opi-champs");boite.id="opi-recup";zone.after(boite);
+  var carte=LS.g("opi_carte"),code=LS.g("opi_code");
+  if(carte&&carte.jeton&&!(code&&code.person_id===carte.person_id)){
+    var s=await lire("/api/recharge/solde?person_id="+encodeURIComponent(carte.person_id)+"&jeton="+encodeURIComponent(carte.jeton));
+    if(s&&s.ok&&s.solde>0){var d=await envoyer("/api/carte/code",carte);if(d&&d.ok){code={person_id:carte.person_id,code:d.code};LS.s("opi_code",code)}}
+  }
+  if(carte&&code&&code.person_id===carte.person_id){
+    var p=el("p");p.append("Ton code de récupération : ",el("b",code.code));
+    boite.append(p,el("p","Note-le ou fais une capture : il rend ta carte et ton solde sur un autre téléphone.","note"));
+  }
+  var l=el("label","Changé de téléphone ? Entre ton code de récupération"),i=el("input"),b=el("button","Retrouver ma carte","btn btn-ghost btn-block"),m=el("p","","opi-msg");
+  i.type="text";i.autocomplete="off";i.style.cssText="width:100%;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid rgba(11,19,48,.18);font:inherit;margin:6px 0 10px";b.type="button";
+  b.onclick=async function(){
+    var d=await envoyer("/api/carte/recuperer",{code:i.value});
+    if(!(d&&d.ok)){m.textContent=(d&&d.erreur)||"Connexion interrompue, réessaie.";return}
+    var actuelle=LS.g("opi_carte");
+    if(actuelle&&actuelle.person_id!==d.person_id){
+      var s=await lire("/api/recharge/solde?person_id="+encodeURIComponent(actuelle.person_id)+"&jeton="+encodeURIComponent(actuelle.jeton));
+      if(s&&s.solde>0){m.textContent="Ce téléphone a déjà une carte avec du crédit. Écris sur WhatsApp avant de la remplacer.";return}
+    }
+    LS.s("opi_carte",{person_id:d.person_id,jeton:d.jeton});LS.s("opi_code",{person_id:d.person_id,code:i.value.trim().toUpperCase()});location.reload();
+  };
+  l.append(i);boite.append(l,b,m);
+}
+/* Ces deux fonctions ne s'affichent que si le serveur les propose. */
+lire("/api/compteurs").then(function(d){if(d&&d.ok){compteurs(d);recuperation()}});
+})();
