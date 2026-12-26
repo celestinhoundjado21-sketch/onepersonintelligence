@@ -447,6 +447,15 @@ body.fabon #botb{bottom:88px}
 @media(min-width:1000px){.uni .float{width:min(100%,560px)}.stage{max-width:620px;margin:0 auto}.vs{max-width:760px;margin:0 auto}.road{max-width:760px}}
 .pv-flou{filter:blur(4px);user-select:none;color:#6b5a3e}
 .affiche{display:block;width:100%;height:auto;border-radius:18px;margin:0 0 12px}
+.ag-logo{width:44px;height:44px;border-radius:12px;display:block}
+.ag-top{display:flex;justify-content:space-between;align-items:center}
+.ag-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font:700 13px var(--m);color:var(--or2)}
+.ag-flow span{border:1px solid var(--line);background:var(--pan);border-radius:30px;padding:7px 11px;color:var(--ink)}
+.ag-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border:1px solid var(--line);border-radius:30px;padding:4px;margin:0 0 14px}
+.ag-tabs button{border:0;background:none;color:var(--mut);font:700 14px var(--d);padding:10px 2px;border-radius:24px;cursor:pointer}
+.ag-tabs button.on{background:linear-gradient(90deg,#ff7a1a,#ff9a3d);color:#fff}
+.ag-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.ag-row:last-child{border-bottom:0}
+.ag-row b{font:800 18px var(--d);text-align:right}
 </style>
 </head>
 <body>
@@ -479,6 +488,7 @@ body.fabon #botb{bottom:88px}
  <div class="idf" id="idf" hidden><input id="pn" maxlength="24" placeholder="Ton prénom" autocomplete="given-name"><input id="mt" maxlength="40" placeholder="Ton métier"></div>
  <p class="sub">Ton guide devient un assistant qui <b>répond à tes clients</b>. Ta carte t'attend : tu vois ton skill <b>avant de payer</b>.</p>
  <button class="bigbtn" type="button" id="hgo">Commencer →</button>
+ <button class="lnk mid" type="button" data-go="agent">📊 Agent Media Buyer</button>
  <ul class="pills2"><li>🔒 Ton PDF <b>reste sur ton téléphone</b></li><li>💬 Aide WhatsApp</li><li>📘 Guide illustré inclus</li></ul>
 </section>
 <section class="lsec rv"><span class="kick">Le skill en action</span><h2>Un client pose sa question. <span class="sf">Ton skill répond.</span></h2>
@@ -523,6 +533,27 @@ body.fabon #botb{bottom:88px}
 <div class="llinks"><button class="lnk" type="button" id="goF">🎓 Déjà inscrit à la formation ? Entrer avec mon code</button><button class="lnk" type="button" data-go="debut">📘 Débutant ? Le guide illustré</button></div>
 </section>
 </main>
+
+<!-- AGENT MEDIA BUYER (lecture seule) -->
+<section id="agent" class="view" hidden>
+<div class="ag-top"><img class="ag-logo" src="logo-opi.png" alt="One Person Intelligence"><button class="back" type="button">← Retour</button></div>
+<h2>Arrête de brûler ton argent dans des campagnes mal ciblées. Confie-lui ta campagne.</h2>
+<div class="ag-flow"><span>Campagne</span>→<span>Ensemble</span>→<span>Publicité</span>→<span>Tu valides</span></div>
+<div class="ag-tabs"><button type="button" class="on" data-agtab="live">En direct</button><button type="button" data-agtab="bil">Bilan</button><button type="button" data-agtab="new">Créer</button></div>
+<div class="out" data-agpane="live">
+<p class="msg" id="agMsg">Lecture du moteur…</p>
+<div class="ag-row"><span>Campagnes actives</span><b data-ag="campagnes">…</b></div><div class="ag-row"><span>Dépensé</span><b data-ag="dep">…</b></div><div class="ag-row"><span>Écriture Meta</span><b data-ag="ecriture">…</b></div><div class="ag-row"><span>Moyen de paiement</span><b data-ag="paiement">…</b></div><div class="ag-row"><span>Pixel Meta</span><b data-ag="pixel">…</b></div>
+</div>
+<div class="out" data-agpane="bil" hidden>
+<div class="ag-row"><span>Dépensé</span><b data-ag="b_depense">…</b></div><div class="ag-row"><span>Revenu</span><b data-ag="b_revenu">…</b></div><div class="ag-row"><span>Bénéfice</span><b data-ag="b_benefice">…</b></div><div class="ag-row"><span>Vues</span><b data-ag="b_vues">…</b></div><div class="ag-row"><span>Conversations</span><b data-ag="b_conv">…</b></div><div class="ag-row"><span>Ventes</span><b data-ag="b_ventes">…</b></div>
+<p class="msg" id="agBil"></p>
+</div>
+<div class="out" data-agpane="new" hidden>
+<p>Aucune campagne.</p>
+<p>La création n'est pas encore ouverte : l'agent est en lecture seule. Rien n'est activé ni dépensé sans validation explicite.</p>
+<button class="btn" type="button" disabled>Préparer une campagne (bientôt)</button>
+</div>
+</section>
 
 <!-- PARCOURS 1 -->
 <section id="p1" class="view" hidden>
@@ -662,8 +693,8 @@ $("pn").addEventListener("input",carte);$("mt").addEventListener("input",carte);
 /* ---------- activation par code ---------- */
 
 /* navigation */
-const VIEWS=["home","p1","p2","formation","code","guide","debut"];
-function go(v,push=true){if(!VIEWS.includes(v))v="home";VIEWS.forEach(x=>$(x).hidden=x!==v);if(push&&location.hash!=="#"+v)history.pushState(null,"",v==="home"?location.pathname+location.search:"#"+v);scrollTo(0,0)}
+const VIEWS=["home","p1","p2","formation","code","guide","debut","agent"];
+function go(v,push=true){if(!VIEWS.includes(v))v="home";document.querySelector(".top").hidden=v==="agent";if(v==="agent")agentLire();VIEWS.forEach(x=>$(x).hidden=x!==v);if(push&&location.hash!=="#"+v)history.pushState(null,"",v==="home"?location.pathname+location.search:"#"+v);scrollTo(0,0)}
 addEventListener("popstate",()=>go(location.hash.slice(1)||"home",false));
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 document.querySelectorAll(".back").forEach(b=>b.onclick=()=>go("home"));
@@ -680,6 +711,19 @@ async function syncServeur(){
  LS.s("opi-carte",C);carte();if(S)render();
 }
 syncServeur();
+/* ---------- Agent Media Buyer : lecture seule (GET uniquement) ---------- */
+const AG_URL="https://opi-agent-minimal.romancebergachie60.workers.dev";
+function agSet(k,v){document.querySelectorAll('[data-ag="'+k+'"]').forEach(e=>e.textContent=v)}
+const agF=n=>Number(n).toLocaleString("fr-FR")+" FCFA";
+function agentLire(){
+ const lire=c=>fetch(AG_URL+c).then(r=>{if(!r.ok)throw 0;return r.json()});
+ const vide=ks=>ks.forEach(k=>agSet(k,"non lu"));
+ lire("/api/etat").then(e=>{agSet("campagnes",e.campagnes_actives);agSet("dep",agF(e.depense_fcfa));agSet("ecriture",e.meta_ecriture?"Active":"Bloquée");agSet("paiement",e.moyen_paiement?"Ajouté":"Aucun");agSet("pixel",e.pixel_meta_actif?"Actif":"Non actif");$("agMsg").textContent="État annoncé par le moteur."})
+  .catch(()=>{vide(["campagnes","dep","ecriture","paiement","pixel"]);$("agMsg").textContent="Le moteur ne répond pas. Rien n'est affirmé."});
+ lire("/api/bilan").then(({bilan:b})=>{agSet("b_depense",agF(b.depense_fcfa));agSet("b_revenu",agF(b.revenu_fcfa));agSet("b_benefice",agF(b.benefice_fcfa));agSet("b_vues",b.vues);agSet("b_conv",b.conversations);agSet("b_ventes",b.ventes);$("agBil").textContent=b.lecture})
+  .catch(()=>{vide(["b_depense","b_revenu","b_benefice","b_vues","b_conv","b_ventes"]);$("agBil").textContent="Bilan non lu."});
+}
+document.querySelectorAll("[data-agtab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-agtab]").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("[data-agpane]").forEach(p=>p.hidden=p.dataset.agpane!==b.dataset.agtab)});
 if(location.hash)go(location.hash.slice(1),false);
 /* ---------- outils skill ---------- */
 const load=src=>new Promise((r,j)=>{const s=document.createElement("script");s.src=src;s.onload=r;s.onerror=j;document.head.appendChild(s)});
