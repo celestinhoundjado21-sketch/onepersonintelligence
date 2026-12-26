@@ -753,15 +753,42 @@ async function proDebloquer(){
  a.href=u;a.download=`pack-${dossier}.zip`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
  m.textContent="Pack téléchargé ✓ Regarde dans tes téléchargements.";
 }
-$("go1").onclick=async()=>{
+const attendre=ms=>new Promise(r=>setTimeout(r,ms));
+/* appel du moteur : on réessaie tout seul avant de dire quoi que ce soit */
+async function proCreer(corps){
+ let d;
+ for(let essai=0;essai<3;essai++){
+  try{d=await Promise.race([proAppel("POST","/api/pro/creer",corps),new Promise((_,non)=>setTimeout(()=>non(new Error("délai dépassé")),120000))])}
+  catch(e){if(essai===2)throw e;d=null}
+  if(d&&(d.ok||!/non conforme|indisponible|erreur/i.test(d.erreur||"")))return d;
+  if(essai<2)await attendre(2000);
+ }
+ return d;
+}
+/* informations absentes du PDF : on les demande au client */
+function proQuestions(questions){
+ $("qz")?.remove();
+ const z=document.createElement("div");z.id="qz";
+ questions.forEach(q=>{const l=document.createElement("label");l.className="lab";l.textContent=q.question;const t=document.createElement("textarea");t.rows=q.cle==="etapes"?5:2;t.dataset.cle=q.cle;l.appendChild(t);z.appendChild(l)});
+ const b=document.createElement("button");b.type="button";b.className="btn";b.textContent="⚡ Terminer mon skill";
+ b.onclick=()=>{const r={};z.querySelectorAll("textarea").forEach(t=>r[t.dataset.cle]=t.value.trim());
+  if(z.querySelector('[data-cle="etapes"]')&&r.etapes.split(/\n|;/).filter(x=>x.trim()).length<3){proMsg("Écris au moins 3 étapes, une par ligne.");return}
+  proLancer(r)};
+ z.appendChild(b);$("m1").after(z);
+ proMsg("Ton guide ne donne pas encore toute la méthode. Réponds à ces questions, puis on termine.");
+ z.scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function proLancer(reponses){
  if(!PDF){proMsg("Choisis d'abord ton PDF, ou lance l'exemple.");return}
  proMsg("Le moteur lit ton guide et prépare ton aperçu… (cela peut prendre une minute)");
  $("go1").disabled=true;
  const anim=window.OPIMoteur?OPIMoteur.start():null;
  try{
   const c=await proCarte();
-  const d=await Promise.race([proAppel("POST","/api/pro/creer",{person_id:c.person_id,jeton:c.jeton,texte:PDF.raw,nom:$("sn").value,promesse:$("pr").value}),new Promise((_,non)=>setTimeout(()=>non(new Error("délai dépassé")),120000))]);
-  if(!d.ok){proMsg(d.erreur||"Aperçu impossible, rien n'a été débité.");return}
+  const d=await proCreer({person_id:c.person_id,jeton:c.jeton,texte:PDF.raw,nom:$("sn").value,promesse:$("pr").value,reponses});
+  if(!d.ok){proMsg(/non conforme/i.test(d.erreur||"")?"Le moteur est très sollicité. Touche à nouveau le bouton dans un instant : rien n'a été débité.":d.erreur||"Aperçu impossible, rien n'a été débité.");return}
+  if(d.besoin==="infos"){if(anim)anim.stop();proQuestions(d.questions);return}
+  $("qz")?.remove();
   const slug=($("sn").value||"skill").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"skill";
   PRO={id:d.id,slug};
   const solde=await proSolde(c);
@@ -769,9 +796,10 @@ $("go1").onclick=async()=>{
   proMsg("Aperçu prêt ✓");
   proAfficher(d.apercu,solde);
   $("pro").scrollIntoView({behavior:"smooth",block:"start"});
- }catch(e){proMsg("Impossible de préparer l'aperçu ici. Vérifie ta connexion et réessaie.")}
+ }catch(e){proMsg("Connexion interrompue. Touche à nouveau le bouton : rien n'a été débité.")}
  finally{if(anim)anim.stop();$("go1").disabled=false}
-};
+}
+$("go1").onclick=()=>{$("qz")?.remove();proLancer()};
 /* ---------- parcours 2 ---------- */
 const QS=[["Ton métier, ou ton idée ?","Même si tu débutes : le domaine dans lequel tu as un savoir à transmettre.","Ex. : couturière, éleveur de poulets, vendeuse de savon…",["Couture","Cuisine","Élevage","Commerce","Beauté"]],
 ["Pour qui est ton skill ?","La personne qui va l'acheter et l'utiliser.","Ex. : les couturières qui débutent",["Les débutants","Les commerçants","Les mamans","Les étudiants"]],
