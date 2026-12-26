@@ -624,7 +624,7 @@ setFear(0);
       .then(function(d){if(d&&d.ok)montrerSolde(d.solde);else carteSolde.textContent="Solde non vérifié pour le moment."}).catch(function(){carteSolde.textContent="Solde non vérifié pour le moment."});
   }
   // Le débit n'a lieu qu'à la vraie transformation, dans l'outil (« Télécharger mon pack »). Ici, on ouvre l'outil.
-  useT.addEventListener("click",function(){ window.location.href="/#p1"; });
+  useT.addEventListener("click",function(){ window.location.href="/#transformer"; });
   function verifierPanier(p){
     box.hidden=false;
     dire("Vérification du paiement…");
@@ -662,6 +662,7 @@ setFear(0);
         });
     }).catch(function(err){go.disabled=false;dire("Le paiement n'a pas pu être préparé : "+err.message+". Rien n'a été débité.","err")});
   });
+  var pre=new URLSearchParams(location.search).get("prenom"); if(pre)document.getElementById("rPrenom").value=pre.slice(0,30);
   // Retour de paiement ou reprise : vérification serveur, jamais crédit côté navigateur.
   var pending=lire(KP), carteDeja=lire(KC);
   if(carteDeja)afficherSolde(carteDeja);

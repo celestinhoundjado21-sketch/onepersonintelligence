@@ -1,0 +1,6 @@
+.opi-msg{margin:12px 0 0;font-weight:800;color:var(--green-deep)}
+.opi-champs label{display:block;margin:14px 0 6px;font-weight:800}
+.opi-champs textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid rgba(11,19,48,.18);font:inherit}
+.opi-apercu p{margin:0 0 10px;overflow-wrap:anywhere}
+.opi-apercu ul{margin:8px 0 0;padding-left:18px}
+[hidden]{display:none!important}
