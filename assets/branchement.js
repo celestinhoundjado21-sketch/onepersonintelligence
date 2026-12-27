@@ -36,6 +36,7 @@ function afficherSolde(n){
   document.querySelectorAll(".bronze .state").forEach(function(e){e.textContent=n>0?"Bronze · Activée":"Bronze · Non activée"});
   document.querySelectorAll(".bronze").forEach(function(e){e.setAttribute("aria-label","Carte bronze One Person Intelligence, solde "+txt)});
   boutonDeblocage();
+  dispatchEvent(new Event("opi-solde"));
 }
 async function syncServeur(){
   var c=LS.g("opi_carte");if(!c||!c.jeton)return;
@@ -221,12 +222,15 @@ function compteurs(d){
 
 async function recuperation(){
   var zone=document.querySelector("#view-carte .balance");if(!zone)return;
-  var boite=el("div",null,"opi-champs");boite.id="opi-recup";zone.after(boite);
+  if(enCours){aRefaire=true;return}enCours=true;
   var carte=LS.g("opi_carte"),code=LS.g("opi_code");
   if(carte&&carte.jeton&&!(code&&code.person_id===carte.person_id)){
     var s=await lire("/api/recharge/solde?person_id="+encodeURIComponent(carte.person_id)+"&jeton="+encodeURIComponent(carte.jeton));
     if(s&&s.ok&&s.solde>0){var d=await envoyer("/api/carte/code",carte);if(d&&d.ok){code={person_id:carte.person_id,code:d.code};LS.s("opi_code",code)}}
   }
+  var ancien=document.getElementById("opi-recup");
+  if(ancien&&ancien.querySelector("input")===document.activeElement){enCours=false;return}
+  var boite=el("div",null,"opi-champs");boite.id="opi-recup";if(ancien)ancien.replaceWith(boite);else zone.after(boite);
   if(carte&&code&&code.person_id===carte.person_id){
     var p=el("p");p.append("Ton code de récupération : ",el("b",code.code));
     boite.append(p,el("p","Note-le ou fais une capture : il rend ta carte et ton solde sur un autre téléphone.","note"));
@@ -244,7 +248,9 @@ async function recuperation(){
     LS.s("opi_carte",{person_id:d.person_id,jeton:d.jeton});LS.s("opi_code",{person_id:d.person_id,code:i.value.trim().toUpperCase()});location.reload();
   };
   l.append(i);boite.append(l,b,m);
+  enCours=false;if(aRefaire){aRefaire=false;recuperation()}
 }
+var enCours=false,aRefaire=false;
 /* Ces deux fonctions ne s'affichent que si le serveur les propose. */
-lire("/api/compteurs").then(function(d){if(d&&d.ok){compteurs(d);recuperation()}});
+lire("/api/compteurs").then(function(d){if(d&&d.ok){compteurs(d);addEventListener("opi-solde",recuperation);recuperation()}});
 })();
